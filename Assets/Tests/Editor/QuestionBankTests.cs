@@ -86,9 +86,11 @@ namespace PeliCode.Tests
                 }
                 if (q.type == QuestionType.ArrastrarCodigo)
                 {
-                    if (q.codeBlocks.Distinct().Count() != q.codeBlocks.Count) problems.Add($"{q.id}: bloques repetidos");
+                    // Las lineas repetidas (dos "}") ya no son ambiguas: DragOrder compara el texto.
                     if (!q.correctOrder.OrderBy(i => i).SequenceEqual(Enumerable.Range(0, q.codeBlocks.Count)))
                         problems.Add($"{q.id}: correctOrder no usa cada bloque una vez");
+                    else if (!DragOrder.IsCorrect(q, q.correctOrder))
+                        problems.Add($"{q.id}: su propio correctOrder no se acepta");
                 }
             }
             CollectionAssert.IsEmpty(problems);

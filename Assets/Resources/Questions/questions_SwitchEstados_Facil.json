@@ -1,1607 +1,814 @@
 {
   "questions": [
     {
-      "id": "sw-facil-1",
+      "id": "sw-facil-01",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué palabra clave termina cada case en C#?",
-      "questionTextEn": "Which keyword ends each case in C#?",
-      "correctAnswer": "break",
+      "questionText": "¿Qué muestra Debug.Log?  int nivel = 2;  switch (nivel) { case 1: Debug.Log(\"Bosque\"); break; case 2: Debug.Log(\"Cueva\"); break; }",
+      "questionTextEn": "What does Debug.Log show?  int nivel = 2;  switch (nivel) { case 1: Debug.Log(\"Bosque\"); break; case 2: Debug.Log(\"Cueva\"); break; }",
+      "correctAnswer": "Cueva",
       "incorrectAnswerPool": [
-        "stop",
-        "end",
-        "exit",
-        "next"
-      ]
+        "Bosque",
+        "2",
+        "No muestra nada",
+        "Bosque y Cueva",
+        "Error de compilación"
+      ],
+      "correctAnswerEn": "Cueva",
+      "incorrectAnswerPoolEn": [
+        "Bosque",
+        "2",
+        "Nothing is shown",
+        "Bosque and Cueva",
+        "Compile error"
+      ],
+      "explanation": "El switch compara nivel con cada case; como vale 2, entra en case 2 y muestra \"Cueva\".",
+      "explanationEn": "The switch compares nivel with each case; since it is 2, it runs case 2 and shows \"Cueva\"."
     },
     {
-      "id": "sw-facil-2",
+      "id": "sw-facil-02",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué palabra clave se usa para el caso por defecto?",
-      "questionTextEn": "Which keyword is used for the default case?",
+      "questionText": "¿Qué muestra Debug.Log?  int vidas = 5;  switch (vidas) { case 0: Debug.Log(\"Fin\"); break; default: Debug.Log(\"Sigue\"); break; }",
+      "questionTextEn": "What does Debug.Log show?  int vidas = 5;  switch (vidas) { case 0: Debug.Log(\"Fin\"); break; default: Debug.Log(\"Sigue\"); break; }",
+      "correctAnswer": "Sigue",
+      "incorrectAnswerPool": [
+        "Fin",
+        "5",
+        "Fin y luego Sigue",
+        "No muestra nada"
+      ],
+      "correctAnswerEn": "Sigue",
+      "incorrectAnswerPoolEn": [
+        "Fin",
+        "5",
+        "Fin and then Sigue",
+        "Nothing is shown"
+      ],
+      "explanation": "Ningún case vale 5, así que se ejecuta default, que muestra \"Sigue\".",
+      "explanationEn": "No case is 5, so default runs and shows \"Sigue\"."
+    },
+    {
+      "id": "sw-facil-03",
+      "category": "SwitchEstados",
+      "difficulty": "Facil",
+      "type": "SeleccionMultiple",
+      "questionText": "En un switch, ¿qué palabra marca el bloque que se ejecuta si ningún case coincide?",
+      "questionTextEn": "In a switch, which keyword marks the block that runs when no case matches?",
       "correctAnswer": "default",
       "incorrectAnswerPool": [
         "else",
         "otherwise",
-        "none",
-        "any"
-      ]
-    },
-    {
-      "id": "sw-facil-3",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el switch.",
-      "questionTextEn": "Fill in the switch.",
-      "codeTemplate": "switch (dia)\n{\n    ____ 1:\n        Console.WriteLine(\"Lunes\");\n        break;\n}",
-      "expectedAnswer": "case"
-    },
-    {
-      "id": "sw-facil-4",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el switch.",
-      "questionTextEn": "Put the switch in order.",
-      "codeBlocks": [
-        "switch (color)",
-        "{",
-        "    case \"rojo\":",
-        "        Console.WriteLine(\"Alto\");",
-        "        break;",
-        "}"
+        "break",
+        "finally"
       ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
+      "explanation": "default es el caso por defecto del switch; else pertenece a if/else y no va dentro de un switch.",
+      "explanationEn": "default is the fallback case of a switch; else belongs to if/else and is not used inside a switch."
     },
     {
-      "id": "sw-facil-5",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué case no compila en C#?",
-      "questionTextEn": "Which case does not compile in C#?",
-      "codeSnippetsOptions": [
-        "case 1: x = 1; break;",
-        "case 2: x = 2; break;",
-        "case 3: x = 3;",
-        "default: x = 0; break;"
-      ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "sw-facil-6",
+      "id": "sw-facil-04",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Para qué sirve la instrucción switch?",
-      "questionTextEn": "What is the switch statement for?",
-      "correctAnswer": "Elegir qué código ejecutar según el valor de una variable",
+      "questionText": "¿Qué muestra Debug.Log?  string arma = \"arco\";  switch (arma) { case \"espada\": Debug.Log(10); break; case \"arco\": Debug.Log(7); break; }",
+      "questionTextEn": "What does Debug.Log show?  string arma = \"arco\";  switch (arma) { case \"espada\": Debug.Log(10); break; case \"arco\": Debug.Log(7); break; }",
+      "correctAnswer": "7",
       "incorrectAnswerPool": [
-        "Repetir un bloque de código varias veces",
-        "Declarar una variable nueva",
-        "Convertir un número en texto",
-        "Terminar el programa",
-        "Crear una clase nueva"
+        "10",
+        "17",
+        "arco",
+        "No muestra nada"
       ],
-      "correctAnswerEn": "Choosing which code to run depending on the value of a variable",
+      "correctAnswerEn": "7",
       "incorrectAnswerPoolEn": [
-        "Repeating a block of code several times",
-        "Declaring a new variable",
-        "Converting a number to text",
-        "Ending the program",
-        "Creating a new class"
-      ]
+        "10",
+        "17",
+        "arco",
+        "Nothing is shown"
+      ],
+      "explanation": "switch también compara strings: arma vale \"arco\", así que entra en ese case y muestra 7.",
+      "explanationEn": "switch can also compare strings: arma is \"arco\", so it runs that case and shows 7."
     },
     {
-      "id": "sw-facil-7",
+      "id": "sw-facil-05",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "En un switch clásico, ¿qué símbolo va justo después del valor de un case?",
-      "questionTextEn": "In a classic switch, which symbol goes right after the value of a case?",
-      "correctAnswer": ":",
+      "questionText": "Con enum Estado { Idle, Caminar, Saltar }, ¿qué número vale Estado.Saltar?",
+      "questionTextEn": "With enum Estado { Idle, Caminar, Saltar }, what number is Estado.Saltar?",
+      "correctAnswer": "2",
       "incorrectAnswerPool": [
-        ";",
-        ",",
-        "=>",
-        "->",
-        "{"
+        "3",
+        "1",
+        "0",
+        "No tiene valor numérico"
       ],
-      "explanation": "La etiqueta case termina en dos puntos.",
-      "explanationEn": "A case label ends with a colon."
-    },
-    {
-      "id": "sw-facil-8",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Entre qué se escribe el valor que evalúa un switch?  switch (valor)",
-      "questionTextEn": "What is the value evaluated by a switch written between?  switch (value)",
-      "correctAnswer": "Entre paréntesis",
-      "incorrectAnswerPool": [
-        "Entre corchetes",
-        "Entre llaves",
-        "Entre comillas",
-        "Entre signos de menor y mayor"
-      ],
-      "correctAnswerEn": "Between parentheses",
+      "correctAnswerEn": "2",
       "incorrectAnswerPoolEn": [
-        "Between square brackets",
-        "Between curly braces",
-        "Between quotation marks",
-        "Between less-than and greater-than signs"
-      ]
+        "3",
+        "1",
+        "0",
+        "It has no numeric value"
+      ],
+      "explanation": "Los valores de un enum empiezan en 0: Idle vale 0, Caminar vale 1 y Saltar vale 2.",
+      "explanationEn": "Enum values start at 0: Idle is 0, Caminar is 1 and Saltar is 2."
     },
     {
-      "id": "sw-facil-9",
+      "id": "sw-facil-06",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Es obligatorio escribir default en un switch?",
-      "questionTextEn": "Is it mandatory to write default in a switch?",
-      "correctAnswer": "No, es opcional",
+      "questionText": "Con enum Estado { Idle, Caminar, Saltar }, ¿qué muestra?  Estado e = Estado.Caminar;  Debug.Log(e);",
+      "questionTextEn": "With enum Estado { Idle, Caminar, Saltar }, what is shown?  Estado e = Estado.Caminar;  Debug.Log(e);",
+      "correctAnswer": "Caminar",
       "incorrectAnswerPool": [
-        "Sí, sin default no compila",
-        "Sí, pero solo si hay más de tres case",
-        "Solo es obligatorio si se usan strings",
-        "Solo es obligatorio si se usan números"
+        "1",
+        "Estado.Caminar",
+        "e",
+        "0"
       ],
-      "correctAnswerEn": "No, it is optional",
+      "explanation": "Al mostrar una variable de tipo enum, Debug.Log escribe el nombre del valor, no su número.",
+      "explanationEn": "When you log an enum variable, Debug.Log writes the name of the value, not its number."
+    },
+    {
+      "id": "sw-facil-07",
+      "category": "SwitchEstados",
+      "difficulty": "Facil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Para qué sirve un switch en el código de un juego?",
+      "questionTextEn": "What is a switch used for in game code?",
+      "correctAnswer": "Elegir qué hacer según un valor",
+      "incorrectAnswerPool": [
+        "Repetir un bloque varias veces",
+        "Guardar varios valores juntos",
+        "Crear una variable nueva",
+        "Pausar el juego un momento"
+      ],
+      "correctAnswerEn": "Choose what to do based on a value",
       "incorrectAnswerPoolEn": [
-        "Yes, without default it does not compile",
-        "Yes, but only if there are more than three cases",
-        "It is only mandatory when strings are used",
-        "It is only mandatory when numbers are used"
-      ]
+        "Repeat a block several times",
+        "Store several values together",
+        "Create a new variable",
+        "Pause the game for a moment"
+      ],
+      "explanation": "switch revisa el valor de una variable y ejecuta el case que coincide, por ejemplo una acción para cada estado.",
+      "explanationEn": "switch checks the value of a variable and runs the matching case, for example one action per state."
+    },
+    {
+      "id": "sw-facil-08",
+      "category": "SwitchEstados",
+      "difficulty": "Facil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int llaves = 3;  switch (llaves) { case 1: Debug.Log(\"Una\"); break; case 2: Debug.Log(\"Dos\"); break; }",
+      "questionTextEn": "What does Debug.Log show?  int llaves = 3;  switch (llaves) { case 1: Debug.Log(\"Una\"); break; case 2: Debug.Log(\"Dos\"); break; }",
+      "correctAnswer": "No muestra nada",
+      "incorrectAnswerPool": [
+        "Una",
+        "Dos",
+        "3",
+        "Error de compilación"
+      ],
+      "correctAnswerEn": "Nothing is shown",
+      "incorrectAnswerPoolEn": [
+        "Una",
+        "Dos",
+        "3",
+        "Compile error"
+      ],
+      "explanation": "Ningún case vale 3 y no hay default, así que el switch no ejecuta ningún bloque.",
+      "explanationEn": "No case is 3 and there is no default, so the switch runs no block at all."
+    },
+    {
+      "id": "sw-facil-09",
+      "category": "SwitchEstados",
+      "difficulty": "Facil",
+      "type": "SeleccionMultiple",
+      "questionText": "Con enum Estado { Idle, Caminar, Saltar }, ¿qué línea guarda el estado Saltar?",
+      "questionTextEn": "With enum Estado { Idle, Caminar, Saltar }, which line stores the Saltar state?",
+      "correctAnswer": "Estado e = Estado.Saltar;",
+      "incorrectAnswerPool": [
+        "Estado e = Saltar;",
+        "Estado e = \"Saltar\";",
+        "string e = Estado.Saltar;",
+        "Estado.Saltar = e;"
+      ],
+      "explanation": "Un valor del enum se escribe con el nombre del enum delante (Estado.Saltar) y se guarda en una variable de tipo Estado.",
+      "explanationEn": "An enum value is written with the enum name in front (Estado.Saltar) and stored in a variable of type Estado."
     },
     {
       "id": "sw-facil-10",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Cuántos default puede tener como máximo un mismo switch?",
-      "questionTextEn": "What is the maximum number of default labels a single switch can have?",
-      "correctAnswer": "Uno",
+      "questionText": "¿Qué muestra Debug.Log?  int tecla = 1;  switch (tecla) { case 1: case 2: Debug.Log(\"Mover\"); break; case 3: Debug.Log(\"Saltar\"); break; }",
+      "questionTextEn": "What does Debug.Log show?  int tecla = 1;  switch (tecla) { case 1: case 2: Debug.Log(\"Mover\"); break; case 3: Debug.Log(\"Saltar\"); break; }",
+      "correctAnswer": "Mover",
       "incorrectAnswerPool": [
-        "Dos",
-        "Tres",
-        "Uno por cada case",
-        "Los que se quieran"
+        "Saltar",
+        "No muestra nada",
+        "Error de compilación",
+        "Mover y Saltar"
       ],
-      "correctAnswerEn": "One",
+      "correctAnswerEn": "Mover",
       "incorrectAnswerPoolEn": [
-        "Two",
-        "Three",
-        "One for each case",
-        "As many as you want"
-      ]
+        "Saltar",
+        "Nothing is shown",
+        "Compile error",
+        "Mover and Saltar"
+      ],
+      "explanation": "case 1 y case 2 comparten el mismo bloque; con tecla 1 se ejecuta ese bloque y muestra \"Mover\".",
+      "explanationEn": "case 1 and case 2 share the same block; with tecla 1 that block runs and shows \"Mover\"."
     },
     {
       "id": "sw-facil-11",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Cuándo se ejecuta el bloque default de un switch?",
-      "questionTextEn": "When does the default block of a switch run?",
-      "correctAnswer": "Cuando ningún case coincide con el valor",
+      "questionText": "Con enum Estado { Idle, Caminar, Saltar }, ¿qué muestra Debug.Log?  Estado e = Estado.Idle;  Debug.Log(e == Estado.Idle);",
+      "questionTextEn": "With enum Estado { Idle, Caminar, Saltar }, what does Debug.Log show?  Estado e = Estado.Idle;  Debug.Log(e == Estado.Idle);",
+      "correctAnswer": "True",
       "incorrectAnswerPool": [
-        "Siempre, antes de los case",
-        "Siempre, después de los case",
-        "Cuando el valor es cero",
-        "Cuando el programa se cierra"
+        "False",
+        "Idle",
+        "0",
+        "Estado.Idle"
       ],
-      "correctAnswerEn": "When no case matches the value",
-      "incorrectAnswerPoolEn": [
-        "Always, before the cases",
-        "Always, after the cases",
-        "When the value is zero",
-        "When the program closes"
-      ]
+      "explanation": "== compara dos valores del enum; e guarda Idle, así que la comparación es verdadera y se muestra True.",
+      "explanationEn": "== compares two enum values; e holds Idle, so the comparison is true and True is shown."
     },
     {
       "id": "sw-facil-12",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué tipo de valor debe ir en cada case?  case ___ :",
-      "questionTextEn": "What kind of value must each case have?  case ___ :",
-      "correctAnswer": "Una constante, como un literal",
+      "questionText": "En C#, ¿qué pasa si un case tiene código pero le falta el break?",
+      "questionTextEn": "In C#, what happens if a case has code but is missing its break?",
+      "correctAnswer": "El código no compila",
       "incorrectAnswerPool": [
-        "Una variable que cambia en el programa",
-        "Una llamada a un método",
-        "Una comparación con variables",
-        "Cualquier expresión que se calcule al ejecutar"
+        "Sigue con el siguiente case",
+        "Se repite el mismo case",
+        "Salta directo al default",
+        "El juego se cierra al llegar ahí"
       ],
-      "correctAnswerEn": "A constant, such as a literal",
+      "correctAnswerEn": "The code does not compile",
       "incorrectAnswerPoolEn": [
-        "A variable that changes in the program",
-        "A method call",
-        "A comparison using variables",
-        "Any expression computed at run time"
-      ]
+        "It continues into the next case",
+        "The same case runs again",
+        "It jumps straight to default",
+        "The game closes when it gets there"
+      ],
+      "explanation": "C# no deja pasar de un case al siguiente: cada case con código debe terminar en break (o return).",
+      "explanationEn": "C# does not let one case fall into the next: every case with code must end with break (or return)."
     },
     {
       "id": "sw-facil-13",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Se puede usar un string en un switch?",
-      "questionTextEn": "Can a string be used in a switch?",
-      "correctAnswer": "Sí, y los case llevan texto entre comillas",
+      "questionText": "¿Qué palabra va antes de cada valor que se compara dentro de un switch?",
+      "questionTextEn": "Which keyword goes before each value compared inside a switch?",
+      "correctAnswer": "case",
       "incorrectAnswerPool": [
-        "No, solo funciona con int",
-        "No, solo funciona con números y char",
-        "Sí, pero los case llevan el texto sin comillas",
-        "Sí, pero solo si es de una letra"
+        "if",
+        "default",
+        "else",
+        "break",
+        "for"
       ],
-      "correctAnswerEn": "Yes, and the cases have text between quotes",
-      "incorrectAnswerPoolEn": [
-        "No, it only works with int",
-        "No, it only works with numbers and char",
-        "Yes, but the cases have the text without quotes",
-        "Yes, but only if it has one letter"
-      ]
+      "explanation": "Cada opción del switch se escribe \"case valor:\". default no lleva valor y break solo cierra el case.",
+      "explanationEn": "Each option of a switch is written \"case value:\". default takes no value and break only closes the case."
     },
     {
       "id": "sw-facil-14",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Se puede usar un valor de tipo enum en un switch?",
-      "questionTextEn": "Can an enum value be used in a switch?",
-      "correctAnswer": "Sí, cada case usa un miembro del enum",
+      "questionText": "¿Qué línea declara bien un enum con los estados del jugador?",
+      "questionTextEn": "Which line correctly declares an enum with the player states?",
+      "correctAnswer": "enum Estado { Idle, Saltar }",
       "incorrectAnswerPool": [
-        "No, los enum solo se comparan con if",
-        "No, solo se pueden usar números",
-        "Sí, pero hay que convertirlo siempre a string",
-        "Sí, pero solo si el enum tiene un miembro"
+        "enum Estado = { Idle, Saltar };",
+        "enum Estado [ Idle, Saltar ]",
+        "Estado enum { Idle, Saltar }",
+        "enum Estado ( Idle, Saltar )",
+        "enum Estado { \"Idle\", \"Saltar\" }"
       ],
-      "correctAnswerEn": "Yes, each case uses a member of the enum",
-      "incorrectAnswerPoolEn": [
-        "No, enums can only be compared with if",
-        "No, only numbers can be used",
-        "Yes, but it must always be converted to string",
-        "Yes, but only if the enum has a single member"
-      ]
+      "explanation": "Un enum se declara con la palabra enum, el nombre y los valores entre llaves, separados por comas y sin comillas.",
+      "explanationEn": "An enum is declared with the enum keyword, a name and the values inside braces, separated by commas, no quotes."
     },
     {
       "id": "sw-facil-15",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué pasa si dos case de un mismo switch tienen el mismo valor?",
-      "questionTextEn": "What happens if two cases of the same switch have the same value?",
-      "correctAnswer": "No compila: el valor está repetido",
+      "questionText": "¿Qué hace break al final de un case?",
+      "questionTextEn": "What does break do at the end of a case?",
+      "correctAnswer": "Sale del switch",
       "incorrectAnswerPool": [
-        "Se ejecuta solo el primero y se ignora el segundo",
-        "Se ejecutan los dos, uno tras otro",
-        "Se ejecuta solo el segundo",
-        "Compila, pero lanza una excepción al ejecutar"
+        "Pasa al siguiente case",
+        "Vuelve al inicio del switch",
+        "Salta al default",
+        "Cierra el juego"
       ],
-      "correctAnswerEn": "It does not compile: the value is repeated",
+      "correctAnswerEn": "It exits the switch",
       "incorrectAnswerPoolEn": [
-        "Only the first one runs and the second is ignored",
-        "Both run, one after the other",
-        "Only the second one runs",
-        "It compiles, but throws an exception at run time"
-      ]
+        "It moves to the next case",
+        "It goes back to the start of the switch",
+        "It jumps to default",
+        "It closes the game"
+      ],
+      "explanation": "break termina el case y el programa sigue con la primera línea que está después del switch.",
+      "explanationEn": "break ends the case and the program continues with the first line after the switch."
     },
     {
       "id": "sw-facil-16",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "Un case tiene instrucciones y no termina en break ni en return. ¿Qué pasa?",
-      "questionTextEn": "A case has statements and does not end with break or return. What happens?",
-      "correctAnswer": "Error de compilación: no se puede pasar al siguiente case",
+      "questionText": "¿Qué muestra Debug.Log?  int vel = 0;  int modo = 2;  switch (modo) { case 1: vel = 5; break; case 2: vel = 10; break; }  Debug.Log(vel);",
+      "questionTextEn": "What does Debug.Log show?  int vel = 0;  int modo = 2;  switch (modo) { case 1: vel = 5; break; case 2: vel = 10; break; }  Debug.Log(vel);",
+      "correctAnswer": "10",
       "incorrectAnswerPool": [
-        "Se ejecuta también el siguiente case",
-        "Se ejecuta el default",
-        "El switch se repite desde el principio",
-        "Solo se muestra una advertencia"
+        "5",
+        "0",
+        "2",
+        "15"
       ],
-      "correctAnswerEn": "Compile error: you cannot fall through to the next case",
-      "incorrectAnswerPoolEn": [
-        "The next case also runs",
-        "The default runs",
-        "The switch repeats from the start",
-        "Only a warning is shown"
-      ]
+      "explanation": "modo vale 2, así que entra en case 2 y guarda 10 en vel; después del switch se muestra vel.",
+      "explanationEn": "modo is 2, so it runs case 2 and stores 10 in vel; after the switch, vel is shown."
     },
     {
       "id": "sw-facil-17",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué hace break dentro de un switch?",
-      "questionTextEn": "What does break do inside a switch?",
-      "correctAnswer": "Sale del switch y sigue con la instrucción que está después",
-      "incorrectAnswerPool": [
-        "Termina todo el programa",
-        "Vuelve al primer case",
-        "Salta al default",
-        "Repite el case actual"
-      ],
-      "correctAnswerEn": "It leaves the switch and continues with the next statement after it",
-      "incorrectAnswerPoolEn": [
-        "It ends the whole program",
-        "It goes back to the first case",
-        "It jumps to default",
-        "It repeats the current case"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa la palabra que falta para que el código muestre \"Bosque\".",
+      "questionTextEn": "Fill in the missing word so the code shows \"Bosque\".",
+      "codeTemplate": "int nivel = 1;\nswitch (nivel)\n{\n    ____ 1:\n        Debug.Log(\"Bosque\");\n        break;\n}",
+      "expectedAnswer": "case",
+      "explanation": "Cada opción de un switch empieza con case, seguido del valor que se compara y dos puntos.",
+      "explanationEn": "Each option of a switch starts with case, followed by the value being compared and a colon."
     },
     {
       "id": "sw-facil-18",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "Dentro de un método, ¿qué hace return en un case?",
-      "questionTextEn": "Inside a method, what does return do in a case?",
-      "correctAnswer": "Termina el método y devuelve un valor si lo hay",
-      "incorrectAnswerPool": [
-        "Solo sale del switch y sigue el método",
-        "Salta al siguiente case",
-        "Vuelve a evaluar el switch",
-        "No se puede usar return dentro de un switch"
+      "type": "CompletarCodigo",
+      "questionText": "Completa la línea que cierra el case para que el código compile.",
+      "questionTextEn": "Fill in the line that closes the case so the code compiles.",
+      "codeTemplate": "int vidas = 0;\nswitch (vidas)\n{\n    case 0:\n        Debug.Log(\"Game Over\");\n        ____\n}",
+      "expectedAnswer": "break;",
+      "answerVariants": [
+        "break"
       ],
-      "correctAnswerEn": "It ends the method and returns a value if there is one",
-      "incorrectAnswerPoolEn": [
-        "It only leaves the switch and the method goes on",
-        "It jumps to the next case",
-        "It evaluates the switch again",
-        "return cannot be used inside a switch"
-      ]
+      "explanation": "En C# cada case con código termina con break; para salir del switch. Sin él, el código no compila.",
+      "explanationEn": "In C# every case with code ends with break; to leave the switch. Without it, the code does not compile."
     },
     {
       "id": "sw-facil-19",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cuándo conviene usar switch en lugar de muchos if-else?",
-      "questionTextEn": "When is switch better than many if-else?",
-      "correctAnswer": "Cuando se compara una misma variable con muchos valores fijos",
-      "incorrectAnswerPool": [
-        "Cuando hay que repetir código muchas veces",
-        "Cuando se comparan variables distintas en cada condición",
-        "Cuando hay una sola condición",
-        "Cuando el valor es un número decimal que cambia siempre"
-      ],
-      "correctAnswerEn": "When one same variable is compared with many fixed values",
-      "incorrectAnswerPoolEn": [
-        "When code must be repeated many times",
-        "When different variables are compared in each condition",
-        "When there is a single condition",
-        "When the value is a decimal number that always changes"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa para que muestre \"Tienes monedas\" cuando ningún case coincide.",
+      "questionTextEn": "Fill in the blank so it shows \"Tienes monedas\" when no case matches.",
+      "codeTemplate": "int monedas = 7;\nswitch (monedas)\n{\n    case 0:\n        Debug.Log(\"Sin monedas\");\n        break;\n    ____:\n        Debug.Log(\"Tienes monedas\");\n        break;\n}",
+      "expectedAnswer": "default",
+      "explanation": "default se ejecuta cuando el valor no coincide con ningún case; aquí monedas vale 7 y solo hay case 0.",
+      "explanationEn": "default runs when the value matches no case; here monedas is 7 and there is only case 0."
     },
     {
       "id": "sw-facil-20",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué es un enum en C#?",
-      "questionTextEn": "What is an enum in C#?",
-      "correctAnswer": "Un tipo formado por un conjunto de constantes con nombre",
-      "incorrectAnswerPool": [
-        "Una lista que crece al agregar elementos",
-        "Un método que devuelve números",
-        "Un tipo de bucle",
-        "Un comentario especial"
-      ],
-      "correctAnswerEn": "A type made of a set of named constants",
-      "incorrectAnswerPoolEn": [
-        "A list that grows when items are added",
-        "A method that returns numbers",
-        "A kind of loop",
-        "A special comment"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa la palabra que inicia la estructura que elige qué hacer según clima.",
+      "questionTextEn": "Fill in the keyword that starts the structure that chooses what to do based on clima.",
+      "codeTemplate": "string clima = \"lluvia\";\n____ (clima)\n{\n    case \"lluvia\":\n        Debug.Log(\"Usa paraguas\");\n        break;\n}",
+      "expectedAnswer": "switch",
+      "explanation": "switch recibe entre paréntesis la variable que se va a comparar con cada case.",
+      "explanationEn": "switch takes, inside parentheses, the variable that will be compared with each case."
     },
     {
       "id": "sw-facil-21",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "Existe  enum Estado { Quieto, Corriendo }.  ¿Cómo se escribe el miembro Corriendo?",
-      "questionTextEn": "There is  enum Estado { Quieto, Corriendo }.  How is the member Corriendo written?",
-      "correctAnswer": "Estado.Corriendo",
-      "incorrectAnswerPool": [
-        "Estado::Corriendo",
-        "Estado->Corriendo",
-        "Estado(Corriendo)",
-        "Corriendo.Estado"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa la palabra que declara la lista de estados del jugador.",
+      "questionTextEn": "Fill in the keyword that declares the list of player states.",
+      "codeTemplate": "public class Jugador : MonoBehaviour\n{\n    ____ Estado { Idle, Caminar, Saltar }\n\n    Estado actual = Estado.Idle;\n}",
+      "expectedAnswer": "enum",
+      "explanation": "enum crea un tipo con una lista fija de valores con nombre, ideal para los estados de un personaje.",
+      "explanationEn": "enum creates a type with a fixed list of named values, ideal for the states of a character."
     },
     {
       "id": "sw-facil-22",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué es una máquina de estados?",
-      "questionTextEn": "What is a state machine?",
-      "correctAnswer": "Un modelo donde algo está en un estado a la vez y cambia entre ellos",
-      "incorrectAnswerPool": [
-        "Un programa que solo funciona en una máquina",
-        "Un bucle que nunca termina",
-        "Una lista de todos los números enteros",
-        "Un método que no recibe parámetros"
-      ],
-      "correctAnswerEn": "A model where something is in one state at a time and changes between them",
-      "incorrectAnswerPoolEn": [
-        "A program that only works on one machine",
-        "A loop that never ends",
-        "A list of all integer numbers",
-        "A method that takes no parameters"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa el tipo de la variable que guarda el estado del personaje.",
+      "questionTextEn": "Fill in the type of the variable that stores the character state.",
+      "codeTemplate": "// enum Estado { Idle, Caminar, Saltar } está declarado en la clase\n____ actual = Estado.Saltar;\nDebug.Log(actual);",
+      "expectedAnswer": "Estado",
+      "explanation": "Un enum es un tipo: la variable que guarda uno de sus valores se declara con el nombre del enum, aquí Estado.",
+      "explanationEn": "An enum is a type: a variable holding one of its values is declared with the enum name, here Estado."
     },
     {
       "id": "sw-facil-23",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "En una máquina de estados simple, ¿cuántos estados están activos a la vez?",
-      "questionTextEn": "In a simple state machine, how many states are active at once?",
-      "correctAnswer": "Uno",
-      "incorrectAnswerPool": [
-        "Dos",
-        "Todos",
-        "Ninguno",
-        "Depende del número de case"
-      ],
-      "correctAnswerEn": "One",
-      "incorrectAnswerPoolEn": [
-        "Two",
-        "All of them",
-        "None",
-        "It depends on the number of cases"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa el case para que se muestre \"Ataque fuerte\".",
+      "questionTextEn": "Fill in the case so \"Ataque fuerte\" is shown.",
+      "codeTemplate": "string arma = \"espada\";\nswitch (arma)\n{\n    case ____:\n        Debug.Log(\"Ataque fuerte\");\n        break;\n}",
+      "expectedAnswer": "\"espada\"",
+      "explanation": "El case debe tener el mismo texto que arma, entre comillas dobles porque es un string.",
+      "explanationEn": "The case must have the same text as arma, in double quotes because it is a string."
     },
     {
       "id": "sw-facil-24",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "En una máquina de estados, ¿cómo se llama el paso de un estado a otro?",
-      "questionTextEn": "In a state machine, what is moving from one state to another called?",
-      "correctAnswer": "Transición",
-      "incorrectAnswerPool": [
-        "Declaración",
-        "Iteración",
-        "Herencia",
-        "Compilación"
-      ],
-      "correctAnswerEn": "Transition",
-      "incorrectAnswerPoolEn": [
-        "Declaration",
-        "Iteration",
-        "Inheritance",
-        "Compilation"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa el case para que se muestre \"Caminando\".",
+      "questionTextEn": "Fill in the case so \"Caminando\" is shown.",
+      "codeTemplate": "// enum Estado { Idle, Caminar, Saltar } está declarado en la clase\nEstado e = Estado.Caminar;\nswitch (e)\n{\n    case ____:\n        Debug.Log(\"Caminando\");\n        break;\n}",
+      "expectedAnswer": "Estado.Caminar",
+      "explanation": "En un switch sobre un enum, cada case usa un valor del enum con su nombre completo: Estado.Caminar.",
+      "explanationEn": "In a switch over an enum, each case uses an enum value with its full name: Estado.Caminar."
     },
     {
       "id": "sw-facil-25",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué tipo de variable se usa normalmente para guardar el estado actual de un personaje?",
-      "questionTextEn": "What kind of variable is normally used to store the current state of a character?",
-      "correctAnswer": "Una variable de tipo enum",
-      "incorrectAnswerPool": [
-        "Una variable de tipo float",
-        "Una constante de tipo string con el nombre del archivo",
-        "Un arreglo de bool sin nombres",
-        "Una variable de tipo void"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena el código para que muestre \"Bosque\".",
+      "questionTextEn": "Put the code in order so it shows \"Bosque\".",
+      "codeBlocks": [
+        "switch (nivel)",
+        "        Debug.Log(\"Bosque\");",
+        "{",
+        "        break;",
+        "    case 1:",
+        "}",
+        "int nivel = 1;"
       ],
-      "correctAnswerEn": "A variable of an enum type",
-      "incorrectAnswerPoolEn": [
-        "A float variable",
-        "A string constant with the file name",
-        "An array of bool with no names",
-        "A void variable"
-      ]
+      "correctOrder": [
+        6,
+        0,
+        2,
+        4,
+        1,
+        3,
+        5
+      ],
+      "explanation": "Primero se declara nivel; luego va switch, la llave, el case con su código, el break y la llave de cierre.",
+      "explanationEn": "First nivel is declared; then the switch, the brace, the case with its code, the break and the closing brace."
     },
     {
       "id": "sw-facil-26",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Por qué es mejor usar un enum que números sueltos (0, 1, 2) para los estados?",
-      "questionTextEn": "Why is an enum better than loose numbers (0, 1, 2) for states?",
-      "correctAnswer": "Los nombres hacen el código más fácil de leer",
-      "incorrectAnswerPool": [
-        "Porque el enum ocupa menos memoria que cualquier número",
-        "Porque con números el switch no compila",
-        "Porque los números no se pueden comparar",
-        "Porque el enum se ejecuta más rápido siempre"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena el código para que muestre \"Disparo\".",
+      "questionTextEn": "Put the code in order so it shows \"Disparo\".",
+      "codeBlocks": [
+        "    case \"espada\": Debug.Log(\"Corte\"); break;",
+        "{",
+        "    case \"arco\": Debug.Log(\"Disparo\"); break;",
+        "string arma = \"arco\";",
+        "switch (arma)",
+        "}"
       ],
-      "correctAnswerEn": "The names make the code easier to read",
-      "incorrectAnswerPoolEn": [
-        "Because an enum takes less memory than any number",
-        "Because a switch does not compile with numbers",
-        "Because numbers cannot be compared",
-        "Because an enum always runs faster"
-      ]
+      "correctOrder": [
+        3,
+        4,
+        1,
+        0,
+        2,
+        5
+      ],
+      "interchangeableGroups": [
+        [
+          0,
+          2
+        ]
+      ],
+      "explanation": "Los dos case pueden ir en cualquier orden dentro de las llaves: el switch salta directo al que coincide.",
+      "explanationEn": "The two cases can go in any order inside the braces: the switch jumps straight to the matching one."
     },
     {
       "id": "sw-facil-27",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "En una expresión switch, ¿qué símbolo separa el patrón del resultado?  1 ___ \"uno\"",
-      "questionTextEn": "In a switch expression, which symbol separates the pattern from the result?  1 ___ \"one\"",
-      "correctAnswer": "=>",
-      "incorrectAnswerPool": [
-        ":",
-        "->",
-        "=",
-        ";"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena el código para que muestre \"Game Over\" (deja default al final).",
+      "questionTextEn": "Put the code in order so it shows \"Game Over\" (leave default at the end).",
+      "codeBlocks": [
+        "    case 0:",
+        "switch (vidas)",
+        "int vidas = 0;",
+        "        Debug.Log(\"Game Over\");",
+        "}",
+        "{",
+        "        break;",
+        "    default: Debug.Log(\"Sigue\"); break;"
+      ],
+      "correctOrder": [
+        2,
+        1,
+        5,
+        0,
+        3,
+        6,
+        7,
+        4
+      ],
+      "explanation": "vidas vale 0, así que entra en case 0; ese case termina con break antes de que empiece default.",
+      "explanationEn": "vidas is 0, so it runs case 0; that case ends with break before default starts."
     },
     {
       "id": "sw-facil-28",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué diferencia principal hay entre la instrucción switch y la expresión switch?",
-      "questionTextEn": "What is the main difference between the switch statement and the switch expression?",
-      "correctAnswer": "La expresión switch produce un valor que se puede guardar en una variable",
-      "incorrectAnswerPool": [
-        "La instrucción switch no permite default",
-        "La expresión switch solo funciona con enum",
-        "La expresión switch necesita un break en cada brazo",
-        "Ninguna: son idénticas en todo"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena el código para que muestre \"En el aire\" (enum Estado { Idle, Caminar, Saltar }).",
+      "questionTextEn": "Put the code in order so it shows \"En el aire\" (enum Estado { Idle, Caminar, Saltar }).",
+      "codeBlocks": [
+        "    case Estado.Saltar:",
+        "}",
+        "{",
+        "        Debug.Log(\"En el aire\");",
+        "        break;",
+        "Estado e = Estado.Saltar;",
+        "switch (e)"
       ],
-      "correctAnswerEn": "The switch expression produces a value that can be stored in a variable",
-      "incorrectAnswerPoolEn": [
-        "The switch statement does not allow default",
-        "The switch expression only works with enums",
-        "The switch expression needs a break in each arm",
-        "None: they are identical in every way"
-      ]
+      "correctOrder": [
+        5,
+        6,
+        2,
+        0,
+        3,
+        4,
+        1
+      ],
+      "explanation": "Se guarda el estado en e antes del switch; el case usa el valor del enum con su nombre completo.",
+      "explanationEn": "The state is stored in e before the switch; the case uses the enum value with its full name."
     },
     {
       "id": "sw-facil-29",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué tipo de dato tiene el valor de un case en  switch (letra)  si  char letra = 'a';?",
-      "questionTextEn": "What data type must the value of a case have in  switch (letra)  if  char letra = 'a';?",
-      "correctAnswer": "char, escrito entre comillas simples",
-      "incorrectAnswerPool": [
-        "string, escrito entre comillas dobles",
-        "int, escrito sin comillas",
-        "bool, escrito como true o false",
-        "float, escrito con punto decimal"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena el código para que las teclas 1 y 2 muestren \"Mover\".",
+      "questionTextEn": "Put the code in order so keys 1 and 2 show \"Mover\".",
+      "codeBlocks": [
+        "int tecla = 2;",
+        "    case 2:",
+        "{",
+        "        break;",
+        "switch (tecla)",
+        "        Debug.Log(\"Mover\");",
+        "}",
+        "    case 1:"
       ],
-      "correctAnswerEn": "char, written between single quotes",
-      "incorrectAnswerPoolEn": [
-        "string, written between double quotes",
-        "int, written without quotes",
-        "bool, written as true or false",
-        "float, written with a decimal point"
-      ]
+      "correctOrder": [
+        0,
+        4,
+        2,
+        7,
+        1,
+        5,
+        3,
+        6
+      ],
+      "interchangeableGroups": [
+        [
+          1,
+          7
+        ]
+      ],
+      "explanation": "Dos case seguidos sin código entre ellos comparten el mismo bloque; su orden entre sí no importa.",
+      "explanationEn": "Two cases in a row with no code between them share the same block; their order does not matter."
     },
     {
       "id": "sw-facil-30",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cómo se agrupan varios valores para que ejecuten el mismo bloque en un switch clásico?",
-      "questionTextEn": "How are several values grouped to run the same block in a classic switch?",
-      "correctAnswer": "Escribiendo varios case seguidos, sin código entre ellos",
-      "incorrectAnswerPool": [
-        "Separando los valores con comas en un solo case",
-        "Escribiendo un solo case con la palabra all",
-        "Repitiendo el código en cada case sin break",
-        "No se puede agrupar en C#"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena el código para que muestre 5.",
+      "questionTextEn": "Put the code in order so it shows 5.",
+      "codeBlocks": [
+        "int vel = 0;",
+        "}",
+        "    case 1: vel = 5; break;",
+        "{",
+        "Debug.Log(vel);",
+        "int modo = 1;",
+        "switch (modo)"
       ],
-      "correctAnswerEn": "Writing several cases in a row, with no code between them",
-      "incorrectAnswerPoolEn": [
-        "Separating the values with commas in a single case",
-        "Writing a single case with the word all",
-        "Repeating the code in each case without break",
-        "Grouping is not possible in C#"
-      ]
+      "correctOrder": [
+        0,
+        5,
+        6,
+        3,
+        2,
+        1,
+        4
+      ],
+      "interchangeableGroups": [
+        [
+          0,
+          5
+        ]
+      ],
+      "explanation": "Las variables se declaran antes del switch y Debug.Log va después de cerrarlo, cuando vel ya vale 5.",
+      "explanationEn": "The variables are declared before the switch and Debug.Log goes after it closes, when vel is already 5."
     },
     {
       "id": "sw-facil-31",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Importa el orden en que se escriben los case cuando son valores distintos?",
-      "questionTextEn": "Does the order of the cases matter when they are different values?",
-      "correctAnswer": "No, se ejecuta el que coincide con el valor",
-      "incorrectAnswerPool": [
-        "Sí, siempre se ejecuta el primero escrito",
-        "Sí, siempre se ejecuta el último escrito",
-        "Sí, deben estar ordenados de menor a mayor",
-        "Sí, el default debe ir primero"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena el enum para que Idle valga 0, Caminar valga 1 y Saltar valga 2.",
+      "questionTextEn": "Put the enum in order so Idle is 0, Caminar is 1 and Saltar is 2.",
+      "codeBlocks": [
+        "    Idle,",
+        "    Saltar",
+        "}",
+        "{",
+        "enum Estado",
+        "    Caminar,"
       ],
-      "correctAnswerEn": "No, the one that matches the value runs",
-      "incorrectAnswerPoolEn": [
-        "Yes, the first one written always runs",
-        "Yes, the last one written always runs",
-        "Yes, they must be sorted from lowest to highest",
-        "Yes, default must go first"
-      ]
+      "correctOrder": [
+        4,
+        3,
+        0,
+        5,
+        1,
+        2
+      ],
+      "explanation": "El primer valor del enum vale 0 y cada uno suma 1; el último no lleva coma.",
+      "explanationEn": "The first enum value is 0 and each next one adds 1; the last one has no comma."
     },
     {
       "id": "sw-facil-32",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué número tiene por defecto el primer miembro de un enum?",
-      "questionTextEn": "What number does the first member of an enum have by default?",
-      "correctAnswer": "0",
-      "incorrectAnswerPool": [
-        "1",
-        "-1",
-        "10",
-        "No tiene número"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena el código para que muestre primero Idle y luego Caminar.",
+      "questionTextEn": "Put the code in order so it shows Idle first and then Caminar.",
+      "codeBlocks": [
+        "Debug.Log(e);",
+        "Estado e = Estado.Idle;",
+        "e = Estado.Caminar;",
+        "Debug.Log(e);"
       ],
-      "correctAnswerEn": "0",
-      "incorrectAnswerPoolEn": [
-        "1",
-        "-1",
-        "10",
-        "It has no number"
-      ]
+      "correctOrder": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "explanation": "Se muestra e antes de cambiarla y otra vez después: así se ve el cambio de estado de Idle a Caminar.",
+      "explanationEn": "e is shown before changing it and again afterwards: that shows the state change from Idle to Caminar."
     },
     {
       "id": "sw-facil-33",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué hace el guion bajo _ como último brazo de una expresión switch?",
-      "questionTextEn": "What does the underscore _ do as the last arm of a switch expression?",
-      "correctAnswer": "Atiende cualquier valor que no coincidió antes",
-      "incorrectAnswerPool": [
-        "Marca el final de la expresión",
-        "Ignora toda la expresión",
-        "Repite el primer brazo",
-        "Declara una variable llamada _"
+      "type": "DetectarError",
+      "questionText": "¿Cuál de estos case no compila dentro de switch (vidas)?\nint vidas = 3;",
+      "questionTextEn": "Which of these cases does not compile inside switch (vidas)?\nint vidas = 3;",
+      "codeSnippetsOptions": [
+        "case 1: Debug.Log(\"Una vida\"); break;",
+        "case 2: Debug.Log(\"Dos vidas\"); break;",
+        "case 3: Debug.Log(\"Tres vidas\");",
+        "default: Debug.Log(\"Muchas\"); break;"
       ],
-      "correctAnswerEn": "It handles any value that did not match before",
-      "incorrectAnswerPoolEn": [
-        "It marks the end of the expression",
-        "It ignores the whole expression",
-        "It repeats the first arm",
-        "It declares a variable called _"
-      ]
+      "buggyIndex": 2,
+      "explanation": "A case 3 le falta el break: en C# todo case con código debe terminar con break.",
+      "explanationEn": "case 3 is missing its break: in C#, every case with code must end with break."
+    },
+    {
+      "id": "sw-facil-34",
+      "category": "SwitchEstados",
+      "difficulty": "Facil",
+      "type": "DetectarError",
+      "questionText": "¿Qué declaración de enum no compila?",
+      "questionTextEn": "Which enum declaration does not compile?",
+      "codeSnippetsOptions": [
+        "enum Estado { Idle, Caminar }",
+        "enum Arma { Espada, Arco, Hacha }",
+        "enum Nivel = { Bosque, Cueva };",
+        "enum Clima { Sol, Lluvia }"
+      ],
+      "buggyIndex": 2,
+      "explanation": "Un enum no se asigna con =: se escribe enum, el nombre y los valores entre llaves.",
+      "explanationEn": "An enum is not assigned with =: you write enum, the name and the values inside braces."
+    },
+    {
+      "id": "sw-facil-35",
+      "category": "SwitchEstados",
+      "difficulty": "Facil",
+      "type": "DetectarError",
+      "questionText": "¿Cuál de estos case no compila dentro de switch (arma)?\nstring arma = \"arco\";",
+      "questionTextEn": "Which of these cases does not compile inside switch (arma)?\nstring arma = \"arco\";",
+      "codeSnippetsOptions": [
+        "case \"arco\": Debug.Log(\"Lejos\"); break;",
+        "case \"espada\": Debug.Log(\"Cerca\"); break;",
+        "case 5: Debug.Log(\"Fuerte\"); break;",
+        "default: Debug.Log(\"Puños\"); break;"
+      ],
+      "buggyIndex": 2,
+      "explanation": "arma es un string, así que cada case debe ser un texto entre comillas; 5 es un int y no compila.",
+      "explanationEn": "arma is a string, so every case must be text in quotes; 5 is an int and does not compile."
     },
     {
       "id": "sw-facil-36",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int n = 7;  switch (n) { case 1: Console.Write(\"A\"); break; case 2: Console.Write(\"B\"); break; }  Console.Write(\"Fin\");",
-      "questionTextEn": "What does it print?  int n = 7;  switch (n) { case 1: Console.Write(\"A\"); break; case 2: Console.Write(\"B\"); break; }  Console.Write(\"Fin\");",
-      "correctAnswer": "Fin",
-      "incorrectAnswerPool": [
-        "A",
-        "B",
-        "ABFin",
-        "No muestra nada"
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila dentro de switch (monedas)?\nint monedas = 0;",
+      "questionTextEn": "Which one does not compile inside switch (monedas)?\nint monedas = 0;",
+      "codeSnippetsOptions": [
+        "case 0: Debug.Log(\"Sin oro\"); break;",
+        "else: Debug.Log(\"Con oro\"); break;",
+        "default: Debug.Log(\"Con oro\"); break;",
+        "case 10: Debug.Log(\"Rico\"); break;"
       ],
-      "explanation": "Ningún case coincide y no hay default, así que solo se ejecuta lo que está después del switch.",
-      "explanationEn": "No case matches and there is no default, so only the code after the switch runs."
+      "buggyIndex": 1,
+      "explanation": "else es parte de if/else; dentro de un switch el caso por defecto se escribe con default.",
+      "explanationEn": "else is part of if/else; inside a switch the fallback case is written with default."
+    },
+    {
+      "id": "sw-facil-37",
+      "category": "SwitchEstados",
+      "difficulty": "Facil",
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila?\nEstado es un enum con los valores Idle, Caminar y Saltar.",
+      "questionTextEn": "Which one does not compile?\nEstado is an enum with the values Idle, Caminar and Saltar.",
+      "codeSnippetsOptions": [
+        "Estado a = Estado.Idle;",
+        "Estado b = Estado.Caminar;",
+        "Estado c = Saltar;",
+        "Debug.Log(Estado.Saltar);"
+      ],
+      "buggyIndex": 2,
+      "explanation": "Los valores de un enum se escriben con el nombre del enum delante: Estado.Saltar, no solo Saltar.",
+      "explanationEn": "Enum values are written with the enum name in front: Estado.Saltar, not just Saltar."
     },
     {
       "id": "sw-facil-38",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string s = \"Rojo\";  switch (s) { case \"rojo\": Console.Write(\"Alto\"); break; default: Console.Write(\"Otro\"); break; }",
-      "questionTextEn": "What does it print?  string s = \"Rojo\";  switch (s) { case \"rojo\": Console.Write(\"Alto\"); break; default: Console.Write(\"Otro\"); break; }",
-      "correctAnswer": "Otro",
-      "incorrectAnswerPool": [
-        "Alto",
-        "Rojo",
-        "AltoOtro",
-        "No muestra nada"
+      "type": "DetectarError",
+      "questionText": "¿Cuál no muestra \"Cueva\"?\nint nivel = 2;",
+      "questionTextEn": "Which one does not show \"Cueva\"?\nint nivel = 2;",
+      "codeSnippetsOptions": [
+        "switch (nivel) { case 2: Debug.Log(\"Cueva\"); break; }",
+        "switch (nivel) { default: Debug.Log(\"Cueva\"); break; }",
+        "switch (nivel) { case 1: Debug.Log(\"Cueva\"); break; }",
+        "switch (nivel) { case 1: case 2: Debug.Log(\"Cueva\"); break; }"
       ],
-      "explanation": "Las comparaciones de texto distinguen mayúsculas: \"Rojo\" no es \"rojo\".",
-      "explanationEn": "Text comparisons are case-sensitive: \"Rojo\" is not \"rojo\"."
+      "buggyIndex": 2,
+      "explanation": "nivel vale 2 y ese switch solo tiene case 1, sin default, así que no se ejecuta nada.",
+      "explanationEn": "nivel is 2 and that switch only has case 1, with no default, so nothing runs."
     },
     {
       "id": "sw-facil-39",
       "category": "SwitchEstados",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int m = 2;  switch (m) { case 1: case 2: case 3: Console.Write(\"Pocos\"); break; default: Console.Write(\"Muchos\"); break; }",
-      "questionTextEn": "What does it print?  int m = 2;  switch (m) { case 1: case 2: case 3: Console.Write(\"Pocos\"); break; default: Console.Write(\"Muchos\"); break; }",
-      "correctAnswer": "Pocos",
-      "incorrectAnswerPool": [
-        "Muchos",
-        "PocosMuchos",
-        "No muestra nada",
-        "2"
-      ]
-    },
-    {
-      "id": "sw-facil-41",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int x = 2;  switch (x) { default: Console.Write(\"D\"); break; case 2: Console.Write(\"Dos\"); break; }",
-      "questionTextEn": "What does it print?  int x = 2;  switch (x) { default: Console.Write(\"D\"); break; case 2: Console.Write(\"Dos\"); break; }",
-      "correctAnswer": "Dos",
-      "incorrectAnswerPool": [
-        "D",
-        "DDos",
-        "DosD",
-        "No muestra nada"
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila?\nint vel = 1;",
+      "questionTextEn": "Which one does not compile?\nint vel = 1;",
+      "codeSnippetsOptions": [
+        "switch (vel) { case 0: case 2: vel = 6; break; }",
+        "switch (vel) { case 1: vel = 5; break; case 1: vel = 6; break; }",
+        "switch (vel) { default: vel = 0; break; }",
+        "switch (vel) { case 3: vel = 9; break; }"
       ],
-      "explanation": "default solo se usa si ningún case coincide, esté donde esté escrito.",
-      "explanationEn": "default is only used when no case matches, wherever it is written."
+      "buggyIndex": 1,
+      "explanation": "Un switch no puede tener dos case con el mismo valor: el programa no sabría cuál elegir.",
+      "explanationEn": "A switch cannot have two cases with the same value: the program would not know which one to pick."
     },
     {
-      "id": "sw-facil-42",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene p al final?  int op = 2;  int p = 0;  switch (op) { case 1: p = 10; break; case 2: p = 20; break; default: p = 30; break; }",
-      "questionTextEn": "What is the value of p at the end?  int op = 2;  int p = 0;  switch (op) { case 1: p = 10; break; case 2: p = 20; break; default: p = 30; break; }",
-      "correctAnswer": "20",
-      "incorrectAnswerPool": [
-        "0",
-        "10",
-        "30",
-        "60"
-      ]
-    },
-    {
-      "id": "sw-facil-47",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene r al final?  int n = 2;  string r = n switch { 1 => \"uno\", 2 => \"dos\", _ => \"otro\" };",
-      "questionTextEn": "What is the value of r at the end?  int n = 2;  string r = n switch { 1 => \"uno\", 2 => \"dos\", _ => \"otro\" };",
-      "correctAnswer": "dos",
-      "incorrectAnswerPool": [
-        "uno",
-        "otro",
-        "n",
-        "unodosotro"
-      ]
-    },
-    {
-      "id": "sw-facil-48",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene r al final?  int n = 5;  string r = n switch { 1 => \"uno\", 2 => \"dos\", _ => \"otro\" };",
-      "questionTextEn": "What is the value of r at the end?  int n = 5;  string r = n switch { 1 => \"uno\", 2 => \"dos\", _ => \"otro\" };",
-      "correctAnswer": "otro",
-      "incorrectAnswerPool": [
-        "uno",
-        "dos",
-        "5",
-        "unodos"
-      ]
-    },
-    {
-      "id": "sw-facil-50",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene p al final?  char c = 'b';  int p = c switch { 'a' => 1, 'b' => 2, _ => 0 };",
-      "questionTextEn": "What is the value of p at the end?  char c = 'b';  int p = c switch { 'a' => 1, 'b' => 2, _ => 0 };",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "0",
-        "1",
-        "3",
-        "b"
-      ]
-    },
-    {
-      "id": "sw-facil-51",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = 2, b = 3;  switch (a + b) { case 5: Console.Write(\"Cinco\"); break; default: Console.Write(\"Otro\"); break; }",
-      "questionTextEn": "What does it print?  int a = 2, b = 3;  switch (a + b) { case 5: Console.Write(\"Cinco\"); break; default: Console.Write(\"Otro\"); break; }",
-      "correctAnswer": "Cinco",
-      "incorrectAnswerPool": [
-        "Otro",
-        "5",
-        "CincoOtro",
-        "No muestra nada"
-      ]
-    },
-    {
-      "id": "sw-facil-55",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  enum Estado { Quieto, Corriendo, Saltando }  Console.Write((int)Estado.Saltando);",
-      "questionTextEn": "What does it print?  enum Estado { Quieto, Corriendo, Saltando }  Console.Write((int)Estado.Saltando);",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "0",
-        "1",
-        "3",
-        "Saltando"
-      ]
-    },
-    {
-      "id": "sw-facil-56",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  enum Nivel { Bajo = 1, Medio, Alto }  Console.Write((int)Nivel.Alto);",
-      "questionTextEn": "What does it print?  enum Nivel { Bajo = 1, Medio, Alto }  Console.Write((int)Nivel.Alto);",
-      "correctAnswer": "3",
-      "incorrectAnswerPool": [
-        "2",
-        "1",
-        "0",
-        "Alto"
-      ]
-    },
-    {
-      "id": "sw-facil-57",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué ocurre al compilar este código?  int n = 1;  switch (n) { case 1: Console.Write(\"A\"); break; case 1: Console.Write(\"B\"); break; }",
-      "questionTextEn": "What happens when this code is compiled?  int n = 1;  switch (n) { case 1: Console.Write(\"A\"); break; case 1: Console.Write(\"B\"); break; }",
-      "correctAnswer": "Error de compilación",
-      "correctAnswerEn": "Compile error",
-      "incorrectAnswerPool": [
-        "Compila y se ejecuta sin errores",
-        "Compila, pero lanza una excepción al ejecutarse",
-        "Compila con una advertencia pero funciona",
-        "Compila y muestra un mensaje en la consola"
-      ],
-      "incorrectAnswerPoolEn": [
-        "It compiles and runs without errors",
-        "It compiles but throws an exception at run time",
-        "It compiles with a warning but works",
-        "It compiles and prints a message to the console"
-      ]
-    },
-    {
-      "id": "sw-facil-58",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué ocurre al compilar este código?  int n = 2;  switch (n) { case 1: Console.Write(\"A\"); break; default: Console.Write(\"B\"); }",
-      "questionTextEn": "What happens when this code is compiled?  int n = 2;  switch (n) { case 1: Console.Write(\"A\"); break; default: Console.Write(\"B\"); }",
-      "correctAnswer": "Error de compilación",
-      "correctAnswerEn": "Compile error",
-      "incorrectAnswerPool": [
-        "Compila y se ejecuta sin errores",
-        "Compila, pero lanza una excepción al ejecutarse",
-        "Compila con una advertencia pero funciona",
-        "Compila y muestra un mensaje en la consola"
-      ],
-      "incorrectAnswerPoolEn": [
-        "It compiles and runs without errors",
-        "It compiles but throws an exception at run time",
-        "It compiles with a warning but works",
-        "It compiles and prints a message to the console"
-      ]
-    },
-    {
-      "id": "sw-facil-59",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para que muestre Uno.",
-      "questionTextEn": "Fill in the blank so it prints Uno.",
-      "codeTemplate": "int n = 1;\nswitch (n)\n{\n    ____ 1:\n        Console.Write(\"Uno\");\n        break;\n}",
-      "expectedAnswer": "case"
-    },
-    {
-      "id": "sw-facil-60",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para terminar el case.",
-      "questionTextEn": "Fill in the blank to end the case.",
-      "codeTemplate": "int n = 1;\nswitch (n)\n{\n    case 1:\n        Console.Write(\"Uno\");\n        ____;\n}\nConsole.Write(\"Fin\");",
-      "expectedAnswer": "break"
-    },
-    {
-      "id": "sw-facil-61",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el caso por defecto.",
-      "questionTextEn": "Fill in the default case.",
-      "codeTemplate": "int n = 8;\nswitch (n)\n{\n    case 1: Console.Write(\"Uno\"); break;\n    ____: Console.Write(\"Otro\"); break;\n}",
-      "expectedAnswer": "default"
-    },
-    {
-      "id": "sw-facil-62",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa la palabra que inicia la instrucción.",
-      "questionTextEn": "Fill in the keyword that starts the statement.",
-      "codeTemplate": "int dia = 2;\n____ (dia)\n{\n    case 2: Console.Write(\"Martes\"); break;\n}",
-      "expectedAnswer": "switch"
-    },
-    {
-      "id": "sw-facil-63",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa la palabra que declara el tipo de estados.",
-      "questionTextEn": "Fill in the keyword that declares the states type.",
-      "codeTemplate": "____ Luz { Rojo, Amarillo, Verde }",
-      "expectedAnswer": "enum"
-    },
-    {
-      "id": "sw-facil-64",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para que se muestre Siga.\nenum Luz { Rojo, Amarillo, Verde }",
-      "questionTextEn": "Fill in the blank so it prints Siga.\nenum Luz { Rojo, Amarillo, Verde }",
-      "codeTemplate": "Luz l = Luz.____;\nswitch (l)\n{\n    case Luz.Rojo: Console.Write(\"Alto\"); break;\n    case Luz.Verde: Console.Write(\"Siga\"); break;\n}",
-      "expectedAnswer": "Verde"
-    },
-    {
-      "id": "sw-facil-65",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el símbolo que separa patrón y resultado.",
-      "questionTextEn": "Fill in the symbol that separates pattern and result.",
-      "codeTemplate": "int n = 2;\nstring r = n switch\n{\n    1 => \"uno\",\n    2 ____ \"dos\",\n    _ => \"otro\"\n};\nConsole.Write(r);",
-      "expectedAnswer": "=>"
-    },
-    {
-      "id": "sw-facil-66",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el brazo que atiende cualquier otro valor.",
-      "questionTextEn": "Fill in the arm that handles any other value.",
-      "codeTemplate": "int n = 9;\nstring r = n switch\n{\n    1 => \"uno\",\n    ____ => \"otro\"\n};\nConsole.Write(r);",
-      "expectedAnswer": "_"
-    },
-    {
-      "id": "sw-facil-67",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el símbolo que cierra la etiqueta del case.",
-      "questionTextEn": "Fill in the symbol that closes the case label.",
-      "codeTemplate": "int n = 1;\nswitch (n)\n{\n    case 1____\n        Console.Write(\"Uno\");\n        break;\n}",
-      "expectedAnswer": ":"
-    },
-    {
-      "id": "sw-facil-68",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el valor del case para un char.",
-      "questionTextEn": "Fill in the case value for a char.",
-      "codeTemplate": "char c = 'b';\nswitch (c)\n{\n    case ____: Console.Write(\"B\"); break;\n    default: Console.Write(\"?\"); break;\n}",
-      "expectedAnswer": "'b'"
-    },
-    {
-      "id": "sw-facil-69",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el valor del case para un string.",
-      "questionTextEn": "Fill in the case value for a string.",
-      "codeTemplate": "string color = \"rojo\";\nswitch (color)\n{\n    case ____: Console.Write(\"Alto\"); break;\n    default: Console.Write(\"?\"); break;\n}",
-      "expectedAnswer": "\"rojo\""
-    },
-    {
-      "id": "sw-facil-70",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el break del caso por defecto.",
-      "questionTextEn": "Fill in the break of the default case.",
-      "codeTemplate": "int n = 5;\nswitch (n)\n{\n    case 1: Console.Write(\"Uno\"); break;\n    default:\n        Console.Write(\"Otro\");\n        ____;\n}\nConsole.Write(\"Fin\");",
-      "expectedAnswer": "break"
-    },
-    {
-      "id": "sw-facil-71",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para agrupar los casos 1 y 2.",
-      "questionTextEn": "Fill in the blank to group cases 1 and 2.",
-      "codeTemplate": "int n = 2;\nswitch (n)\n{\n    case 1:\n    ____ 2:\n        Console.Write(\"Poco\");\n        break;\n}",
-      "expectedAnswer": "case"
-    },
-    {
-      "id": "sw-facil-72",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el estado inicial del personaje.\nenum Estado { Quieto, Corriendo }",
-      "questionTextEn": "Fill in the initial state of the character.\nenum Estado { Quieto, Corriendo }",
-      "codeTemplate": "Estado e = Estado.____;\nswitch (e)\n{\n    case Estado.Quieto: Console.Write(\"Descansa\"); break;\n    case Estado.Corriendo: Console.Write(\"Corre\"); break;\n}",
-      "expectedAnswer": "Quieto"
-    },
-    {
-      "id": "sw-facil-73",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el resultado del brazo por defecto.",
-      "questionTextEn": "Fill in the result of the default arm.",
-      "codeTemplate": "int n = 7;\nstring r = n switch\n{\n    1 => \"uno\",\n    2 => \"dos\",\n    _ => ____\n};\nConsole.Write(r);",
-      "expectedAnswer": "\"otro\""
-    },
-    {
-      "id": "sw-facil-74",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el switch que muestra Dos.",
-      "questionTextEn": "Put the switch that prints Dos in order.",
-      "codeBlocks": [
-        "int n = 2;",
-        "switch (n)",
-        "{",
-        "    case 2:",
-        "        Console.Write(\"Dos\");",
-        "        break;",
-        "}"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    {
-      "id": "sw-facil-75",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el switch con caso por defecto.",
-      "questionTextEn": "Put the switch with a default case in order.",
-      "codeBlocks": [
-        "int n = 5;",
-        "switch (n)",
-        "{",
-        "    case 1: Console.Write(\"Uno\"); break;",
-        "    default: Console.Write(\"Otro\"); break;",
-        "}"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
-      "id": "sw-facil-76",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el switch de colores.",
-      "questionTextEn": "Put the color switch in order.",
-      "codeBlocks": [
-        "string color = \"rojo\";",
-        "switch (color)",
-        "{",
-        "    case \"rojo\":",
-        "        Console.Write(\"Alto\");",
-        "        break;",
-        "}"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    {
-      "id": "sw-facil-77",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena la expresión switch.",
-      "questionTextEn": "Put the switch expression in order.",
-      "codeBlocks": [
-        "int n = 1;",
-        "string r = n switch",
-        "{",
-        "    1 => \"uno\",",
-        "    _ => \"otro\"",
-        "};",
-        "Console.Write(r);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    {
-      "id": "sw-facil-78",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el switch que agrupa dos casos.",
-      "questionTextEn": "Put the switch that groups two cases in order.",
-      "codeBlocks": [
-        "int n = 3;",
-        "switch (n)",
-        "{",
-        "    case 3:",
-        "    case 4:",
-        "        Console.Write(\"Medio\");",
-        "        break;",
-        "}"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ]
-    },
-    {
-      "id": "sw-facil-79",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el switch del semáforo.\nenum Luz { Rojo, Amarillo, Verde }",
-      "questionTextEn": "Put the traffic light switch in order.\nenum Luz { Rojo, Amarillo, Verde }",
-      "codeBlocks": [
-        "Luz l = Luz.Rojo;",
-        "switch (l)",
-        "{",
-        "    case Luz.Rojo:",
-        "        Console.Write(\"Alto\");",
-        "        break;",
-        "}"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    {
-      "id": "sw-facil-80",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el switch de la letra.",
-      "questionTextEn": "Put the letter switch in order.",
-      "codeBlocks": [
-        "char c = 'a';",
-        "switch (c)",
-        "{",
-        "    case 'a':",
-        "        Console.Write(\"Vocal\");",
-        "        break;",
-        "}"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    {
-      "id": "sw-facil-81",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena la calculadora simple.",
-      "questionTextEn": "Put the simple calculator in order.",
-      "codeBlocks": [
-        "char op = '+'; int r = 0;",
-        "switch (op)",
-        "{",
-        "    case '+':",
-        "        r = 3 + 4;",
-        "        break;",
-        "}",
-        "Console.Write(r);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ]
-    },
-    {
-      "id": "sw-facil-82",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el cambio de estado.\nenum Estado { Quieto, Corriendo }",
-      "questionTextEn": "Put the state change in order.\nenum Estado { Quieto, Corriendo }",
-      "codeBlocks": [
-        "Estado e = Estado.Quieto;",
-        "switch (e)",
-        "{",
-        "    case Estado.Quieto:",
-        "        e = Estado.Corriendo;",
-        "        break;",
-        "}",
-        "Console.Write(e);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ]
-    },
-    {
-      "id": "sw-facil-83",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el switch sobre un string.",
-      "questionTextEn": "Put the switch on a string in order.",
-      "codeBlocks": [
-        "string s = \"b\";",
-        "switch (s)",
-        "{",
-        "    case \"a\": Console.Write(\"A\"); break;",
-        "    case \"b\": Console.Write(\"B\"); break;",
-        "}"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
-      "id": "sw-facil-84",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el switch con dos case.",
-      "questionTextEn": "Put the switch with two cases in order.",
-      "codeBlocks": [
-        "int n = 2;",
-        "switch (n)",
-        "{",
-        "    case 1: Console.Write(\"Uno\"); break;",
-        "    case 2: Console.Write(\"Dos\"); break;",
-        "}"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
-      "id": "sw-facil-85",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena la expresión switch con enum.\nenum Luz { Rojo, Amarillo, Verde }",
-      "questionTextEn": "Put the switch expression with an enum in order.\nenum Luz { Rojo, Amarillo, Verde }",
-      "codeBlocks": [
-        "Luz l = Luz.Amarillo;",
-        "string r = l switch",
-        "{",
-        "    Luz.Rojo => \"Alto\",",
-        "    _ => \"Siga\"",
-        "};",
-        "Console.Write(r);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    {
-      "id": "sw-facil-86",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el programa que suma según el nivel.",
-      "questionTextEn": "Put the program that adds according to the level in order.",
-      "codeBlocks": [
-        "int nivel = 2; int bono = 0;",
-        "switch (nivel)",
-        "{",
-        "    case 2:",
-        "        bono = 10;",
-        "        break;",
-        "}",
-        "Console.Write(bono);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ]
-    },
-    {
-      "id": "sw-facil-87",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena la expresión switch que da un número.",
-      "questionTextEn": "Put the switch expression that gives a number in order.",
-      "codeBlocks": [
-        "char c = 'b';",
-        "int p = c switch",
-        "{",
-        "    'a' => 1,",
-        "    'b' => 2,",
-        "    _ => 0",
-        "};",
-        "Console.Write(p);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ]
-    },
-    {
-      "id": "sw-facil-88",
+      "id": "sw-facil-40",
       "category": "SwitchEstados",
       "difficulty": "Facil",
       "type": "DetectarError",
-      "questionText": "¿Qué switch no compila?\nint n = 1; int x = 0;",
-      "questionTextEn": "Which switch does not compile?\nint n = 1; int x = 0;",
+      "questionText": "¿Cuál no muestra Saltar?\nEstado e = Estado.Saltar;  (enum Estado { Idle, Caminar, Saltar })",
+      "questionTextEn": "Which one does not show Saltar?\nEstado e = Estado.Saltar;  (enum Estado { Idle, Caminar, Saltar })",
       "codeSnippetsOptions": [
-        "switch (n) { case 1: x = 1; break; }",
-        "switch (n) { case 1: x = 1; case 2: x = 2; break; }",
-        "switch (n) { case 1: case 2: x = 1; break; }",
-        "switch (n) { default: x = 0; break; }"
+        "Debug.Log(e);",
+        "Debug.Log(Estado.Saltar);",
+        "Debug.Log(\"Saltar\");",
+        "Debug.Log((int)e);"
       ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "sw-facil-89",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué switch tiene un case repetido?\nint n = 1;",
-      "questionTextEn": "Which switch has a repeated case?\nint n = 1;",
-      "codeSnippetsOptions": [
-        "switch (n) { case 1: break; case 2: break; }",
-        "switch (n) { case 1: break; case 2: break; case 1: break; }",
-        "switch (n) { case 1: break; default: break; }"
-      ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "sw-facil-90",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "El switch evalúa un int. ¿Qué case no compila?\nint n = 1;",
-      "questionTextEn": "The switch evaluates an int. Which case does not compile?\nint n = 1;",
-      "codeSnippetsOptions": [
-        "switch (n) { case 1: break; }",
-        "switch (n) { case 2: break; }",
-        "switch (n) { case 3: break; }",
-        "switch (n) { case \"4\": break; }"
-      ],
-      "buggyIndex": 3
-    },
-    {
-      "id": "sw-facil-91",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué fragmento NO compila?\nstring s = \"rojo\";",
-      "questionTextEn": "Which fragment does NOT compile?\nstring s = \"rojo\";",
-      "codeSnippetsOptions": [
-        "switch (s) { case \"rojo\": break; }",
-        "switch (s) { case \"azul\": break; }",
-        "switch (s) { case rojo: break; }"
-      ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "sw-facil-92",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué switch tiene dos casos por defecto?\nint n = 1;",
-      "questionTextEn": "Which switch has two default cases?\nint n = 1;",
-      "codeSnippetsOptions": [
-        "switch (n) { case 1: break; default: break; }",
-        "switch (n) { default: break; case 1: break; }",
-        "switch (n) { default: break; default: break; }",
-        "switch (n) { case 1: break; case 2: break; }"
-      ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "sw-facil-93",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué switch usa un miembro del enum que no existe?\nLuz l = Luz.Rojo; enum Luz { Rojo, Amarillo, Verde }",
-      "questionTextEn": "Which switch uses an enum member that does not exist?\nLuz l = Luz.Rojo; enum Luz { Rojo, Amarillo, Verde }",
-      "codeSnippetsOptions": [
-        "switch (l) { case Luz.Rojo: break; }",
-        "switch (l) { case Luz.Verde: break; }",
-        "switch (l) { case Luz.Naranja: break; }",
-        "switch (l) { case Luz.Amarillo: break; }"
-      ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "sw-facil-94",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué expresión switch no compila?\nint n = 1;",
-      "questionTextEn": "Which switch expression does not compile?\nint n = 1;",
-      "codeSnippetsOptions": [
-        "string r = n switch { 1 => \"a\", _ => \"b\" };",
-        "string r = n switch { case 1 => \"a\", _ => \"b\" };",
-        "string r = n switch { 1 => \"a\", 2 => \"b\", _ => \"c\" };"
-      ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "sw-facil-95",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué case está escrito con la sintaxis incorrecta?\nint n = 1;",
-      "questionTextEn": "Which case is written with incorrect syntax?\nint n = 1;",
-      "codeSnippetsOptions": [
-        "switch (n) { case 1: Console.Write(\"A\"); break; }",
-        "switch (n) { case 1; Console.Write(\"A\"); break; }",
-        "switch (n) { case 1: { Console.Write(\"A\"); break; } }",
-        "switch (n) { case 1: Console.Write(\"A\"); return; }"
-      ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "sw-facil-96",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "El programa debe mostrar \"Dos\" cuando n vale 2. ¿Qué switch no lo hace?\nint n = 2;",
-      "questionTextEn": "The program must print \"Dos\" when n is 2. Which switch does not?\nint n = 2;",
-      "codeSnippetsOptions": [
-        "switch (n) { case 1: Console.Write(\"Uno\"); break; case 2: Console.Write(\"Dos\"); break; }",
-        "switch (n) { case 2: Console.Write(\"Dos\"); break; default: Console.Write(\"Otro\"); break; }",
-        "switch (n) { case 1: Console.Write(\"Dos\"); break; case 2: Console.Write(\"Uno\"); break; }",
-        "switch (n) { default: Console.Write(\"Otro\"); break; case 2: Console.Write(\"Dos\"); break; }"
-      ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "sw-facil-97",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "Con la letra 'a' debe mostrar \"Vocal\". ¿Qué switch no lo logra?\nchar c = 'a';",
-      "questionTextEn": "With the letter 'a' it must print \"Vocal\". Which switch fails?\nchar c = 'a';",
-      "codeSnippetsOptions": [
-        "switch (c) { case 'a': case 'e': Console.Write(\"Vocal\"); break; default: Console.Write(\"Otra\"); break; }",
-        "switch (c) { case 'e': case 'a': Console.Write(\"Vocal\"); break; default: Console.Write(\"Otra\"); break; }",
-        "switch (c) { case 'A': case 'e': Console.Write(\"Vocal\"); break; default: Console.Write(\"Otra\"); break; }"
-      ],
-      "buggyIndex": 2,
-      "explanation": "'A' mayúscula y 'a' minúscula son valores distintos.",
-      "explanationEn": "Uppercase 'A' and lowercase 'a' are different values."
-    },
-    {
-      "id": "sw-facil-98",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "El switch evalúa un string. ¿Cuál es el único case que no es válido?\nstring s = \"a\";",
-      "questionTextEn": "The switch evaluates a string. Which is the only invalid case?\nstring s = \"a\";",
-      "codeSnippetsOptions": [
-        "switch (s) { case \"a\": break; }",
-        "switch (s) { case \"b\": break; }",
-        "switch (s) { case \"c\": break; }",
-        "switch (s) { case 4: break; }"
-      ],
-      "buggyIndex": 3
-    },
-    {
-      "id": "sw-facil-99",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué switch usa una variable en un case (y por eso no compila)?\nint n = 1; int m = 2;",
-      "questionTextEn": "Which switch uses a variable in a case (and so does not compile)?\nint n = 1; int m = 2;",
-      "codeSnippetsOptions": [
-        "switch (n) { case 1: break; }",
-        "switch (n) { case m: break; }",
-        "switch (n) { case 2: break; }"
-      ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "sw-facil-100",
-      "category": "SwitchEstados",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué switch no tiene break al final del default y no compila?\nint n = 1; int x = 0;",
-      "questionTextEn": "Which switch has no break at the end of default and does not compile?\nint n = 1; int x = 0;",
-      "codeSnippetsOptions": [
-        "switch (n) { case 1: x = 1; break; default: x = 0; break; }",
-        "switch (n) { case 1: x = 1; break; default: x = 0; }",
-        "switch (n) { default: x = 0; break; }"
-      ],
-      "buggyIndex": 1
+      "buggyIndex": 3,
+      "explanation": "(int)e convierte el estado a su número: Saltar es el tercer valor, así que muestra 2 en lugar del nombre.",
+      "explanationEn": "(int)e converts the state to its number: Saltar is the third value, so it shows 2 instead of the name."
     }
   ]
 }

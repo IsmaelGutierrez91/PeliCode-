@@ -1,1633 +1,813 @@
 {
   "questions": [
     {
-      "id": "loop-dificil-1",
+      "id": "loop-dificil-01",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int i = 0, s = 0;  while (i < 5) { i++; if (i == 3) continue; s += i; }  Console.WriteLine(s);",
-      "questionTextEn": "What does it print?  int i = 0, s = 0;  while (i < 5) { i++; if (i == 3) continue; s += i; }  Console.WriteLine(s);",
-      "correctAnswer": "12",
-      "incorrectAnswerPool": [
-        "15",
-        "10",
-        "9"
-      ]
-    },
-    {
-      "id": "loop-dificil-2",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cuántas veces se ejecuta el cuerpo?  int i = 1;  while (i < 100) { i *= 3; }",
-      "questionTextEn": "How many times does the body run?  int i = 1;  while (i < 100) { i *= 3; }",
+      "questionText": "¿Qué muestra Debug.Log?  int vida = 20;  int t = 0;  while (vida > 0) { vida -= 6; t++; if (t == 2) vida += 5; }  Debug.Log(t);",
+      "questionTextEn": "What does Debug.Log show?  int vida = 20;  int t = 0;  while (vida > 0) { vida -= 6; t++; if (t == 2) vida += 5; }  Debug.Log(t);",
       "correctAnswer": "5",
       "incorrectAnswerPool": [
         "4",
+        "3",
         "6",
-        "33",
-        "99"
-      ]
-    },
-    {
-      "id": "loop-dificil-3",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para saltar los números pares.",
-      "questionTextEn": "Fill in the blank to skip the even numbers.",
-      "codeTemplate": "int i = 0;\nwhile (i < 10)\n{\n    i++;\n    if (i % 2 == 0) ____;\n    Console.WriteLine(i);\n}",
-      "expectedAnswer": "continue"
-    },
-    {
-      "id": "loop-dificil-4",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para sumar los dígitos de un número (123 da 6).",
-      "questionTextEn": "Put the lines in order to add up the digits of a number (123 gives 6).",
-      "codeBlocks": [
-        "int n = 123, suma = 0;",
-        "while (n > 0)",
-        "{",
-        "    suma += n % 10;",
-        "    n /= 10;",
-        "}",
-        "Console.WriteLine(suma);"
+        "2"
       ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
+      "explanation": "t cuenta los turnos. vida pasa por 14, 8 + 5 = 13, 7, 1 y -5: por la curación del turno 2, recién en el turno 5 cae a 0 o menos.",
+      "explanationEn": "t counts the turns. vida goes 14, 8 + 5 = 13, 7, 1 and -5: because of the heal on turn 2, only on turn 5 does it drop to 0 or less."
     },
     {
-      "id": "loop-dificil-5",
+      "id": "loop-dificil-02",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué bloque NO muestra los números del 5 al 1?",
-      "questionTextEn": "Which block does NOT print the numbers from 5 down to 1?",
-      "codeSnippetsOptions": [
-        "int i = 5; while (i >= 1) { Console.WriteLine(i); i--; }",
-        "int i = 5; do { Console.WriteLine(i); i--; } while (i > 0);",
-        "int i = 5; while (i > 1) { Console.WriteLine(i); i--; }",
-        "int i = 6; while (--i > 0) Console.WriteLine(i);"
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int ola = 0;  int n = 0;  while (ola < 3) { int e = 0; while (e < ola) { n++; e++; } ola++; }  Debug.Log(n);",
+      "questionTextEn": "What does Debug.Log show?  int ola = 0;  int n = 0;  while (ola < 3) { int e = 0; while (e < ola) { n++; e++; } ola++; }  Debug.Log(n);",
+      "correctAnswer": "3",
+      "incorrectAnswerPool": [
+        "6",
+        "9",
+        "2",
+        "0"
       ],
-      "buggyIndex": 2
+      "explanation": "El while interno da tantas vueltas como el valor de ola: 0 en la primera, 1 en la segunda y 2 en la tercera. 0 + 1 + 2 = 3.",
+      "explanationEn": "The inner while runs as many times as ola: 0 in the first pass, 1 in the second and 2 in the third. 0 + 1 + 2 = 3."
     },
     {
-      "id": "loop-dificil-6",
+      "id": "loop-dificil-03",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int n = 1;  while (n < 50) n *= 2;  Console.WriteLine(n);",
-      "questionTextEn": "What does it print?  int n = 1;  while (n < 50) n *= 2;  Console.WriteLine(n);",
-      "correctAnswer": "64",
-      "incorrectAnswerPool": [
-        "32",
-        "50",
-        "128"
-      ]
-    },
-    {
-      "id": "loop-dificil-7",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int i = 0;  do { i += 2; } while (i < 7);  Console.WriteLine(i);",
-      "questionTextEn": "What does it print?  int i = 0;  do { i += 2; } while (i < 7);  Console.WriteLine(i);",
-      "correctAnswer": "8",
-      "incorrectAnswerPool": [
-        "6",
-        "7",
-        "10"
-      ]
-    },
-    {
-      "id": "loop-dificil-8",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = 0, b = 10;  while (a < b) { a++; b--; }  Console.WriteLine(a);",
-      "questionTextEn": "What does it print?  int a = 0, b = 10;  while (a < b) { a++; b--; }  Console.WriteLine(a);",
-      "correctAnswer": "5",
-      "incorrectAnswerPool": [
-        "4",
-        "6",
-        "10"
-      ]
-    },
-    {
-      "id": "loop-dificil-9",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cuántas veces se muestra \"x\"?  int i = 10;  while (i > 0) { Console.Write(\"x\"); i -= 3; }",
-      "questionTextEn": "How many times is \"x\" printed?  int i = 10;  while (i > 0) { Console.Write(\"x\"); i -= 3; }",
-      "correctAnswer": "4",
+      "questionText": "¿Qué muestra Debug.Log?  int carga = 0;  do { carga += 3; if (carga % 2 == 0) break; } while (carga < 20);  Debug.Log(carga);",
+      "questionTextEn": "What does Debug.Log show?  int carga = 0;  do { carga += 3; if (carga % 2 == 0) break; } while (carga < 20);  Debug.Log(carga);",
+      "correctAnswer": "6",
       "incorrectAnswerPool": [
         "3",
+        "21",
+        "18",
+        "9"
+      ],
+      "explanation": "carga vale 3 (impar, sigue) y luego 6, que es par: break sale del do-while antes de revisar la condición.",
+      "explanationEn": "carga is 3 (odd, it goes on) and then 6, which is even: break exits the do-while before the condition is checked."
+    },
+    {
+      "id": "loop-dificil-04",
+      "category": "BucleWhileDoWhile",
+      "difficulty": "Dificil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int puntaje = 472;  int suma = 0;  while (puntaje > 0) { suma += puntaje % 10; puntaje /= 10; }  Debug.Log(suma);",
+      "questionTextEn": "What does Debug.Log show?  int puntaje = 472;  int suma = 0;  while (puntaje > 0) { suma += puntaje % 10; puntaje /= 10; }  Debug.Log(suma);",
+      "correctAnswer": "13",
+      "incorrectAnswerPool": [
+        "472",
+        "274",
+        "2",
+        "47"
+      ],
+      "explanation": "% 10 toma la última cifra y /= 10 la quita. Se suman 2, 7 y 4, que dan 13; cuando puntaje llega a 0, para.",
+      "explanationEn": "% 10 takes the last digit and /= 10 removes it. It adds 2, 7 and 4, which gives 13; when puntaje reaches 0, it stops."
+    },
+    {
+      "id": "loop-dificil-05",
+      "category": "BucleWhileDoWhile",
+      "difficulty": "Dificil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int n = 5;  int pasos = 0;  while (n != 1) { if (n % 2 == 0) n /= 2; else n = n * 3 + 1; pasos++; }  Debug.Log(pasos);",
+      "questionTextEn": "What does Debug.Log show?  int n = 5;  int pasos = 0;  while (n != 1) { if (n % 2 == 0) n /= 2; else n = n * 3 + 1; pasos++; }  Debug.Log(pasos);",
+      "correctAnswer": "5",
+      "incorrectAnswerPool": [
+        "4",
+        "6",
+        "16",
+        "3"
+      ],
+      "explanation": "n recorre 5, 16, 8, 4, 2 y 1: si es par se divide entre 2 y si es impar se hace n * 3 + 1. Son 5 pasos hasta llegar a 1.",
+      "explanationEn": "n goes 5, 16, 8, 4, 2 and 1: if even it is divided by 2, if odd it becomes n * 3 + 1. It takes 5 steps to reach 1."
+    },
+    {
+      "id": "loop-dificil-06",
+      "category": "BucleWhileDoWhile",
+      "difficulty": "Dificil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int[] escudo = {3, 0, 4};  int i = 0;  while (i < escudo.Length && escudo[i] != 0) { i++; }  Debug.Log(i);",
+      "questionTextEn": "What does Debug.Log show?  int[] escudo = {3, 0, 4};  int i = 0;  while (i < escudo.Length && escudo[i] != 0) { i++; }  Debug.Log(i);",
+      "correctAnswer": "1",
+      "incorrectAnswerPool": [
+        "3",
+        "0",
+        "2",
+        "4"
+      ],
+      "explanation": "El bucle avanza mientras no encuentre un 0. escudo[1] es 0, así que la condición se vuelve falsa con i = 1.",
+      "explanationEn": "The loop moves on while it does not find a 0. escudo[1] is 0, so the condition becomes false with i = 1."
+    },
+    {
+      "id": "loop-dificil-07",
+      "category": "BucleWhileDoWhile",
+      "difficulty": "Dificil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int mana = 10;  do { mana -= 4; } while (mana > 0);  Debug.Log(mana);",
+      "questionTextEn": "What does Debug.Log show?  int mana = 10;  do { mana -= 4; } while (mana > 0);  Debug.Log(mana);",
+      "correctAnswer": "-2",
+      "incorrectAnswerPool": [
+        "2",
+        "0",
+        "-6",
+        "6"
+      ],
+      "explanation": "mana pasa por 6, 2 y -2. Solo con -2 la condición mana > 0 es falsa, así que el bucle se pasa de 0.",
+      "explanationEn": "mana goes 6, 2 and -2. Only at -2 is mana > 0 false, so the loop goes past 0."
+    },
+    {
+      "id": "loop-dificil-08",
+      "category": "BucleWhileDoWhile",
+      "difficulty": "Dificil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int[] d = {5, 3, 8, 2};  int i = 0;  int m = 0;  while (i < 4) { if (d[i] > m) m = d[i]; i++; }  Debug.Log(m);",
+      "questionTextEn": "What does Debug.Log show?  int[] d = {5, 3, 8, 2};  int i = 0;  int m = 0;  while (i < 4) { if (d[i] > m) m = d[i]; i++; }  Debug.Log(m);",
+      "correctAnswer": "8",
+      "incorrectAnswerPool": [
+        "2",
         "5",
-        "10"
-      ]
+        "18",
+        "4"
+      ],
+      "explanation": "m guarda el valor más alto visto hasta ahora: pasa a 5 y luego a 8. El 3 y el 2 no lo superan.",
+      "explanationEn": "m keeps the highest value seen so far: it becomes 5 and then 8. 3 and 2 do not beat it."
+    },
+    {
+      "id": "loop-dificil-09",
+      "category": "BucleWhileDoWhile",
+      "difficulty": "Dificil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int azul = 0;  int rojo = 5;  while (azul < 3 || rojo > 3) { azul++; rojo--; }  Debug.Log(azul);",
+      "questionTextEn": "What does Debug.Log show?  int azul = 0;  int rojo = 5;  while (azul < 3 || rojo > 3) { azul++; rojo--; }  Debug.Log(azul);",
+      "correctAnswer": "3",
+      "incorrectAnswerPool": [
+        "2",
+        "4",
+        "5",
+        "0"
+      ],
+      "explanation": "Con || basta con que una parte sea verdadera. Tras 3 vueltas azul = 3 y rojo = 2: las dos son falsas y para.",
+      "explanationEn": "With || it is enough for one part to be true. After 3 passes azul = 3 and rojo = 2: both are false and it stops."
     },
     {
       "id": "loop-dificil-10",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué bucle conviene para un menú que se muestra hasta que el usuario elige \"Salir\"?",
-      "questionTextEn": "Which loop fits a menu that is shown until the user picks \"Exit\"?",
-      "correctAnswer": "do-while",
+      "questionText": "¿Cuántas veces se muestra \"Hit\"?  int escudo = 7;  while (escudo != 0) { Debug.Log(\"Hit\"); escudo -= 2; }",
+      "questionTextEn": "How many times is \"Hit\" shown?  int escudo = 7;  while (escudo != 0) { Debug.Log(\"Hit\"); escudo -= 2; }",
+      "correctAnswer": "Sin parar: nunca llega a 0",
       "incorrectAnswerPool": [
-        "for",
-        "foreach",
-        "if"
-      ]
+        "4 veces",
+        "3 veces",
+        "7 veces",
+        "5 veces"
+      ],
+      "correctAnswerEn": "Endlessly: it never reaches 0",
+      "incorrectAnswerPoolEn": [
+        "4 times",
+        "3 times",
+        "7 times",
+        "5 times"
+      ],
+      "explanation": "escudo pasa por 7, 5, 3, 1, -1... siempre es impar, así que nunca vale 0 y la condición != 0 no se vuelve falsa.",
+      "explanationEn": "escudo goes 7, 5, 3, 1, -1... it is always odd, so it never equals 0 and the != 0 condition never becomes false."
     },
     {
       "id": "loop-dificil-11",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para repetir mientras el número no sea 0.",
-      "questionTextEn": "Fill in the blank to repeat while the number is not 0.",
-      "codeTemplate": "int n;\ndo\n{\n    n = int.Parse(Console.ReadLine());\n} while (n ____ 0);",
-      "expectedAnswer": "!="
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int dist = 0;  int turno = 0;  do { dist += 2; turno++; } while (dist < 7 && turno < 5);  Debug.Log(turno);",
+      "questionTextEn": "What does Debug.Log show?  int dist = 0;  int turno = 0;  do { dist += 2; turno++; } while (dist < 7 && turno < 5);  Debug.Log(turno);",
+      "correctAnswer": "4",
+      "incorrectAnswerPool": [
+        "3",
+        "5",
+        "7",
+        "8"
+      ],
+      "explanation": "dist llega a 8 en el turno 4. Como 8 < 7 es falso, todo el && es falso y el do-while para antes del turno 5.",
+      "explanationEn": "dist reaches 8 on turn 4. Since 8 < 7 is false, the whole && is false and the do-while stops before turn 5."
     },
     {
       "id": "loop-dificil-12",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para contar los dígitos de n.",
-      "questionTextEn": "Fill in the blank to count the digits of n.",
-      "codeTemplate": "int digitos = 0;\nwhile (n > 0)\n{\n    n ____ 10;\n    digitos++;\n}",
-      "expectedAnswer": "/="
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int frame = 0;  int luz = 0;  while (frame < 10) { if (frame % 4 == 0) luz++; frame++; }  Debug.Log(luz);",
+      "questionTextEn": "What does Debug.Log show?  int frame = 0;  int luz = 0;  while (frame < 10) { if (frame % 4 == 0) luz++; frame++; }  Debug.Log(luz);",
+      "correctAnswer": "3",
+      "incorrectAnswerPool": [
+        "2",
+        "4",
+        "10",
+        "8"
+      ],
+      "explanation": "La luz se enciende cuando frame % 4 es 0: en los frames 0, 4 y 8. El 0 también cuenta, porque 0 % 4 es 0.",
+      "explanationEn": "The light turns on when frame % 4 is 0: on frames 0, 4 and 8. 0 counts too, because 0 % 4 is 0."
     },
     {
       "id": "loop-dificil-13",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para calcular el factorial de 5.",
-      "questionTextEn": "Put the lines in order to compute the factorial of 5.",
-      "codeBlocks": [
-        "int n = 5, fact = 1;",
-        "while (n > 1)",
-        "{",
-        "    fact *= n;",
-        "    n--;",
-        "}",
-        "Console.WriteLine(fact);"
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int t = 0;  int r = 0;  while (r < 3) { while (true) { t++; if (t % 2 == 0) break; } r++; }  Debug.Log(t);",
+      "questionTextEn": "What does Debug.Log show?  int t = 0;  int r = 0;  while (r < 3) { while (true) { t++; if (t % 2 == 0) break; } r++; }  Debug.Log(t);",
+      "correctAnswer": "6",
+      "incorrectAnswerPool": [
+        "2",
+        "3",
+        "0",
+        "4"
       ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
+      "explanation": "break solo sale del while interno, que suma 2 a t hasta llegar a un par. El externo da 3 vueltas: 2 + 2 + 2 = 6.",
+      "explanationEn": "break only exits the inner while, which adds 2 to t until it reaches an even number. The outer loop runs 3 times: 2 + 2 + 2 = 6."
     },
     {
       "id": "loop-dificil-14",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para pedir intentos hasta adivinar el número secreto.",
-      "questionTextEn": "Put the lines in order to ask for guesses until the secret number is found.",
-      "codeBlocks": [
-        "int intento;",
-        "do",
-        "{",
-        "    intento = int.Parse(Console.ReadLine());",
-        "} while (intento != secreto);",
-        "Console.WriteLine(\"¡Acertaste!\");"
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int n = 1;  int bonus = 0;  while (n <= 10) { if (n % 3 == 0) bonus += n; n++; }  Debug.Log(bonus);",
+      "questionTextEn": "What does Debug.Log show?  int n = 1;  int bonus = 0;  while (n <= 10) { if (n % 3 == 0) bonus += n; n++; }  Debug.Log(bonus);",
+      "correctAnswer": "18",
+      "incorrectAnswerPool": [
+        "3",
+        "30",
+        "55",
+        "9"
       ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
+      "explanation": "Solo se suman los n cuyo resto al dividir entre 3 es 0: 3 + 6 + 9 = 18. Los demás no cumplen el if.",
+      "explanationEn": "Only the values of n whose remainder when divided by 3 is 0 are added: 3 + 6 + 9 = 18. The rest fail the if."
     },
     {
       "id": "loop-dificil-15",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué bloque NO suma los números del 1 al 10 (55)?",
-      "questionTextEn": "Which block does NOT add up the numbers from 1 to 10 (55)?",
-      "codeSnippetsOptions": [
-        "int i = 1, s = 0; while (i <= 10) { s += i; i++; }",
-        "int i = 0, s = 0; while (i < 10) { i++; s += i; }",
-        "int i = 1, s = 0; while (i < 10) { s += i; i++; }",
-        "int i = 10, s = 0; do { s += i; i--; } while (i > 0);"
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int c = 5;  string texto = \"\";  while (c > 0) { texto += c; if (c == 3) break; c--; }  Debug.Log(texto);",
+      "questionTextEn": "What does Debug.Log show?  int c = 5;  string texto = \"\";  while (c > 0) { texto += c; if (c == 3) break; c--; }  Debug.Log(texto);",
+      "correctAnswer": "543",
+      "incorrectAnswerPool": [
+        "12",
+        "345",
+        "54321",
+        "3"
       ],
-      "buggyIndex": 2
+      "explanation": "texto es un string: pega 5, 4 y 3. Al pegar el 3, break sale del bucle antes de restar, así que queda \"543\".",
+      "explanationEn": "texto is a string: it appends 5, 4 and 3. After appending 3, break exits before subtracting, so it is \"543\"."
     },
     {
       "id": "loop-dificil-16",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "En una condición de bucle, ¿qué diferencia hay entre i++ < 3 y ++i < 3?",
-      "questionTextEn": "In a loop condition, what is the difference between i++ < 3 and ++i < 3?",
-      "correctAnswer": "i++ compara con el valor anterior y luego incrementa; ++i incrementa primero y compara con el valor nuevo",
+      "questionText": "Un while y un do-while tienen el mismo bloque y la misma condición, verdadera al inicio. ¿Qué pasa?",
+      "questionTextEn": "A while and a do-while have the same block and the same condition, true at the start. What happens?",
+      "correctAnswer": "Dan la misma cantidad de vueltas",
       "incorrectAnswerPool": [
-        "No hay diferencia en una condición",
-        "i++ incrementa en 2 y ++i en 1",
-        "++i no está permitido dentro de una condición"
+        "El do-while da siempre una vuelta más",
+        "El while da una vuelta más",
+        "El do-while da una sola vuelta",
+        "El while no llega a entrar"
       ],
-      "correctAnswerEn": "i++ compares with the old value and then increments; ++i increments first and compares with the new value",
+      "correctAnswerEn": "They run the same number of passes",
       "incorrectAnswerPoolEn": [
-        "There is no difference in a condition",
-        "i++ increments by 2 and ++i by 1",
-        "++i is not allowed inside a condition"
+        "The do-while always runs one extra pass",
+        "The while runs one extra pass",
+        "The do-while runs only once",
+        "The while never gets in"
       ],
-      "explanation": "Ese orden de evaluación cambia cuántas veces se ejecuta el cuerpo y el valor de i dentro de él.",
-      "explanationEn": "That evaluation order changes how many times the body runs and the value of i inside it."
+      "explanation": "Solo se diferencian en la primera revisión. Si la condición ya es verdadera, los dos entran y luego repiten igual.",
+      "explanationEn": "They only differ in the first check. If the condition is already true, both enter and then repeat the same way."
     },
     {
       "id": "loop-dificil-17",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Por qué es mala idea terminar un bucle con for (double d = 0; d != 1.0; d += 0.1)?",
-      "questionTextEn": "Why is it a bad idea to end a loop with for (double d = 0; d != 1.0; d += 0.1)?",
-      "correctAnswer": "Porque 0.1 no se representa exactamente en binario y d puede no llegar a valer justo 1.0",
-      "incorrectAnswerPool": [
-        "Porque double no admite el operador +=",
-        "Porque el for solo acepta variables enteras",
-        "Porque != no se puede usar con números"
+      "type": "CompletarCodigo",
+      "questionText": "Completa la línea que guarda el daño más alto (muestra 9).",
+      "questionTextEn": "Fill in the line that stores the highest damage (it shows 9).",
+      "codeTemplate": "int[] danos = {4, 9, 2, 7};\nint mayor = danos[0];\nint i = 1;\nwhile (i < danos.Length)\n{\n    if (danos[i] > mayor) ____\n    i++;\n}\nDebug.Log(mayor);",
+      "expectedAnswer": "mayor = danos[i];",
+      "answerVariants": [
+        "mayor = danos[i]"
       ],
-      "correctAnswerEn": "Because 0.1 cannot be represented exactly in binary and d may never be exactly 1.0",
-      "incorrectAnswerPoolEn": [
-        "Because double does not support the += operator",
-        "Because a for loop only accepts integer variables",
-        "Because != cannot be used with numbers"
-      ],
-      "explanation": "Con números decimales binarios conviene comparar con < o <= (o usar un contador entero).",
-      "explanationEn": "With binary floating-point numbers it is better to compare with < or <= (or use an integer counter)."
+      "explanation": "Cuando el daño de la posición i supera a mayor, se guarda en mayor. Así, al terminar, mayor tiene el 9.",
+      "explanationEn": "When the damage at position i beats mayor, it is stored in mayor. So, at the end, mayor holds 9."
     },
     {
       "id": "loop-dificil-18",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "Dentro de un for, un switch contiene break. ¿Qué termina ese break?",
-      "questionTextEn": "Inside a for loop, a switch contains a break. What does that break end?",
-      "correctAnswer": "Solo el switch; el bucle sigue con su siguiente vuelta",
-      "incorrectAnswerPool": [
-        "El bucle for completo",
-        "Solo la vuelta actual del for",
-        "El método entero"
+      "type": "CompletarCodigo",
+      "questionText": "Completa el bucle interno: la fila 1 tiene 1 enemigo, la 2 tiene 2 y la 3 tiene 3 (muestra 6).",
+      "questionTextEn": "Fill in the inner loop: row 1 has 1 enemy, row 2 has 2 and row 3 has 3 (it shows 6).",
+      "codeTemplate": "int fila = 1;\nint total = 0;\nwhile (fila <= 3)\n{\n    int e = 0;\n    while (____) { total++; e++; }\n    fila++;\n}\nDebug.Log(total);",
+      "expectedAnswer": "e < fila",
+      "alternativeAnswers": [
+        "fila > e",
+        "e != fila",
+        "e <= fila - 1"
       ],
-      "correctAnswerEn": "Only the switch; the loop continues with its next iteration",
-      "incorrectAnswerPoolEn": [
-        "The whole for loop",
-        "Only the current iteration of the for",
-        "The whole method"
-      ]
+      "explanation": "e cuenta desde 0 en cada fila; con e < fila el bucle interno da tantas vueltas como el número de la fila: 1 + 2 + 3.",
+      "explanationEn": "e counts from 0 in each row; with e < fila the inner loop runs as many times as the row number: 1 + 2 + 3."
     },
     {
       "id": "loop-dificil-19",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "Se añaden lambdas a una lista dentro de un for (int i = 0; i < 3; i++) que usan i y se ejecutan después. ¿Qué valor ve cada lambda?",
-      "questionTextEn": "Lambdas that use i are added to a list inside a for (int i = 0; i < 3; i++) and run afterwards. What value does each lambda see?",
-      "correctAnswer": "Todas ven el valor final de i, porque capturan la variable y no una copia",
-      "incorrectAnswerPool": [
-        "Cada una ve su valor de i: 0, 1 y 2",
-        "Todas ven 0, el valor inicial",
-        "No compila"
+      "type": "CompletarCodigo",
+      "questionText": "Completa la condición: se pide la opción hasta que esté entre 1 y 3 (muestra Opción: 2).",
+      "questionTextEn": "Fill in the condition: the option is asked until it is between 1 and 3 (it shows Opción: 2).",
+      "codeTemplate": "int[] entradas = {7, 0, 2, 3};\nint i = 0;\nint opcion;\ndo\n{\n    opcion = entradas[i];\n    i++;\n} while (____);\nDebug.Log(\"Opción: \" + opcion);",
+      "expectedAnswer": "opcion < 1 || opcion > 3",
+      "alternativeAnswers": [
+        "opcion > 3 || opcion < 1",
+        "opcion <= 0 || opcion >= 4",
+        "!(opcion >= 1 && opcion <= 3)"
       ],
-      "correctAnswerEn": "All see the final value of i, because they capture the variable and not a copy",
-      "incorrectAnswerPoolEn": [
-        "Each sees its own value of i: 0, 1 and 2",
-        "All see 0, the initial value",
-        "It does not compile"
-      ]
+      "explanation": "Se repite si la opción es inválida: menor que 1 o mayor que 3. Con && nunca se cumpliría y aceptaría el 7.",
+      "explanationEn": "It repeats if the option is invalid: less than 1 or greater than 3. With && it would never be true and would accept 7."
     },
     {
       "id": "loop-dificil-20",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué hace continue dentro de un do-while?",
-      "questionTextEn": "What does continue do inside a do-while?",
-      "correctAnswer": "Salta a evaluar la condición del while",
-      "incorrectAnswerPool": [
-        "Vuelve al principio del cuerpo sin evaluar la condición",
-        "Termina el bucle",
-        "No se permite en un do-while"
+      "type": "CompletarCodigo",
+      "questionText": "Completa la instrucción: deja de cargar objetos antes de pasar 20 de peso (muestra 17).",
+      "questionTextEn": "Fill in the statement: stop loading items before going over a weight of 20 (it shows 17).",
+      "codeTemplate": "int[] pesos = {5, 8, 4, 6, 2};\nint carga = 0;\nint i = 0;\nwhile (i < pesos.Length)\n{\n    if (carga + pesos[i] > 20) ____\n    carga += pesos[i];\n    i++;\n}\nDebug.Log(carga);",
+      "expectedAnswer": "break;",
+      "answerVariants": [
+        "break"
       ],
-      "correctAnswerEn": "It jumps to evaluating the while condition",
-      "incorrectAnswerPoolEn": [
-        "It goes back to the start of the body without evaluating the condition",
-        "It ends the loop",
-        "It is not allowed in a do-while"
-      ]
+      "explanation": "Con 5 + 8 + 4 la carga es 17; sumar el 6 daría 23, así que break sale del bucle antes de agregarlo.",
+      "explanationEn": "With 5 + 8 + 4 the load is 17; adding the 6 would make 23, so break exits the loop before adding it."
     },
     {
       "id": "loop-dificil-21",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Por qué termina el bucle int x = 1; while (x > 0) x *= 2;?",
-      "questionTextEn": "Why does the loop int x = 1; while (x > 0) x *= 2; end?",
-      "correctAnswer": "Porque x desborda al pasar de 2^30 y se vuelve negativo",
-      "incorrectAnswerPool": [
-        "Porque C# lanza una excepción de desbordamiento",
-        "Porque x llega a 0",
-        "No termina nunca"
+      "type": "CompletarCodigo",
+      "questionText": "Completa la línea del enemigo: los dos se acercan 1 paso por turno (muestra Se cruzan en la casilla 5).",
+      "questionTextEn": "Fill in the enemy's line: both move 1 step closer per turn (it shows Se cruzan en la casilla 5).",
+      "codeTemplate": "int jugador = 0;\nint enemigo = 9;\nwhile (jugador < enemigo)\n{\n    jugador++;\n    ____\n}\nDebug.Log(\"Se cruzan en la casilla \" + jugador);",
+      "expectedAnswer": "enemigo--;",
+      "alternativeAnswers": [
+        "enemigo -= 1;",
+        "enemigo = enemigo - 1;",
+        "--enemigo;"
       ],
-      "correctAnswerEn": "Because x overflows after 2^30 and becomes negative",
-      "incorrectAnswerPoolEn": [
-        "Because C# throws an overflow exception",
-        "Because x reaches 0",
-        "It never ends"
+      "answerVariants": [
+        "enemigo--",
+        "enemigo -= 1",
+        "enemigo = enemigo - 1",
+        "--enemigo"
       ],
-      "explanation": "Por defecto la aritmética de int no comprueba el desbordamiento: el valor da la vuelta.",
-      "explanationEn": "By default int arithmetic does not check for overflow: the value wraps around."
+      "explanation": "jugador sube y enemigo baja: (1, 8), (2, 7), (3, 6), (4, 5), (5, 4). En la casilla 5 jugador ya no es menor y para.",
+      "explanationEn": "jugador goes up and enemigo goes down: (1, 8), (2, 7), (3, 6), (4, 5), (5, 4). At square 5 jugador is no longer less."
     },
     {
       "id": "loop-dificil-22",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "Dos for anidados que van de 0 a n - 1 ejecutan el cuerpo interior, en total...",
-      "questionTextEn": "Two nested for loops that go from 0 to n - 1 run the inner body, in total...",
-      "correctAnswer": "n × n veces",
-      "incorrectAnswerPool": [
-        "n + n veces",
-        "n veces",
-        "2n veces"
-      ],
-      "correctAnswerEn": "n × n times",
-      "incorrectAnswerPoolEn": [
-        "n + n times",
-        "n times",
-        "2n times"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa el operador para buscar un 0 sin salirte del arreglo (muestra Revisados: 3).",
+      "questionTextEn": "Fill in the operator to look for a 0 without going outside the array (it shows Revisados: 3).",
+      "codeTemplate": "int[] escudos = {3, 2, 5};\nint i = 0;\nwhile (i < escudos.Length ____ escudos[i] != 0)\n{\n    i++;\n}\nDebug.Log(\"Revisados: \" + i);",
+      "expectedAnswer": "&&",
+      "explanation": "Con &&, cuando i llega a 3 la primera parte es falsa y escudos[3] ni se revisa. Con || se leería una posición que no existe.",
+      "explanationEn": "With &&, when i reaches 3 the first part is false and escudos[3] is not even checked. With || it would read a missing position."
     },
     {
       "id": "loop-dificil-23",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cuál de estas es una forma válida de salir de dos bucles anidados a la vez?",
-      "questionTextEn": "Which of these is a valid way to leave two nested loops at once?",
-      "correctAnswer": "Usar una bandera comprobada en ambos, un goto a una etiqueta o un return",
-      "incorrectAnswerPool": [
-        "Escribir break break;",
-        "Escribir break 2;",
-        "Un solo break siempre sale de todos los bucles"
+      "type": "CompletarCodigo",
+      "questionText": "Completa la condición para no dejar coma al final (muestra 1, 2, 3).",
+      "questionTextEn": "Fill in the condition so no comma is left at the end (it shows 1, 2, 3).",
+      "codeTemplate": "int n = 1;\nstring texto = \"\";\nwhile (n <= 3)\n{\n    texto += n;\n    if (____) texto += \", \";\n    n++;\n}\nDebug.Log(texto);",
+      "expectedAnswer": "n < 3",
+      "alternativeAnswers": [
+        "n != 3",
+        "n <= 2",
+        "3 > n"
       ],
-      "correctAnswerEn": "Using a flag checked in both, a goto to a label or a return",
-      "incorrectAnswerPoolEn": [
-        "Writing break break;",
-        "Writing break 2;",
-        "A single break always leaves all the loops"
-      ]
+      "explanation": "La coma se agrega solo si viene otro número después. Con n < 3 se pone tras 1 y 2, pero no tras el 3.",
+      "explanationEn": "The comma is added only if another number comes next. With n < 3 it goes after 1 and 2, but not after 3."
     },
     {
       "id": "loop-dificil-24",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué ocurre con for (byte b = 0; b <= 255; b++)?",
-      "questionTextEn": "What happens with for (byte b = 0; b <= 255; b++)?",
-      "correctAnswer": "Es un bucle infinito: al llegar a 255, b++ da la vuelta a 0",
-      "incorrectAnswerPool": [
-        "Se ejecuta 255 veces y termina",
-        "Se ejecuta 256 veces y termina",
-        "Lanza una excepción en la última vuelta"
-      ],
-      "correctAnswerEn": "It is an infinite loop: after 255, b++ wraps around to 0",
-      "incorrectAnswerPoolEn": [
-        "It runs 255 times and ends",
-        "It runs 256 times and ends",
-        "It throws an exception on the last iteration"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa el operador para contar cuántas cifras tiene el puntaje (muestra 4).",
+      "questionTextEn": "Fill in the operator to count how many digits the score has (it shows 4).",
+      "codeTemplate": "int puntaje = 2048;\nint cifras = 0;\ndo\n{\n    cifras++;\n    puntaje ____ 10;\n} while (puntaje > 0);\nDebug.Log(cifras);",
+      "expectedAnswer": "/=",
+      "explanation": "Cada /= 10 quita la última cifra: 204, 20, 2 y 0. Son 4 vueltas. El do-while también contaría 1 cifra si fuera 0.",
+      "explanationEn": "Each /= 10 removes the last digit: 204, 20, 2 and 0. That is 4 passes. The do-while would also count 1 digit for 0."
     },
     {
       "id": "loop-dificil-25",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Por qué for (int i = 0; i < l.Count; i++) { if (l[i] % 2 == 0) l.RemoveAt(i); } puede dejar pares en la lista?",
-      "questionTextEn": "Why can for (int i = 0; i < l.Count; i++) { if (l[i] % 2 == 0) l.RemoveAt(i); } leave even numbers in the list?",
-      "correctAnswer": "Al borrar, los elementos siguientes se desplazan una posición y el índice avanza, saltándose uno",
-      "incorrectAnswerPool": [
-        "RemoveAt solo borra elementos impares",
-        "Count no se actualiza al borrar",
-        "El for no permite borrar elementos"
+      "type": "ArrastrarCodigo",
+      "questionText": "Con int[] tiempos = {42, 50, 35};, ordena para mostrar el mejor tiempo (el menor, 35).",
+      "questionTextEn": "With int[] tiempos = {42, 50, 35};, put the lines in order to show the best time (the lowest, 35).",
+      "codeBlocks": [
+        "Debug.Log(menor);",
+        "{",
+        "    i++;",
+        "}",
+        "int menor = tiempos[0];",
+        "int i = 1;",
+        "while (i < tiempos.Length)",
+        "    if (tiempos[i] < menor) menor = tiempos[i];"
       ],
-      "correctAnswerEn": "When removing, the following elements shift one position and the index advances, skipping one",
-      "incorrectAnswerPoolEn": [
-        "RemoveAt only removes odd elements",
-        "Count is not updated when removing",
-        "The for loop does not allow removing elements"
-      ]
+      "correctOrder": [
+        4,
+        5,
+        6,
+        1,
+        7,
+        2,
+        3,
+        0
+      ],
+      "interchangeableGroups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "explanation": "menor empieza con el primer tiempo y el bucle revisa desde la posición 1: si encuentra uno menor, lo reemplaza.",
+      "explanationEn": "menor starts with the first time and the loop checks from position 1: if it finds a lower one, it replaces it."
     },
     {
       "id": "loop-dificil-26",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "Si hay que borrar elementos de una lista dentro de un for, ¿qué recorrido evita saltarse elementos?",
-      "questionTextEn": "If elements must be removed from a list inside a for loop, which traversal avoids skipping elements?",
-      "correctAnswer": "Recorrerla hacia atrás, de Count - 1 a 0",
-      "incorrectAnswerPool": [
-        "Recorrerla con foreach",
-        "Recorrerla hacia delante sumando 2 al índice",
-        "Ninguno, siempre se salta alguno"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena: el jefe pierde 25 por turno y al bajar de 50 sale con furia (muestra Vida: 75, Vida: 50, ¡Furia con 25!).",
+      "questionTextEn": "Put the lines in order: the boss loses 25 per turn and below 50 exits in fury (shows Vida: 75, Vida: 50, ¡Furia con 25!).",
+      "codeBlocks": [
+        "{",
+        "    Debug.Log(\"Vida: \" + jefe);",
+        "    if (jefe < 50) break;",
+        "int jefe = 100;",
+        "}",
+        "while (jefe > 0)",
+        "    jefe -= 25;",
+        "Debug.Log(\"¡Furia con \" + jefe + \"!\");"
       ],
-      "correctAnswerEn": "Traversing it backwards, from Count - 1 down to 0",
-      "incorrectAnswerPoolEn": [
-        "Traversing it with foreach",
-        "Traversing it forwards adding 2 to the index",
-        "None, one is always skipped"
-      ]
+      "correctOrder": [
+        3,
+        5,
+        0,
+        6,
+        2,
+        1,
+        4,
+        7
+      ],
+      "explanation": "Se muestra la vida solo si no se salió antes con break. Así salen 75 y 50, y luego la furia con 25.",
+      "explanationEn": "The health is shown only if break did not exit first. So it shows 75 and 50, and then the fury at 25."
     },
     {
       "id": "loop-dificil-27",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "Recorres un arreglo con foreach y, dentro del bucle, cambias a[2]. ¿Qué ocurre?",
-      "questionTextEn": "You iterate an array with foreach and, inside the loop, change a[2]. What happens?",
-      "correctAnswer": "No hay excepción y las vueltas siguientes ven el valor nuevo",
-      "incorrectAnswerPool": [
-        "Se lanza una InvalidOperationException",
-        "Da un error de compilación",
-        "El foreach trabaja sobre una copia y no ve el cambio"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para alternar 4 turnos entre dos jugadores (muestra J1, J2, J1, J2).",
+      "questionTextEn": "Put the lines in order to alternate 4 turns between two players (it shows J1, J2, J1, J2).",
+      "codeBlocks": [
+        "int turno = 0;",
+        "    if (turno % 2 == 0) Debug.Log(\"J1\");",
+        "    else Debug.Log(\"J2\");",
+        "{",
+        "}",
+        "while (turno < 4)",
+        "    turno++;"
       ],
-      "correctAnswerEn": "There is no exception and the following iterations see the new value",
-      "incorrectAnswerPoolEn": [
-        "An InvalidOperationException is thrown",
-        "It causes a compile error",
-        "The foreach works on a copy and does not see the change"
-      ]
+      "correctOrder": [
+        0,
+        5,
+        3,
+        1,
+        2,
+        6,
+        4
+      ],
+      "explanation": "Con turno par se muestra J1 y con impar J2. turno++ va al final para que la primera vuelta use el 0.",
+      "explanationEn": "With an even turno it shows J1 and with an odd one J2. turno++ goes last so that the first pass uses 0."
     },
     {
       "id": "loop-dificil-28",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "En C# 5 o posterior, ¿qué pasa con las lambdas creadas dentro de un foreach (int i in lista)?",
-      "questionTextEn": "In C# 5 or later, what happens with lambdas created inside a foreach (int i in list)?",
-      "correctAnswer": "Cada vuelta tiene su propia variable i, así que cada lambda conserva su valor",
-      "incorrectAnswerPool": [
-        "Todas comparten una única i y ven el último valor",
-        "No pueden usar la variable de iteración",
-        "Se ejecutan mientras se crean"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena: se agregan premios de 10 en 10 hasta tener 3 y se muestra el tercero (30).",
+      "questionTextEn": "Put the lines in order: prizes are added 10 by 10 until there are 3, and the third one is shown (30).",
+      "codeBlocks": [
+        "    valor += 10;",
+        "}",
+        "    premios.Add(valor);",
+        "List<int> premios = new List<int>();",
+        "Debug.Log(premios[2]);",
+        "{",
+        "int valor = 10;",
+        "while (premios.Count < 3)"
       ],
-      "correctAnswerEn": "Each iteration has its own variable i, so each lambda keeps its own value",
-      "incorrectAnswerPoolEn": [
-        "They all share a single i and see the last value",
-        "They cannot use the iteration variable",
-        "They run while they are being created"
-      ]
+      "correctOrder": [
+        3,
+        6,
+        7,
+        5,
+        2,
+        0,
+        1,
+        4
+      ],
+      "interchangeableGroups": [
+        [
+          3,
+          6
+        ]
+      ],
+      "explanation": "Se agrega el valor y después se sube 10: la lista queda 10, 20, 30. premios[2] es el tercero, 30.",
+      "explanationEn": "The value is added and then raised by 10: the list becomes 10, 20, 30. premios[2] is the third one, 30."
     },
     {
       "id": "loop-dificil-29",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "En la condición de un bucle, ¿qué diferencia hay entre && y &?",
-      "questionTextEn": "In a loop condition, what is the difference between && and &?",
-      "correctAnswer": "&& no evalúa el lado derecho si el izquierdo ya es falso; & evalúa siempre los dos lados",
-      "incorrectAnswerPool": [
-        "& es más rápido porque evalúa un solo lado",
-        "&& solo funciona con enteros",
-        "No hay ninguna diferencia"
+      "type": "ArrastrarCodigo",
+      "questionText": "Con int[] lecturas = {4, 6, -1, 9};, ordena para sumar hasta antes del -1 (muestra 10).",
+      "questionTextEn": "With int[] lecturas = {4, 6, -1, 9};, put the lines in order to add up until the -1 (it shows 10).",
+      "codeBlocks": [
+        "int suma = 0;",
+        "int i = 0;",
+        "do",
+        "    i++;",
+        "Debug.Log(suma);",
+        "    suma += lecturas[i];",
+        "{",
+        "} while (lecturas[i] != -1);"
       ],
-      "correctAnswerEn": "&& does not evaluate the right side if the left is already false; & always evaluates both sides",
-      "incorrectAnswerPoolEn": [
-        "& is faster because it evaluates only one side",
-        "&& only works with integers",
-        "There is no difference"
-      ]
+      "correctOrder": [
+        1,
+        0,
+        2,
+        6,
+        5,
+        3,
+        7,
+        4
+      ],
+      "interchangeableGroups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "explanation": "Se suma la lectura actual y se avanza; la condición mira la siguiente y se detiene al ver el -1. 4 + 6 = 10.",
+      "explanationEn": "It adds the current reading and moves on; the condition looks at the next one and stops at the -1. 4 + 6 = 10."
     },
     {
       "id": "loop-dificil-30",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene la variable al final?  int x = 0;  for (int k = 0; k < 3; k++)  x = x++;  Console.Write(x);",
-      "questionTextEn": "What value does the variable hold at the end?  int x = 0;  for (int k = 0; k < 3; k++)  x = x++;  Console.Write(x);",
-      "correctAnswer": "0",
-      "incorrectAnswerPool": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para pasar 125 segundos a minutos restando 60 cada vez (muestra 2 min 5 s).",
+      "questionTextEn": "Put the lines in order to turn 125 seconds into minutes by subtracting 60 each time (it shows 2 min 5 s).",
+      "codeBlocks": [
+        "    minutos++;",
+        "Debug.Log(minutos + \" min \" + segundos + \" s\");",
+        "int minutos = 0;",
+        "    segundos -= 60;",
+        "while (segundos >= 60)",
+        "int segundos = 125;",
+        "{",
+        "}"
       ],
-      "explanation": "x = x++ guarda el valor viejo de x y descarta el incremento, así que x no cambia.",
-      "explanationEn": "x = x++ stores the old value of x and discards the increment, so x never changes."
+      "correctOrder": [
+        5,
+        2,
+        4,
+        6,
+        3,
+        0,
+        7,
+        1
+      ],
+      "interchangeableGroups": [
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "explanation": "Mientras queden 60 o más segundos se forma un minuto más: 125, 65 y 5. Quedan 2 minutos y 5 segundos.",
+      "explanationEn": "While 60 or more seconds are left, one more minute is formed: 125, 65 and 5. That leaves 2 minutes and 5 seconds."
     },
     {
       "id": "loop-dificil-31",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int i = 5;  while (i-- > 0)  Console.Write(i);",
-      "questionTextEn": "What does it print?  int i = 5;  while (i-- > 0)  Console.Write(i);",
-      "correctAnswer": "43210",
-      "incorrectAnswerPool": [
-        "54321",
-        "4321",
-        "543210",
-        "3210"
+      "type": "ArrastrarCodigo",
+      "questionText": "Con string[] armas = {\"Arco\", \"Hacha\", \"Lanza\"};, ordena para mostrarlas de la última a la primera.",
+      "questionTextEn": "With string[] armas = {\"Arco\", \"Hacha\", \"Lanza\"};, put the lines in order to show them from last to first.",
+      "codeBlocks": [
+        "while (i >= 0)",
+        "{",
+        "int i = armas.Length - 1;",
+        "    Debug.Log(armas[i]);",
+        "}",
+        "    i--;"
       ],
-      "explanation": "Se compara el valor anterior y dentro del cuerpo i ya está decrementada.",
-      "explanationEn": "The old value is compared and inside the body i has already been decremented."
+      "correctOrder": [
+        2,
+        0,
+        1,
+        3,
+        5,
+        4
+      ],
+      "explanation": "La última posición es armas.Length - 1 (2). Se muestra y se resta hasta pasar por la posición 0.",
+      "explanationEn": "The last position is armas.Length - 1 (2). It shows the weapon and subtracts until it goes through position 0."
     },
     {
       "id": "loop-dificil-32",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int n = 3;  while (--n > 0)  Console.Write(n);",
-      "questionTextEn": "What does it print?  int n = 3;  while (--n > 0)  Console.Write(n);",
-      "correctAnswer": "21",
-      "incorrectAnswerPool": [
-        "321",
-        "210",
-        "32",
-        "1"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Con bool[] aciertos = {false, false, true, true};, ordena: se dispara hasta acertar (muestra Acierto en el tiro 3).",
+      "questionTextEn": "With bool[] aciertos = {false, false, true, true};, order it: shoot until a hit (shows Acierto en el tiro 3).",
+      "codeBlocks": [
+        "do",
+        "{",
+        "Debug.Log(\"Acierto en el tiro \" + tiro);",
+        "} while (!aciertos[tiro - 1]);",
+        "int tiro = 0;",
+        "    tiro++;"
+      ],
+      "correctOrder": [
+        4,
+        0,
+        1,
+        5,
+        3,
+        2
+      ],
+      "explanation": "tiro cuenta desde 1, pero el arreglo empieza en 0: por eso se revisa aciertos[tiro - 1]. El tercer tiro acierta.",
+      "explanationEn": "tiro counts from 1, but the array starts at 0: that is why it checks aciertos[tiro - 1]. The third shot hits."
     },
     {
       "id": "loop-dificil-33",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene la variable al final?  int n = 3;  while (n-- > 0) { }  Console.Write(n);",
-      "questionTextEn": "What value does the variable hold at the end?  int n = 3;  while (n-- > 0) { }  Console.Write(n);",
-      "correctAnswer": "-1",
-      "incorrectAnswerPool": [
-        "0",
-        "1",
-        "-3",
-        "2",
-        "3",
-        "-4"
+      "type": "DetectarError",
+      "questionText": "¿Cuál intenta leer una posición que no existe en el arreglo?\nint[] mapa = {2, 4, 6}; int i = 0;",
+      "questionTextEn": "Which one tries to read a position that does not exist in the array?\nint[] mapa = {2, 4, 6}; int i = 0;",
+      "codeSnippetsOptions": [
+        "while (i < mapa.Length) { Debug.Log(mapa[i]); i++; }",
+        "while (i <= mapa.Length) { Debug.Log(mapa[i]); i++; }",
+        "while (i < mapa.Length) { i++; Debug.Log(mapa[i - 1]); }",
+        "while (i <= mapa.Length - 1) { Debug.Log(mapa[i]); i++; }"
       ],
-      "explanation": "La última comprobación (0 > 0) falla, pero n-- ya la decrementó a -1.",
-      "explanationEn": "The last check (0 > 0) fails, but n-- has already decremented it to -1."
+      "buggyIndex": 1,
+      "explanation": "Con <= mapa.Length el bucle también entra con i = 3, y mapa[3] no existe: las posiciones van de 0 a 2.",
+      "explanationEn": "With <= mapa.Length the loop also runs with i = 3, and mapa[3] does not exist: positions go from 0 to 2."
     },
     {
       "id": "loop-dificil-34",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int i = 0, c = 0;  while (i < 5 && c++ < 2)  i++;  Console.Write(i + \",\" + c);",
-      "questionTextEn": "What does it print?  int i = 0, c = 0;  while (i < 5 && c++ < 2)  i++;  Console.Write(i + \",\" + c);",
-      "correctAnswer": "2,3",
-      "incorrectAnswerPool": [
-        "2,2",
-        "5,2",
-        "3,3",
-        "2,4"
+      "type": "DetectarError",
+      "questionText": "¿Cuál nunca termina?\nint pos = 1;",
+      "questionTextEn": "Which one never ends?\nint pos = 1;",
+      "codeSnippetsOptions": [
+        "while (pos < 100) { pos *= 2; }",
+        "while (pos != 10) { pos += 2; }",
+        "while (pos != 10) { pos += 3; }",
+        "do { pos += 9; } while (pos != 10);"
       ],
-      "explanation": "c++ se evalúa también en la comprobación que falla, así que c termina en 3.",
-      "explanationEn": "c++ is also evaluated in the check that fails, so c ends at 3."
+      "buggyIndex": 1,
+      "explanation": "Desde 1, sumando de 2 en 2, pos siempre es impar (3, 5, 7, 9, 11...) y nunca vale exactamente 10.",
+      "explanationEn": "Starting at 1 and adding 2 each time, pos is always odd (3, 5, 7, 9, 11...) and never equals exactly 10."
     },
     {
       "id": "loop-dificil-35",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene la variable al final?  int c = 0;  for (int i = 0; i < 5; i++)  if (i % 2 == 0 || c++ > 5) { }  Console.Write(c);",
-      "questionTextEn": "What value does the variable hold at the end?  int c = 0;  for (int i = 0; i < 5; i++)  if (i % 2 == 0 || c++ > 5) { }  Console.Write(c);",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "3",
-        "1",
-        "0",
-        "5",
-        "6",
-        "7"
+      "type": "DetectarError",
+      "questionText": "¿Cuál no muestra 10 (la suma de 1 a 4)?\nint n = 1; int suma = 0;",
+      "questionTextEn": "Which one does not show 10 (the sum from 1 to 4)?\nint n = 1; int suma = 0;",
+      "codeSnippetsOptions": [
+        "while (n <= 4) { suma += n; n++; } Debug.Log(suma);",
+        "while (n < 5) { suma += n; n++; } Debug.Log(suma);",
+        "do { suma += n; n++; } while (n <= 4); Debug.Log(suma);",
+        "while (n <= 4) { n++; suma += n; } Debug.Log(suma);",
+        "while (suma < 10) { suma += n; n++; } Debug.Log(suma);"
       ],
-      "explanation": "Con i par, || no evalúa c++ (cortocircuito); solo se evalúa con i = 1 y 3.",
-      "explanationEn": "With even i, || does not evaluate c++ (short circuit); it is only evaluated for i = 1 and 3."
+      "buggyIndex": 3,
+      "explanation": "Ahí n aumenta antes de sumarse, así que se suma 2 + 3 + 4 + 5 = 14 en lugar de 1 + 2 + 3 + 4.",
+      "explanationEn": "There n is increased before being added, so it adds 2 + 3 + 4 + 5 = 14 instead of 1 + 2 + 3 + 4."
     },
     {
       "id": "loop-dificil-36",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene s al final?  int i = 0, s = 0;  do { i++; if (i % 2 == 0) continue; s += i; } while (i < 5);  Console.Write(s);",
-      "questionTextEn": "What value does s hold at the end?  int i = 0, s = 0;  do { i++; if (i % 2 == 0) continue; s += i; } while (i < 5);  Console.Write(s);",
-      "correctAnswer": "9",
-      "incorrectAnswerPool": [
-        "10",
-        "8",
-        "11",
-        "7",
-        "12",
-        "13"
-      ]
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila?",
+      "questionTextEn": "Which one does not compile?",
+      "codeSnippetsOptions": [
+        "int vueltas; while (vueltas < 5) { vueltas++; }",
+        "int vueltas = 0; while (vueltas < 5) { vueltas++; }",
+        "int vueltas; vueltas = 0; while (vueltas < 5) vueltas++;",
+        "bool listo; do { listo = true; } while (!listo);"
+      ],
+      "buggyIndex": 0,
+      "explanation": "vueltas se usa en la condición sin tener valor. En el do-while, listo sí recibe valor dentro del bloque antes de revisarse.",
+      "explanationEn": "vueltas is used in the condition without a value. In the do-while, listo does get a value inside the block before it is checked."
     },
     {
       "id": "loop-dificil-37",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  for (int i = 0; i < 5; i++) { if (i == 3) { switch (i) { case 3: break; } } Console.Write(i); }",
-      "questionTextEn": "What does it print?  for (int i = 0; i < 5; i++) { if (i == 3) { switch (i) { case 3: break; } } Console.Write(i); }",
-      "correctAnswer": "01234",
-      "incorrectAnswerPool": [
-        "012",
-        "0123",
-        "01",
-        "234"
+      "type": "DetectarError",
+      "questionText": "¿Cuál termina con oro negativo?\nint oro = 50;",
+      "questionTextEn": "Which one ends with negative oro?\nint oro = 50;",
+      "codeSnippetsOptions": [
+        "while (oro >= 20) { oro -= 20; }",
+        "while (oro > 0) { oro -= 20; }",
+        "while (oro - 20 >= 0) { oro -= 20; }",
+        "do { oro -= 20; } while (oro >= 20);"
       ],
-      "explanation": "El break solo sale del switch, así que el bucle continúa hasta el final.",
-      "explanationEn": "The break only leaves the switch, so the loop goes on until the end."
+      "buggyIndex": 1,
+      "explanation": "Con oro > 0 el bucle resta otra vez cuando quedan 10: 50, 30, 10 y -10. Los demás solo restan si alcanzan los 20.",
+      "explanationEn": "With oro > 0 the loop subtracts again when 10 is left: 50, 30, 10 and -10. The others only subtract if there are 20."
     },
     {
       "id": "loop-dificil-38",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var acts = new List<Action>();  for (int i = 0; i < 3; i++)  acts.Add(() => Console.Write(i));  foreach (var a in acts) a();",
-      "questionTextEn": "What does it print?  var acts = new List<Action>();  for (int i = 0; i < 3; i++)  acts.Add(() => Console.Write(i));  foreach (var a in acts) a();",
-      "correctAnswer": "333",
-      "incorrectAnswerPool": [
-        "012",
-        "321",
-        "123",
-        "000"
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila?\nint vidas = 3;",
+      "questionTextEn": "Which one does not compile?\nint vidas = 3;",
+      "codeSnippetsOptions": [
+        "while (vidas > 0) { vidas--; if (vidas == 1) break; }",
+        "if (vidas == 3) break;",
+        "do { if (vidas == 3) break; vidas++; } while (vidas < 10);",
+        "while (true) { vidas++; if (vidas > 5) break; }"
       ],
-      "explanation": "Las tres lambdas comparten la misma variable i, que vale 3 al terminar el for.",
-      "explanationEn": "The three lambdas share the same variable i, which is 3 when the for loop ends."
+      "buggyIndex": 1,
+      "explanation": "break solo sirve dentro de un bucle. Un if suelto no es un bucle, así que el break no tiene de dónde salir y no compila.",
+      "explanationEn": "break only works inside a loop. A lone if is not a loop, so the break has nothing to exit and it does not compile."
+    },
+    {
+      "id": "loop-dificil-39",
+      "category": "BucleWhileDoWhile",
+      "difficulty": "Dificil",
+      "type": "DetectarError",
+      "questionText": "¿Cuál no muestra 0?\nint llaves = 5; int vueltas = 0;",
+      "questionTextEn": "Which one does not show 0?\nint llaves = 5; int vueltas = 0;",
+      "codeSnippetsOptions": [
+        "while (llaves < 5) { vueltas++; llaves++; } Debug.Log(vueltas);",
+        "do { vueltas++; llaves++; } while (llaves < 5); Debug.Log(vueltas);",
+        "while (llaves != 5) { vueltas++; llaves++; } Debug.Log(vueltas);",
+        "while (llaves < 5 && vueltas < 3) { vueltas++; } Debug.Log(vueltas);"
+      ],
+      "buggyIndex": 1,
+      "explanation": "Las condiciones son falsas desde el inicio. Los while no entran, pero el do-while da una vuelta y muestra 1.",
+      "explanationEn": "The conditions are false from the start. The while loops never enter, but the do-while runs once and shows 1."
     },
     {
       "id": "loop-dificil-40",
       "category": "BucleWhileDoWhile",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene c al final?  double d = 0;  int c = 0;  while (d < 1.0) { d += 0.1; c++; }  Console.Write(c);",
-      "questionTextEn": "What value does c hold at the end?  double d = 0;  int c = 0;  while (d < 1.0) { d += 0.1; c++; }  Console.Write(c);",
-      "correctAnswer": "11",
-      "incorrectAnswerPool": [
-        "12",
-        "10",
-        "13",
-        "9",
-        "14",
-        "15"
-      ],
-      "explanation": "Diez sumas de 0.1 dan 0.9999999999999999, que sigue siendo menor que 1.0: hay una vuelta más.",
-      "explanationEn": "Ten additions of 0.1 give 0.9999999999999999, which is still less than 1.0: there is one more iteration."
-    },
-    {
-      "id": "loop-dificil-41",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene c al final?  int c = 0;  for (double x = 0; x <= 1.0; x += 0.25)  c++;  Console.Write(c);",
-      "questionTextEn": "What value does c hold at the end?  int c = 0;  for (double x = 0; x <= 1.0; x += 0.25)  c++;  Console.Write(c);",
-      "correctAnswer": "5",
-      "incorrectAnswerPool": [
-        "6",
-        "4",
-        "7",
-        "3",
-        "8",
-        "9"
-      ],
-      "explanation": "0.25 sí se representa exactamente en binario, así que x llega justo a 1.0.",
-      "explanationEn": "0.25 is represented exactly in binary, so x reaches exactly 1.0."
-    },
-    {
-      "id": "loop-dificil-42",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene c al final?  byte b = 250;  int c = 0;  while (b != 4) { b++; c++; }  Console.Write(c);",
-      "questionTextEn": "What value does c hold at the end?  byte b = 250;  int c = 0;  while (b != 4) { b++; c++; }  Console.Write(c);",
-      "correctAnswer": "10",
-      "incorrectAnswerPool": [
-        "11",
-        "9",
-        "12",
-        "8",
-        "13",
-        "14"
-      ],
-      "explanation": "b pasa por 255 y vuelve a 0 antes de llegar a 4.",
-      "explanationEn": "b goes through 255 and wraps back to 0 before reaching 4."
-    },
-    {
-      "id": "loop-dificil-43",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene s al final?  int s = 0;  for (int i = 1; i <= 5; i++)  s += 10 / i;  Console.Write(s);",
-      "questionTextEn": "What value does s hold at the end?  int s = 0;  for (int i = 1; i <= 5; i++)  s += 10 / i;  Console.Write(s);",
-      "correctAnswer": "22",
-      "incorrectAnswerPool": [
-        "23",
-        "21",
-        "24",
-        "20",
-        "25",
-        "26"
-      ],
-      "explanation": "Cada división es entera: 10, 5, 3, 2 y 2.",
-      "explanationEn": "Each division is an integer one: 10, 5, 3, 2 and 2."
-    },
-    {
-      "id": "loop-dificil-45",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[] a = { 1, 2, 3 };  foreach (int x in a) { a[2] = 10; Console.Write(x); }",
-      "questionTextEn": "What does it print?  int[] a = { 1, 2, 3 };  foreach (int x in a) { a[2] = 10; Console.Write(x); }",
-      "correctAnswer": "1210",
-      "incorrectAnswerPool": [
-        "123",
-        "12",
-        "110",
-        "101010"
-      ]
-    },
-    {
-      "id": "loop-dificil-46",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string s = \"abc\";  foreach (char c in s)  s += c;  Console.Write(s);",
-      "questionTextEn": "What does it print?  string s = \"abc\";  foreach (char c in s)  s += c;  Console.Write(s);",
-      "correctAnswer": "abcabc",
-      "incorrectAnswerPool": [
-        "abc",
-        "abcabcabc",
-        "aabbcc",
-        "abca"
-      ],
-      "explanation": "El foreach recorre la cadena original; s es una cadena nueva en cada +=.",
-      "explanationEn": "The foreach goes through the original string; s is a new string on each +=."
-    },
-    {
-      "id": "loop-dificil-49",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  for (int i = 0; i < 5; i++) { if (i == 3) i = 10; Console.Write(i); }",
-      "questionTextEn": "What does it print?  for (int i = 0; i < 5; i++) { if (i == 3) i = 10; Console.Write(i); }",
-      "correctAnswer": "01210",
-      "incorrectAnswerPool": [
-        "012",
-        "01234",
-        "0123410",
-        "012310"
-      ]
-    },
-    {
-      "id": "loop-dificil-51",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int n = 13;  while (n > 0) { Console.Write(n % 2); n /= 2; }",
-      "questionTextEn": "What does it print?  int n = 13;  while (n > 0) { Console.Write(n % 2); n /= 2; }",
-      "correctAnswer": "1011",
-      "incorrectAnswerPool": [
-        "1101",
-        "101",
-        "11010",
-        "0111"
-      ],
-      "explanation": "Se escriben los bits de menor a mayor peso, es decir, la representación binaria 1101 al revés.",
-      "explanationEn": "The bits are printed from least to most significant, that is, the binary representation 1101 backwards."
-    },
-    {
-      "id": "loop-dificil-52",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene c al final?  int x = 1, c = 0;  while (x > 0) { x *= 2; c++; }  Console.Write(c);",
-      "questionTextEn": "What value does c hold at the end?  int x = 1, c = 0;  while (x > 0) { x *= 2; c++; }  Console.Write(c);",
-      "correctAnswer": "31",
-      "incorrectAnswerPool": [
-        "32",
-        "30",
-        "33",
-        "29",
-        "34",
-        "35"
-      ],
-      "explanation": "x llega a 2^30 tras 30 vueltas y en la 31 desborda a un valor negativo.",
-      "explanationEn": "x reaches 2^30 after 30 iterations and on the 31st it overflows to a negative value."
-    },
-    {
-      "id": "loop-dificil-53",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  for (int i = 0; i < 3; i++) { Console.Write(i); i++; }",
-      "questionTextEn": "What does it print?  for (int i = 0; i < 3; i++) { Console.Write(i); i++; }",
-      "correctAnswer": "02",
-      "incorrectAnswerPool": [
-        "012",
-        "01",
-        "0",
-        "13"
-      ]
-    },
-    {
-      "id": "loop-dificil-54",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene la variable al final?  int x = 10;  do { x -= 3; } while (x > 0 && x % 2 == 1);  Console.Write(x);",
-      "questionTextEn": "What value does the variable hold at the end?  int x = 10;  do { x -= 3; } while (x > 0 && x % 2 == 1);  Console.Write(x);",
-      "correctAnswer": "4",
-      "incorrectAnswerPool": [
-        "5",
-        "3",
-        "6",
-        "2",
-        "7",
-        "0"
-      ]
-    },
-    {
-      "id": "loop-dificil-55",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = 3, b = 0;  while (b < 3 || a > 0) { a--; b++; }  Console.Write(a + \",\" + b);",
-      "questionTextEn": "What does it print?  int a = 3, b = 0;  while (b < 3 || a > 0) { a--; b++; }  Console.Write(a + \",\" + b);",
-      "correctAnswer": "0,3",
-      "incorrectAnswerPool": [
-        "0,2",
-        "1,3",
-        "-1,4",
-        "0,4"
-      ]
-    },
-    {
-      "id": "loop-dificil-56",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int s = 0;  foreach (int x in Enumerable.Range(3, 4))  s += x;  Console.Write(s);",
-      "questionTextEn": "What does it print?  int s = 0;  foreach (int x in Enumerable.Range(3, 4))  s += x;  Console.Write(s);",
-      "correctAnswer": "18",
-      "incorrectAnswerPool": [
-        "12",
-        "22",
-        "15",
-        "7"
-      ],
-      "explanation": "Range(3, 4) genera cuatro números empezando en 3: 3, 4, 5 y 6.",
-      "explanationEn": "Range(3, 4) generates four numbers starting at 3: 3, 4, 5 and 6."
-    },
-    {
-      "id": "loop-dificil-58",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene la variable al final?  int i = 0;  while (true) { if (++i % 4 == 0) break; }  Console.Write(i);",
-      "questionTextEn": "What value does the variable hold at the end?  int i = 0;  while (true) { if (++i % 4 == 0) break; }  Console.Write(i);",
-      "correctAnswer": "4",
-      "incorrectAnswerPool": [
-        "5",
-        "3",
-        "6",
-        "2",
-        "7",
-        "0"
-      ]
-    },
-    {
-      "id": "loop-dificil-59",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene s al final?  int s = 0;  for (int i = 0; i < 4; i++)  s += i++;  Console.Write(s);",
-      "questionTextEn": "What value does s hold at the end?  int s = 0;  for (int i = 0; i < 4; i++)  s += i++;  Console.Write(s);",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "3",
-        "1",
-        "0",
-        "5",
-        "6",
-        "7"
-      ],
-      "explanation": "i se incrementa dentro del cuerpo y también en la cabecera: solo se ejecutan las vueltas con i = 0 y i = 2.",
-      "explanationEn": "i is incremented inside the body and also in the header: only the iterations with i = 0 and i = 2 run."
-    },
-    {
-      "id": "loop-dificil-60",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene n al final?  char c = 'a';  int n = 0;  while (c < 'z') { c++; n++; }  Console.Write(n);",
-      "questionTextEn": "What value does n hold at the end?  char c = 'a';  int n = 0;  while (c < 'z') { c++; n++; }  Console.Write(n);",
-      "correctAnswer": "25",
-      "incorrectAnswerPool": [
-        "26",
-        "24",
-        "27",
-        "23",
-        "28",
-        "29"
-      ]
-    },
-    {
-      "id": "loop-dificil-61",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string s = \"\";  for (int i = 0; i < 3; i++)  s = i + s + i;  Console.Write(s);",
-      "questionTextEn": "What does it print?  string s = \"\";  for (int i = 0; i < 3; i++)  s = i + s + i;  Console.Write(s);",
-      "correctAnswer": "210012",
-      "incorrectAnswerPool": [
-        "001122",
-        "012210",
-        "2100122",
-        "210021"
-      ]
-    },
-    {
-      "id": "loop-dificil-62",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene a al final?  int a = 0;  for (int i = 0; i < 3; i++)  for (int j = i; j < 3; j++)  a++;  Console.Write(a);",
-      "questionTextEn": "What value does a hold at the end?  int a = 0;  for (int i = 0; i < 3; i++)  for (int j = i; j < 3; j++)  a++;  Console.Write(a);",
-      "correctAnswer": "6",
-      "incorrectAnswerPool": [
-        "7",
-        "5",
-        "8",
-        "4",
-        "9",
-        "10"
-      ]
-    },
-    {
-      "id": "loop-dificil-63",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene n al final?  int n = 0;  for (int i = 10; i > 0; i /= 2)  n += i;  Console.Write(n);",
-      "questionTextEn": "What value does n hold at the end?  int n = 0;  for (int i = 10; i > 0; i /= 2)  n += i;  Console.Write(n);",
-      "correctAnswer": "18",
-      "incorrectAnswerPool": [
-        "19",
-        "17",
-        "20",
-        "16",
-        "21",
-        "22"
-      ],
-      "explanation": "i vale 10, 5, 2 y 1 (la división es entera).",
-      "explanationEn": "i is 10, 5, 2 and 1 (the division is an integer one)."
-    },
-    {
-      "id": "loop-dificil-64",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var st = new Stack<int>();  for (int i = 0; i < 4; i++)  st.Push(i);  while (st.Count > 0)  Console.Write(st.Pop());",
-      "questionTextEn": "What does it print?  var st = new Stack<int>();  for (int i = 0; i < 4; i++)  st.Push(i);  while (st.Count > 0)  Console.Write(st.Pop());",
-      "correctAnswer": "3210",
-      "incorrectAnswerPool": [
-        "0123",
-        "321",
-        "210",
-        "3"
-      ]
-    },
-    {
-      "id": "loop-dificil-66",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el límite para que se muestre 123.",
-      "questionTextEn": "Fill in the limit so that 123 is printed.",
-      "codeTemplate": "int i = 0;\nwhile (i++ < ____)\n    Console.Write(i);",
-      "expectedAnswer": "3"
-    },
-    {
-      "id": "loop-dificil-67",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el número para que se muestre 210.",
-      "questionTextEn": "Fill in the number so that 210 is printed.",
-      "codeTemplate": "int n = 3;\nwhile (n-- > ____)\n    Console.Write(n);",
-      "expectedAnswer": "0"
-    },
-    {
-      "id": "loop-dificil-68",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para ignorar los pares y cortar al pasar de 7.",
-      "questionTextEn": "Fill in to ignore the even numbers and stop after 7.",
-      "codeTemplate": "int s = 0;\nfor (int i = 0; i < 10; i++)\n{\n    if (i % 2 == 0) ____;\n    if (i > 7) break;\n    s += i;\n}\nConsole.Write(s);",
-      "expectedAnswer": "continue"
-    },
-    {
-      "id": "loop-dificil-69",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el operador para que c++ solo se evalúe con los impares.",
-      "questionTextEn": "Fill in the operator so that c++ is only evaluated for odd numbers.",
-      "codeTemplate": "int c = 0;\nfor (int i = 0; i < 5; i++)\n    if (i % 2 == 0 ____ c++ > 5) { }\nConsole.Write(c);",
-      "expectedAnswer": "||"
-    },
-    {
-      "id": "loop-dificil-70",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el índice para mostrar el arreglo al revés.",
-      "questionTextEn": "Fill in the index to print the array backwards.",
-      "codeTemplate": "int[] a = { 1, 2, 3 };\nfor (int i = 0; i < a.Length; i++)\n    Console.Write(a[a.Length - 1 - ____]);",
-      "expectedAnswer": "i"
-    },
-    {
-      "id": "loop-dificil-71",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el operador para obtener los bits de 13.",
-      "questionTextEn": "Fill in the operator to get the bits of 13.",
-      "codeTemplate": "int n = 13;\nwhile (n > 0)\n{\n    Console.Write(n ____ 2);\n    n /= 2;\n}",
-      "expectedAnswer": "%"
-    },
-    {
-      "id": "loop-dificil-72",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para calcular el quinto término de Fibonacci.",
-      "questionTextEn": "Fill in to compute the fifth Fibonacci term.",
-      "codeTemplate": "int a = 0, b = 1;\nfor (int i = 0; i < 5; i++)\n{\n    int t = a + b;\n    a = ____;\n    b = t;\n}\nConsole.Write(a);",
-      "expectedAnswer": "b"
-    },
-    {
-      "id": "loop-dificil-73",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el operador del algoritmo de Euclides.",
-      "questionTextEn": "Fill in the operator of Euclid's algorithm.",
-      "codeTemplate": "int a = 48, b = 18;\nwhile (b != 0)\n{\n    int t = b;\n    b = a ____ b;\n    a = t;\n}\nConsole.Write(a);",
-      "expectedAnswer": "%"
-    },
-    {
-      "id": "loop-dificil-74",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el método que indica si el carácter es una vocal.",
-      "questionTextEn": "Fill in the method that tells whether the character is a vowel.",
-      "codeTemplate": "int v = 0;\nforeach (char c in \"hello\")\n    if (\"aeiou\".____(c)) v++;\nConsole.Write(v);",
-      "expectedAnswer": "Contains"
-    },
-    {
-      "id": "loop-dificil-75",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el factor para que a[4] valga 12.",
-      "questionTextEn": "Fill in the factor so that a[4] is 12.",
-      "codeTemplate": "int[] a = new int[5];\nfor (int i = 0; i < a.Length; i++)\n    a[i] = i * ____;\nConsole.Write(a[4]);",
-      "expectedAnswer": "3"
-    },
-    {
-      "id": "loop-dificil-76",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa la instrucción para salir de los dos bucles.",
-      "questionTextEn": "Fill in the statement to leave both loops.",
-      "codeTemplate": "for (int i = 0; i < 3; i++)\n    for (int j = 0; j < 3; j++)\n    {\n        if (i * j == 2) ____ fin;\n        Console.Write(i * j);\n    }\nfin:\nConsole.Write(\"!\");",
-      "expectedAnswer": "goto"
-    },
-    {
-      "id": "loop-dificil-77",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el nombre de la variable que captura cada lambda.",
-      "questionTextEn": "Fill in the name of the variable captured by each lambda.",
-      "codeTemplate": "var acts = new List<Action>();\nfor (int i = 0; i < 3; i++)\n{\n    int ____ = i;\n    acts.Add(() => Console.Write(k));\n}\nforeach (var a in acts) a();",
-      "expectedAnswer": "k"
-    },
-    {
-      "id": "loop-dificil-78",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para convertir 13 a binario.",
-      "questionTextEn": "Put the lines in order to convert 13 to binary.",
-      "codeBlocks": [
-        "int n = 13; string bin = \"\";",
-        "while (n > 0) {",
-        "    bin = (n % 2) + bin;",
-        "    n /= 2;",
-        "}",
-        "Console.Write(bin);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
-      "id": "loop-dificil-79",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el ordenamiento de burbuja.",
-      "questionTextEn": "Put the lines in order for the bubble sort.",
-      "codeBlocks": [
-        "int[] a = { 3, 1, 2 };",
-        "for (int i = 0; i < a.Length - 1; i++)",
-        "    for (int j = 0; j < a.Length - 1 - i; j++)",
-        "        if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }",
-        "Console.Write(string.Join(\",\", a));"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "id": "loop-dificil-80",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para encontrar la posición del menor elemento.",
-      "questionTextEn": "Put the lines in order to find the position of the smallest element.",
-      "codeBlocks": [
-        "int[] v = { 7, 2, 9, 4 }; int imin = 0;",
-        "for (int i = 1; i < v.Length; i++) {",
-        "    if (v[i] < v[imin]) imin = i;",
-        "}",
-        "Console.Write(imin);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "id": "loop-dificil-81",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para contar los números primos hasta 10.",
-      "questionTextEn": "Put the lines in order to count the prime numbers up to 10.",
-      "codeBlocks": [
-        "int cuenta = 0;",
-        "for (int n = 2; n <= 10; n++) {",
-        "    bool primo = true;",
-        "    for (int d = 2; d * d <= n; d++)",
-        "        if (n % d == 0) primo = false;",
-        "    if (primo) cuenta++;",
-        "}",
-        "Console.Write(cuenta);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ]
-    },
-    {
-      "id": "loop-dificil-82",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el factorial de 5 con do-while.",
-      "questionTextEn": "Put the lines in order for the factorial of 5 with a do-while.",
-      "codeBlocks": [
-        "long f = 1; int n = 5;",
-        "do {",
-        "    f *= n;",
-        "} while (--n > 1);",
-        "Console.Write(f);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "id": "loop-dificil-83",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para mostrar una matriz fila por fila.",
-      "questionTextEn": "Put the lines in order to print a matrix row by row.",
-      "codeBlocks": [
-        "int[,] m = { { 1, 2 }, { 3, 4 } }; Console.Write(\"M=\");",
-        "for (int i = 0; i < 2; i++) {",
-        "    for (int j = 0; j < 2; j++)",
-        "        Console.Write(m[i, j]);",
-        "}"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "id": "loop-dificil-84",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para comprobar si \"reconocer\" es un palíndromo.",
-      "questionTextEn": "Put the lines in order to check whether \"reconocer\" is a palindrome.",
-      "codeBlocks": [
-        "string p = \"reconocer\"; bool ok = true;",
-        "for (int i = 0; i < p.Length / 2; i++) {",
-        "    if (p[i] != p[p.Length - 1 - i]) ok = false;",
-        "}",
-        "Console.Write(ok);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "id": "loop-dificil-85",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para sumar hasta encontrar un valor mayor que 8.",
-      "questionTextEn": "Put the lines in order to add up until a value greater than 8 is found.",
-      "codeBlocks": [
-        "int[] datos = { 5, 8, 3, 9 }; int suma = 0, k = 0;",
-        "while (k < datos.Length) {",
-        "    if (datos[k] > 8) break;",
-        "    suma += datos[k];",
-        "    k++;",
-        "}",
-        "Console.Write(suma);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    {
-      "id": "loop-dificil-86",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para mostrar los cuadrados menores que 30.",
-      "questionTextEn": "Put the lines in order to print the squares less than 30.",
-      "codeBlocks": [
-        "int i = 1;",
-        "while (i * i < 30) {",
-        "    Console.Write(i * i + \" \");",
-        "    i++;",
-        "}"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "id": "loop-dificil-87",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para calcular 1 - 2 + 3 - 4 + 5.",
-      "questionTextEn": "Put the lines in order to compute 1 - 2 + 3 - 4 + 5.",
-      "codeBlocks": [
-        "int s = 0, signo = 1;",
-        "for (int k = 1; k <= 5; k++) {",
-        "    s += signo * k;",
-        "    signo = -signo;",
-        "}",
-        "Console.Write(s);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
-      "id": "loop-dificil-88",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para calcular la raíz digital de 99.",
-      "questionTextEn": "Put the lines in order to compute the digital root of 99.",
-      "codeBlocks": [
-        "int n = 99;",
-        "while (n >= 10) {",
-        "    int s = 0;",
-        "    while (n > 0) { s += n % 10; n /= 10; }",
-        "    n = s;",
-        "}",
-        "Console.Write(n);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    {
-      "id": "loop-dificil-89",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para salir de los dos bucles con goto.",
-      "questionTextEn": "Put the lines in order to leave both loops with goto.",
-      "codeBlocks": [
-        "int c = 0;",
-        "for (int i = 0; i < 3; i++)",
-        "    for (int j = 0; j < 3; j++) {",
-        "        if (i + j == 3) goto fin;",
-        "        c++;",
-        "    }",
-        "fin:",
-        "Console.Write(c);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ]
-    },
-    {
-      "id": "loop-dificil-90",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
       "type": "DetectarError",
-      "questionText": "Quiero mostrar 012 con lambdas. ¿Qué bloque muestra otra cosa?",
-      "questionTextEn": "I want to print 012 with lambdas. Which block prints something else?",
+      "questionText": "¿Cuál no muestra 3 (la posición del jefe)?\nstring[] salas = {\"Cofre\", \"Trampa\", \"Cofre\", \"Jefe\"}; int i = 0;",
+      "questionTextEn": "Which one does not show 3 (the position of the boss)?\nstring[] salas = {\"Cofre\", \"Trampa\", \"Cofre\", \"Jefe\"}; int i = 0;",
       "codeSnippetsOptions": [
-        "var l = new List<Action>(); for (int i = 0; i < 3; i++) { int k = i; l.Add(() => Console.Write(k)); } foreach (var a in l) a();",
-        "var l = new List<Action>(); for (int i = 0; i < 3; i++) l.Add(() => Console.Write(i)); foreach (var a in l) a();",
-        "var l = new List<Action>(); foreach (int i in new[] { 0, 1, 2 }) l.Add(() => Console.Write(i)); foreach (var a in l) a();"
+        "while (salas[i] != \"Jefe\") { i++; } Debug.Log(i);",
+        "while (i < 4) { if (salas[i] == \"Jefe\") break; i++; } Debug.Log(i);",
+        "while (i < 4 && salas[i] != \"Jefe\") { i++; } Debug.Log(i);",
+        "while (i < 4) { if (salas[i] != \"Jefe\") break; i++; } Debug.Log(i);"
       ],
-      "buggyIndex": 1,
-      "explanation": "Las lambdas del for comparten la misma i, que vale 3 al ejecutarlas: muestran 333.",
-      "explanationEn": "The lambdas in the for loop share the same i, which is 3 when they run: they print 333."
-    },
-    {
-      "id": "loop-dificil-91",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Quiero eliminar los pares de { 1, 2, 2, 3, 4, 4, 5 } (queda 1,3,5). ¿Qué bloque deja pares?",
-      "questionTextEn": "I want to remove the even numbers from { 1, 2, 2, 3, 4, 4, 5 } (1,3,5 remains). Which block leaves even numbers?",
-      "codeSnippetsOptions": [
-        "for (int i = 0; i < l.Count; i++) if (l[i] % 2 == 0) l.RemoveAt(i); Console.Write(string.Join(\",\", l));",
-        "for (int i = l.Count - 1; i >= 0; i--) if (l[i] % 2 == 0) l.RemoveAt(i); Console.Write(string.Join(\",\", l));",
-        "l.RemoveAll(x => x % 2 == 0); Console.Write(string.Join(\",\", l));"
-      ],
-      "buggyIndex": 0
-    },
-    {
-      "id": "loop-dificil-92",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Quiero exactamente 10 vueltas. ¿Qué bloque da otro número?",
-      "questionTextEn": "I want exactly 10 iterations. Which block gives a different number?",
-      "codeSnippetsOptions": [
-        "double d = 0; int c = 0; while (d < 1.0) { d += 0.1; c++; } Console.Write(c);",
-        "int c = 0; for (int k = 0; k < 10; k++) c++; Console.Write(c);",
-        "double d = 0; int c = 0; while (d < 0.95) { d += 0.1; c++; } Console.Write(c);"
-      ],
-      "buggyIndex": 0,
-      "explanation": "Diez sumas de 0.1 no llegan a 1.0 exacto, así que hay una vuelta más: 11.",
-      "explanationEn": "Ten additions of 0.1 do not reach exactly 1.0, so there is one more iteration: 11."
-    },
-    {
-      "id": "loop-dificil-93",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué bloque no compila?",
-      "questionTextEn": "Which block does not compile?",
-      "codeSnippetsOptions": [
-        "for (char c = 'a'; c <= 'e'; c = (char)(c + 2)) { }",
-        "for (char c = 'a'; c <= 'e'; c += 2) { }",
-        "for (char c = 'a'; c <= 'e'; c++) { }"
-      ],
-      "buggyIndex": 1,
-      "explanation": "c += 2 suma un int a un char y no hay conversión implícita de int a char.",
-      "explanationEn": "c += 2 adds an int to a char and there is no implicit conversion from int to char."
-    },
-    {
-      "id": "loop-dificil-94",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué bloque no compila?",
-      "questionTextEn": "Which block does not compile?",
-      "codeSnippetsOptions": [
-        "int t = 0; do { t++; } while (t < 3);",
-        "do { int t = 1; } while (t < 3);",
-        "do { int t = 1; Console.Write(t); } while (false);"
-      ],
-      "buggyIndex": 1,
-      "explanation": "La variable t declarada dentro del cuerpo no existe en la condición del while.",
-      "explanationEn": "The variable t declared inside the body does not exist in the while condition."
-    },
-    {
-      "id": "loop-dificil-95",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué bloque lanza una excepción al ejecutarse?",
-      "questionTextEn": "Which block throws an exception when it runs?",
-      "codeSnippetsOptions": [
-        "string s = \"abc\"; for (int i = 0; i < s.Length; i++) Console.Write(s[i]);",
-        "string s = \"abc\"; for (int i = 0; i <= s.Length; i++) Console.Write(s[i]);",
-        "string s = \"abc\"; foreach (char c in s) Console.Write(c);"
-      ],
-      "buggyIndex": 1,
-      "explanation": "s[3] no existe: los índices válidos de \"abc\" son 0, 1 y 2.",
-      "explanationEn": "s[3] does not exist: the valid indices of \"abc\" are 0, 1 and 2."
-    },
-    {
-      "id": "loop-dificil-96",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué bloque lanza una excepción al ejecutarse?",
-      "questionTextEn": "Which block throws an exception when it runs?",
-      "codeSnippetsOptions": [
-        "foreach (var k in d.Keys.ToList()) d[k + 10] = 0;",
-        "foreach (var k in d.Keys) d[k + 10] = 0;",
-        "foreach (var k in new List<int>(d.Keys)) d[k + 10] = 0;"
-      ],
-      "buggyIndex": 1,
-      "explanation": "Añadir claves mientras se recorre d.Keys modifica la colección enumerada.",
-      "explanationEn": "Adding keys while iterating d.Keys modifies the collection being enumerated."
-    },
-    {
-      "id": "loop-dificil-97",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué bucle no termina nunca?",
-      "questionTextEn": "Which loop never ends?",
-      "codeSnippetsOptions": [
-        "int x = 1; while (x > 0) x *= 2;",
-        "int x = 3; while (x != 0) x *= 3;",
-        "int x = 1; while (x != 0) x *= 2;"
-      ],
-      "buggyIndex": 1,
-      "explanation": "Duplicar desde 1 acaba en 0 por desbordamiento, pero una potencia de 3 es siempre impar y nunca llega a 0.",
-      "explanationEn": "Doubling eventually gives 0 through overflow, but a power of 3 is always odd and never reaches 0."
-    },
-    {
-      "id": "loop-dificil-98",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué bucle no termina nunca?",
-      "questionTextEn": "Which loop never ends?",
-      "codeSnippetsOptions": [
-        "int i = 0; do { i++; continue; } while (i < 3);",
-        "int i = 0; do { continue; i++; } while (i < 3);",
-        "int i = 0; do { if (i == 5) continue; i++; } while (i < 5);"
-      ],
-      "buggyIndex": 1,
-      "explanation": "continue salta a la condición antes de i++, así que i nunca cambia.",
-      "explanationEn": "continue jumps to the condition before i++, so i never changes."
-    },
-    {
-      "id": "loop-dificil-99",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Quiero contar los números de 1 a 20 que son múltiplos de 3 o de 5 (9). ¿Qué bloque da otro resultado?",
-      "questionTextEn": "I want to count the numbers from 1 to 20 that are multiples of 3 or 5 (9). Which block gives a different result?",
-      "codeSnippetsOptions": [
-        "int c = 0; for (int i = 1; i <= 20; i++) { if (i % 3 == 0 || i % 5 == 0) c++; } Console.Write(c);",
-        "int c = 0; for (int i = 1; i <= 20; i++) { if (i % 3 == 0 && i % 5 == 0) c++; } Console.Write(c);",
-        "int c = 0; for (int i = 1; i <= 20; i++) { if (i % 3 == 0 | i % 5 == 0) c++; } Console.Write(c);"
-      ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "loop-dificil-100",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Quiero mostrar 123. ¿Qué bloque muestra otra cosa?",
-      "questionTextEn": "I want to print 123. Which block prints something else?",
-      "codeSnippetsOptions": [
-        "int i = 0; while (i < 3) Console.Write(++i);",
-        "int i = 0; while (i < 3) Console.Write(i++);",
-        "for (int i = 1; i <= 3; i++) Console.Write(i);"
-      ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "loop-dificil-101",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Quiero detener los dos bucles al cumplirse i * j == 4 (5 vueltas). ¿Qué bloque cuenta otro número?",
-      "questionTextEn": "I want to stop both loops when i * j == 4 (5 iterations). Which block counts a different number?",
-      "codeSnippetsOptions": [
-        "int c = 0; bool fin = false; for (int i = 1; i <= 3 && !fin; i++) for (int j = 1; j <= 3; j++) { c++; if (i * j == 4) { fin = true; break; } } Console.Write(c);",
-        "int c = 0; for (int i = 1; i <= 3; i++) for (int j = 1; j <= 3; j++) { c++; if (i * j == 4) break; } Console.Write(c);",
-        "int c = 0; for (int i = 1; i <= 3; i++) for (int j = 1; j <= 3; j++) { c++; if (i * j == 4) goto fin; } fin: Console.Write(c);"
-      ],
-      "buggyIndex": 1,
-      "explanation": "El break solo corta el bucle interno; el externo sigue con i = 3.",
-      "explanationEn": "The break only cuts the inner loop; the outer one continues with i = 3."
-    },
-    {
-      "id": "loop-dificil-102",
-      "category": "BucleWhileDoWhile",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Quiero que el bucle termine al llegar a 3 (mostrar 012). ¿Qué bloque no se detiene?",
-      "questionTextEn": "I want the loop to end when it reaches 3 (print 012). Which block does not stop?",
-      "codeSnippetsOptions": [
-        "for (int i = 0; i < 6; i++) { if (i == 3) break; Console.Write(i); }",
-        "for (int i = 0; i < 6; i++) { switch (i) { case 3: break; } Console.Write(i); }",
-        "for (int i = 0; i < 6; i++) { if (i >= 3) break; Console.Write(i); }"
-      ],
-      "buggyIndex": 1,
-      "explanation": "El break dentro del switch solo sale del switch.",
-      "explanationEn": "The break inside the switch only leaves the switch."
+      "buggyIndex": 3,
+      "explanation": "Ese if sale con break en cuanto la sala NO es el jefe, y la primera ya es \"Cofre\": se detiene en 0.",
+      "explanationEn": "That if exits with break as soon as the room is NOT the boss, and the first one is \"Cofre\": it stops at 0."
     }
   ]
 }

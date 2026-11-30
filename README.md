@@ -12,6 +12,12 @@ Juego en Unity para practicar programación en C#. El jugador inicia sesión, el
 
 Ninguna dificultad llega a cero, así que siempre puede salir una fácil o una difícil. Dentro de una dificultad no se repite una pregunta hasta haber visto todas las demás. Los números están en `RankedQuestionPicker.cs` (`Start`, `End` y `RampLength`).
 
+**Puntos y medios puntos:** un acierto vale 1 punto. En completar el código, una respuesta casi correcta (otras mayúsculas, o una de las `answerVariants` de la pregunta) vale **medio punto**. En modo normal cuenta así en el porcentaje. En ranked se pueden tener 3 por partida: la barra de arriba los muestra con `○○○`, que se van llenando (`●`); el cuarto cuenta como error y termina la partida (`RankedRules`). El botón **i** del panel Ranked explica estas reglas.
+
+**Barra de arriba del minijuego:** en normal, `SALIR | TIEMPO | N° DE PREGUNTA`; en ranked, `○○○ | TIEMPO | PUNTAJE`, sin botón de salir. El tiempo va al centro y es solo el número de segundos.
+
+**Fin de partida:** el panel de resultados muestra la categoría y la dificultad, el resultado y una lista deslizable (`ReviewListUI`) con cada pregunta, lo que respondió el jugador, la respuesta correcta si se equivocó o fue casi correcta, y la explicación. En normal salen todas las preguntas de la tanda; en ranked, solo la última (la que terminó la partida).
+
 El juego está en español y en inglés.
 
 ## Requisitos
@@ -28,6 +34,9 @@ En `Assets/Scenes`, en este orden en Build Settings:
 
 1. **Login**: inicio de sesión y registro, con el nombre del juego arriba a la izquierda (`Text_Title`: "Peli" en #5499CF y "Code#" en #CBDDEF). Contiene el GameObject `Managers` con los managers que persisten entre escenas.
 2. **Menu**: cinco paneles que se deslizan (Anuncios, Perfil, Minijuegos, Ranked y Opciones).
+   - **Perfil**: las 5 categorías, cada una con sus porcentajes de Fácil, Medio y Difícil a la vez.
+   - **Minijuegos**: el selector `◄ DIFICULTAD ►` arriba (las flechas recorren Fácil → Medio → Difícil en bucle) y los 5 botones de categoría, del color de la dificultad elegida.
+   - **Ranked**: el Top 25 con una barra para arrastrar la lista, y debajo `i | JUGAR | ↻` (reglas, jugar y recargar la lista).
 3. **MiniGame**: la partida.
 
 Todos los cambios de escena pasan por `SceneLoader`, que usa `SceneTransition`:
@@ -49,7 +58,7 @@ La pantalla de carga se construye por código, así que no hay que agregar nada 
 
 **Rachas y semanas:** se cuentan con la fecha y hora del dispositivo del jugador, así el día cambia a medianoche en su zona horaria. Los porcentajes de los minijuegos se guardan en el perfil (Cloud Save) y se reinician cada fin de semana: la semana va de **sábado 00:00 a viernes**, y el día de inicio es `ProfileRules.WeekStartsOn`. El porcentaje **combina todas las partidas de la semana** de esa categoría y dificultad: aciertos sobre preguntas respondidas. Por ejemplo, una partida al 100 % y otra al 0 % dan 50 %. En Perfil, la racha muestra su número con cualquier valor mayor que 0 y la imagen solo desde 5 días.
 
-**Colores:** salen de cuatro tonos, definidos en `UITheme` (`Dark` #00070D, `Mid` #032D50, `Light` #5499CF y `White` #CBDDEF). Si se cambian, hay que actualizar también los colores guardados en las escenas y prefabs.
+**Colores:** salen de cuatro tonos, definidos en `UITheme` (`Dark` #00070D, `Mid` #032D50, `Light` #5499CF y `White` #CBDDEF). Si se cambian, hay que actualizar también los colores guardados en las escenas y prefabs. Cada dificultad tiene su color (`UITheme.ForDifficulty`): Fácil #1E8EC4, Medio #7C5CD6 y Difícil #D64555.
 
 **Al fallar una pregunta:** en selección múltiple y en detectar el error, la elegida queda en rojo y la correcta en verde. En completar el código, lo escrito queda en rojo y la respuesta correcta aparece en verde dentro del código. En ordenar el código, los bloques bien puestos quedan en verde y los demás en rojo; a los 2 segundos se acomodan solos y el jugador tiene unos 4,5 segundos más para estudiarlos.
 
@@ -91,11 +100,11 @@ Campos de cada pregunta (`QuestionData`):
 | Tipo (`type`) | Campos |
 | --- | --- |
 | `SeleccionMultiple` | `correctAnswer` y `incorrectAnswerPool` (lo ideal son 8 incorrectas; se muestran 3 al azar). |
-| `CompletarCodigo` | `codeTemplate`, con `____` donde va la respuesta, y `expectedAnswer`. La comparación **distingue mayúsculas**, como C# (`Int` no es `int`), e ignora los espacios de más. |
-| `ArrastrarCodigo` | `codeBlocks` y `correctOrder` (índices de `codeBlocks` en orden). **Máximo 8 bloques**, porque caben 2 filas de 4; una pregunta con más se descarta. No conviene repetir líneas idénticas, porque el orden queda ambiguo. |
+| `CompletarCodigo` | `codeTemplate`, con `____` donde va la respuesta, y `expectedAnswer`. La comparación **distingue mayúsculas**, como C# (`Int` no es `int`), ignora los espacios de más y los que van junto a símbolos (`vidas-1` es `vidas - 1`). Opcionales: `alternativeAnswers`, otras respuestas igual de correctas (`i += 1` para `i++`), y `answerVariants`, respuestas casi correctas que valen medio punto. Escribir la respuesta con otras mayúsculas ya vale medio punto sin listarlo. |
+| `ArrastrarCodigo` | `codeBlocks` y `correctOrder` (índices de `codeBlocks` en orden). **Máximo 8 bloques**, porque caben 2 filas de 4; una pregunta con más se descarta. Las líneas con el mismo texto (dos `}`) se pueden intercambiar solas. Opcional: `interchangeableGroups`, grupos de bloques que pueden ir en cualquier orden entre ellos (dos declaraciones independientes antes de usarlas: `A + B == B + A`). |
 | `DetectarError` | `codeSnippetsOptions` y `buggyIndex`. **Máximo 5 fragmentos**, porque la pantalla tiene 5 botones; una pregunta con más se descarta. |
 
-Todas llevan `id`, `type` y `questionText`. Una pregunta mal cargada se descarta con un aviso en la consola, en vez de colgar la partida.
+Todas llevan `id`, `type`, `questionText` y `explanation` (por qué la respuesta es esa; se muestra al fallar y en el resumen final). Una pregunta mal cargada se descarta con un aviso en la consola, en vez de colgar la partida.
 
 **Medidas de los textos**, para que no se descuadren (`QuestionChecks`, y la prueba `EveryBankQuestionFitsItsTextLimits` revisa el banco local):
 
@@ -106,10 +115,11 @@ Todas llevan `id`, `type` y `questionText`. Una pregunta mal cargada se descarta
 | `ArrastrarCodigo` | 2 filas de 83 caracteres | |
 | `DetectarError` | 2 filas de 83 caracteres | |
 
-Las palabras que no caben pasan a la fila siguiente y cada salto de línea (`
-`) empieza una fila. En selección múltiple, el código de la pregunta va en la misma línea, después de la pregunta y separado por dos espacios: `¿Qué muestra?  int a = 8;  Console.WriteLine(a);`.
+Las palabras que no caben pasan a la fila siguiente y cada salto de línea (`\n`) empieza una fila. En selección múltiple, el código de la pregunta va en la misma línea, después de la pregunta y separado por dos espacios: `¿Qué muestra?  int vidas = 3;  Debug.Log(vidas);`.
 
-Si el jugador se equivoca, el juego muestra la respuesta correcta antes de seguir. Opcionalmente, la pregunta puede traer `explanation`, con su versión en inglés `explanationEn`: un texto corto que explica por qué la respuesta es esa y que aparece debajo del "Incorrecto".
+Si el jugador se equivoca, el juego muestra la respuesta correcta y la explicación (`explanation`, en inglés `explanationEn`) antes de seguir.
+
+**Contenido (cuarto documento):** las preguntas son de **desarrollo de videojuegos en Unity 6** (`Debug.Log`, nunca `Console.WriteLine`) y para **primer ciclo**: cada categoría usa solo lo visto hasta su tema en el sílabo (por ejemplo, `Condicionales` no usa arrays ni bucles, y ninguna usa `Math`). Si una pregunta habla de código, muestra todas las variables y sus valores, y las opciones incorrectas son errores típicos de un principiante, no detalles mínimos.
 
 ### Preguntas en inglés
 
@@ -131,7 +141,9 @@ Ejemplo:
   "correctAnswer": "Salta a la siguiente vuelta",
   "incorrectAnswerPool": ["Termina el bucle", "Repite la vuelta actual", "Termina el programa"],
   "correctAnswerEn": "Skips to the next iteration",
-  "incorrectAnswerPoolEn": ["Ends the loop", "Repeats the current iteration", "Ends the program"]
+  "incorrectAnswerPoolEn": ["Ends the loop", "Repeats the current iteration", "Ends the program"],
+  "explanation": "continue se salta lo que queda de la vuelta y vuelve a revisar la condición.",
+  "explanationEn": "continue skips the rest of the iteration and checks the condition again."
 }
 ```
 
@@ -139,9 +151,7 @@ Los 15 archivos de `Assets/Resources/Questions` ya traen los dos idiomas y sirve
 
 ### Banco local
 
-`Assets/Resources/Questions/` trae el banco local: 1449 preguntas, entre 80 y 104 por categoría y dificultad, en los dos idiomas. Cada partida normal toma 5 en Fácil, 10 en Normal y 15 en Difícil. Las respuestas se comprobaron con el compilador de C#: las salidas, los fragmentos que no compilan y los que fallan al ejecutarse. Los archivos tienen el mismo formato que el valor en Cloud Save, así que sirven para copiarlos al Dashboard. El juego los usa cuando Cloud Save falla o no tiene preguntas para esa categoría y dificultad. Si Cloud Save tiene preguntas, esas tienen prioridad.
-
-`PreguntasRetiradas/`, fuera de `Assets`, guarda con el mismo formato las 84 preguntas de selección múltiple que no caben en 2 filas de 73 caracteres (su código ocupa varias líneas). No están en el juego; se pueden volver a usar si la vista de selección múltiple tiene un recuadro para el código, como la de completar.
+`Assets/Resources/Questions/` trae el banco local: **600 preguntas**, 40 por categoría y dificultad (16 de selección múltiple, 8 de completar, 8 de ordenar y 8 de detectar el error), en los dos idiomas y con explicación. Cada partida normal toma 5 en Fácil, 10 en Medio y 15 en Difícil. Las respuestas que dependen de ejecutar o compilar código se comprobaron con el compilador de C# (con un `Debug.Log` de reemplazo).
 
 Para probar el minijuego sin cuenta ni conexión, abre la escena **MiniGame** en el editor y dale Play: usa el banco local y no guarda nada.
 
@@ -149,8 +159,8 @@ Para probar el minijuego sin cuenta ni conexión, abre la escena **MiniGame** en
 
 El juego guarda dos claves por jugador. Se crean solas la primera vez que se guardan: **no hay que crear nada en el Dashboard**.
 
-- `player_profile`: nombre, correo, rachas, mejor puntaje ranked y `minigameStats`. Por categoría y dificultad trae el porcentaje de la semana (`easyPercentage`, `mediumPercentage`, `hardPercentage`) y lo que lo forma: partidas (`easyGames`…), aciertos (`easyCorrect`…) y preguntas respondidas (`easyAnswered`…). Se reinicia los sábados.
-- `game_history`: la lista de partidas jugadas (`GameRecord`), que **no se reinicia**. Cada una trae `date` (fecha y hora del jugador, con su zona), `mode` (`normal` o `ranked`), `category`, `difficulty`, `correct`, `answered`, `questions`, `seconds` y `completed` (`false` si salió a mitad de partida; se guarda solo si ya respondió alguna pregunta). Una partida abandonada no cambia los porcentajes ni el ranking.
+- `player_profile`: nombre, correo, rachas, mejor puntaje ranked (`rankedHighScore`, puede tener medio punto) y `minigameStats`. Por categoría y dificultad trae el porcentaje de la semana (`easyPercentage`, `mediumPercentage`, `hardPercentage`) y lo que lo forma: partidas (`easyGames`…), aciertos (`easyCorrect`…), respuestas casi correctas (`easyPartial`…) y preguntas respondidas (`easyAnswered`…). Se reinicia los sábados.
+- `game_history`: la lista de partidas jugadas (`GameRecord`), que **no se reinicia**. Cada una trae `date` (fecha y hora del jugador, con su zona), `mode` (`normal` o `ranked`), `category`, `difficulty`, `correct`, `partial` (casi correctas), `points`, `answered`, `questions`, `seconds` y `completed` (`false` si salió a mitad de partida; se guarda solo si ya respondió alguna pregunta). Una partida abandonada no cambia los porcentajes ni el ranking.
 
 Para verlos: Unity Dashboard > el proyecto > **Player Management**, buscar al jugador por su Player ID y abrir su **Cloud Save**.
 
@@ -160,7 +170,7 @@ Es una entrada de Cloud Save > Custom Items con Custom ID y clave `announcements
 
 ## Pruebas
 
-Hay pruebas EditMode en `Assets/Tests/Editor`: validación, rachas, porcentaje acumulado, historial de partidas, opciones de selección múltiple, arrastrar bloques, idiomas, banco de preguntas (incluidas las medidas de los textos), logo e icono, y una partida corta con el banco local.
+Hay pruebas EditMode en `Assets/Tests/Editor`: validación, rachas, porcentaje acumulado, historial de partidas, medio punto y reglas del ranked, respuestas alternativas y órdenes intercambiables, resumen final, opciones de selección múltiple, arrastrar bloques, idiomas, banco de preguntas (medidas de los textos, explicaciones, Unity), logo, icono y controles nuevos de las escenas, y una partida corta con el banco local.
 
 - Desde Unity: Window > General > Test Runner > EditMode > Run All.
 - Por consola:

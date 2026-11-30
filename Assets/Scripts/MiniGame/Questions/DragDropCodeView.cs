@@ -20,16 +20,27 @@ namespace PeliCode.MiniGame.Questions
         [SerializeField] private DragDropSlot slotPrefab;
         [SerializeField] private Button checkButton;
 
-        public event Action<bool> OnAnswered;
+        public event Action<AnswerResult> OnAnswered;
         public GameObject GameObject => gameObject;
 
         private QuestionData _question;
         private readonly List<DragDropSlot> _slots = new List<DragDropSlot>();
         private readonly List<DragDropBlock> _blocks = new List<DragDropBlock>();
+        private List<int> _placedOrder = new List<int>();
+
+        /// <summary>Las lineas en el orden en que las dejo el jugador ("____" en una casilla vacia).</summary>
+        public string PlayerAnswer => _question == null || _placedOrder.Count == 0
+            ? string.Empty
+            : string.Join("\n", _placedOrder.Select(i => i >= 0 ? _question.codeBlocks[i] : "____"));
+
+        public string CorrectAnswer => _question == null
+            ? string.Empty
+            : string.Join("\n", _question.correctOrder.Select(i => _question.codeBlocks[i]));
 
         public void Setup(QuestionData question)
         {
             _question = question;
+            _placedOrder = new List<int>();
             if (_reveal != null) { StopCoroutine(_reveal); _reveal = null; }
             questionText.text = CodeText.Plain(question.QuestionTextFor(Loc.Current));
 
@@ -66,17 +77,22 @@ namespace PeliCode.MiniGame.Questions
 
         private void CheckAnswer()
         {
-            var currentOrder = new List<int>();
+            _placedOrder = CurrentOrder();
+            bool correct = DragOrder.IsCorrect(_question, _placedOrder);
+
+            Lock();
+            OnAnswered?.Invoke(correct ? AnswerResult.Correct : AnswerResult.Wrong);
+        }
+
+        private List<int> CurrentOrder()
+        {
+            var order = new List<int>();
             foreach (var slot in _slots)
             {
                 var block = slot.GetComponentInChildren<DragDropBlock>();
-                currentOrder.Add(block != null ? block.BlockIndex : -1);
+                order.Add(block != null ? block.BlockIndex : -1);
             }
-
-            bool correct = currentOrder.SequenceEqual(_question.correctOrder);
-
-            Lock();
-            OnAnswered?.Invoke(correct);
+            return order;
         }
 
         private void Lock()
@@ -103,6 +119,7 @@ namespace PeliCode.MiniGame.Questions
 
         public void Clear()
         {
+            if (_placedOrder.Count == 0 && _slots.Count > 0) _placedOrder = CurrentOrder(); // se acabo el tiempo
             Lock();
             checkButton.onClick.RemoveAllListeners();
         }
@@ -134,7 +151,7 @@ namespace PeliCode.MiniGame.Questions
             {
                 if (block == null) continue;
                 int slot = Array.IndexOf(placed, block);
-                bool right = slot >= 0 && slot < _question.correctOrder.Count && _question.correctOrder[slot] == block.BlockIndex;
+                bool right = DragOrder.IsRightAt(_question, slot, block.BlockIndex);
                 block.Mark(right ? UITheme.Success : UITheme.Error);
             }
 

@@ -105,6 +105,9 @@ namespace PeliCode.Data
                     else if (q.correctOrder == null || q.correctOrder.Count == 0) problem = "correctOrder vacio";
                     else if (q.correctOrder.Any(i => i < 0 || i >= q.codeBlocks.Count))
                         problem = "correctOrder tiene indices fuera de codeBlocks";
+                    else if (q.interchangeableGroups != null && q.interchangeableGroups.Any(g =>
+                                 g == null || g.Any(i => i < 0 || i >= q.codeBlocks.Count)))
+                        problem = "interchangeableGroups tiene indices fuera de codeBlocks";
                     break;
 
                 case QuestionType.DetectarError:

@@ -26,11 +26,15 @@ namespace PeliCode.MiniGame.Questions
         [SerializeField] private Button[] optionButtons = new Button[OPTIONS_COUNT];
         [SerializeField] private TMP_Text[] optionTexts = new TMP_Text[OPTIONS_COUNT];
 
-        public event Action<bool> OnAnswered;
+        public event Action<AnswerResult> OnAnswered;
         public GameObject GameObject => gameObject;
 
         private int _correctIndex = -1;
         private int _chosenIndex = -1;
+        private List<string> _options = new List<string>();
+
+        public string PlayerAnswer => _chosenIndex >= 0 && _chosenIndex < _options.Count ? _options[_chosenIndex] : string.Empty;
+        public string CorrectAnswer => _correctIndex >= 0 && _correctIndex < _options.Count ? _options[_correctIndex] : string.Empty;
 
         public void Setup(QuestionData question)
         {
@@ -45,6 +49,7 @@ namespace PeliCode.MiniGame.Questions
                     $"incorrectas validas; se muestran {options.Count} opciones.");
             }
             _correctIndex = correctIndex;
+            _options = options;
 
             for (int i = 0; i < optionButtons.Length; i++)
             {
@@ -61,7 +66,7 @@ namespace PeliCode.MiniGame.Questions
                 {
                     _chosenIndex = index;
                     SetAllInteractable(false);
-                    OnAnswered?.Invoke(index == correctIndex);
+                    OnAnswered?.Invoke(index == correctIndex ? AnswerResult.Correct : AnswerResult.Wrong);
                 });
             }
         }

@@ -10,16 +10,20 @@ using UnityEngine.UI;
 namespace PeliCode.Menu
 {
     /// <summary>
-    /// Panel de Ranked: lista deslizable (ScrollRect) con el Top 25 global y
-    /// el boton para iniciar una partida ranked. Mientras carga, si no hay puntajes
-    /// o si falla la conexion, lo dice en statusText.
+    /// Panel de Ranked: lista deslizable (ScrollRect, con barra para arrastrar) con el Top 25
+    /// global y, debajo, "i | JUGAR | ↻": las reglas (RankedRulesPopup), iniciar una partida
+    /// ranked y volver a cargar la lista. Mientras carga, si no hay puntajes o si falla la
+    /// conexion, lo dice en statusText.
     /// </summary>
     public class RankedPanelUI : MonoBehaviour
     {
         [SerializeField] private Transform contentParent; // "Content" del ScrollRect
         [SerializeField] private RankedEntryUI entryPrefab;
         [SerializeField] private Button startRankedButton;
+        [SerializeField] private Button rulesButton;    // "i"
+        [SerializeField] private Button refreshButton;  // icono de recargar
         [SerializeField] private TMP_Text statusText;
+        [SerializeField] private int secondsPerQuestion = 60; // para el texto de las reglas (el del cronometro)
 
         private bool _refreshing;
         private string _statusKey;
@@ -27,6 +31,8 @@ namespace PeliCode.Menu
         private void Awake()
         {
             startRankedButton.onClick.AddListener(StartRanked);
+            if (rulesButton != null) rulesButton.onClick.AddListener(() => RankedRulesPopup.Show(transform, secondsPerQuestion));
+            if (refreshButton != null) refreshButton.onClick.AddListener(() => _ = RefreshLeaderboard());
         }
 
         private async void OnEnable()
@@ -44,6 +50,7 @@ namespace PeliCode.Menu
         {
             if (_refreshing) return;
             _refreshing = true;
+            if (refreshButton != null) refreshButton.interactable = false;
             try
             {
                 foreach (Transform child in contentParent)
@@ -82,6 +89,7 @@ namespace PeliCode.Menu
             finally
             {
                 _refreshing = false;
+                if (refreshButton != null) refreshButton.interactable = true;
             }
         }
 

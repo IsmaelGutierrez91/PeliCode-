@@ -1,3 +1,4 @@
+using PeliCode.Data;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,6 +28,19 @@ namespace PeliCode.UI
         public static readonly Color Success = Hex(0x4ADE80);
         public static readonly Color Error = Hex(0xF87171);
         public static readonly Color Warning = Hex(0xFBBF24);
+
+        // Un color por dificultad (cuarto documento): perfil, selector y botones de minijuegos.
+        public static readonly Color Easy = Hex(0x1E8EC4);
+        public static readonly Color Medium = Hex(0x7C5CD6);
+        public static readonly Color Hard = Hex(0xD64555);
+        public static readonly Color TextOnDifficulty = Color.white;
+
+        public static Color ForDifficulty(Difficulty difficulty) => difficulty switch
+        {
+            Difficulty.Medio => Medium,
+            Difficulty.Dificil => Hard,
+            _ => Easy
+        };
 
         /// <summary>Marca un boton de un grupo (dificultad, panel del menu) como elegido o no.</summary>
         public static void SetSelected(Selectable button, bool selected)
