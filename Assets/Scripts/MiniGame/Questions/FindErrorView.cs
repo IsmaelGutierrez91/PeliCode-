@@ -19,14 +19,24 @@ namespace PeliCode.MiniGame.Questions
         [SerializeField] private Button[] codeButtons;      // tamano dinamico segun la pregunta
         [SerializeField] private TMP_Text[] codeButtonTexts;
 
-        public event Action<bool> OnAnswered;
+        public event Action<AnswerResult> OnAnswered;
         public GameObject GameObject => gameObject;
 
         private int _buggyIndex = -1;
         private int _chosenIndex = -1;
+        private QuestionData _question;
+
+        public string PlayerAnswer => Snippet(_chosenIndex);
+        public string CorrectAnswer => Snippet(_buggyIndex);
+
+        private string Snippet(int index) =>
+            _question?.codeSnippetsOptions != null && index >= 0 && index < _question.codeSnippetsOptions.Count
+                ? _question.codeSnippetsOptions[index]
+                : string.Empty;
 
         public void Setup(QuestionData question)
         {
+            _question = question;
             _buggyIndex = question.buggyIndex;
             _chosenIndex = -1;
             questionText.text = CodeText.Plain(question.QuestionTextFor(Loc.Current));
@@ -55,7 +65,7 @@ namespace PeliCode.MiniGame.Questions
                 {
                     _chosenIndex = index;
                     SetAllInteractable(false);
-                    OnAnswered?.Invoke(index == question.buggyIndex);
+                    OnAnswered?.Invoke(index == question.buggyIndex ? AnswerResult.Correct : AnswerResult.Wrong);
                 });
             }
         }

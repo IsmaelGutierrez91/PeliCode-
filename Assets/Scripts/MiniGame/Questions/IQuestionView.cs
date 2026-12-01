@@ -11,7 +11,7 @@ namespace PeliCode.MiniGame.Questions
     /// </summary>
     public interface IQuestionView
     {
-        event Action<bool> OnAnswered; // true = correcto, false = incorrecto
+        event Action<AnswerResult> OnAnswered; // correcto, casi correcto (medio punto) o incorrecto
         void Setup(QuestionData question);
         void Clear();
 
@@ -25,6 +25,12 @@ namespace PeliCode.MiniGame.Questions
         float MistakeDelaySeconds { get; }
 
         GameObject GameObject { get; }
+
+        /// <summary>Lo que respondio el jugador, como texto (vacio si no respondio). Para el resumen final.</summary>
+        string PlayerAnswer { get; }
+
+        /// <summary>La respuesta correcta, como texto. Para el resumen final.</summary>
+        string CorrectAnswer { get; }
 
         /// <summary>Lo normal: el tiempo de leer "Incorrecto" y la respuesta.</summary>
         public const float DefaultMistakeDelay = 2.5f;

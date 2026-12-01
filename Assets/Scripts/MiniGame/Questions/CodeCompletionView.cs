@@ -11,7 +11,8 @@ namespace PeliCode.MiniGame.Questions
     /// <summary>
     /// Vista de "Completar el codigo": muestra un TMP con el codeTemplate
     /// (ej: "int a = ____;" o "Console.WriteLine(a); // salida: ____") y un
-    /// input field donde el jugador escribe la respuesta.
+    /// input field donde el jugador escribe la respuesta. Una respuesta casi correcta (otra
+    /// mayuscula o una de answerVariants, ver AnswerMatcher.Evaluate) vale medio punto.
     /// </summary>
     public class CodeCompletionView : MonoBehaviour, IQuestionView
     {
@@ -20,16 +21,23 @@ namespace PeliCode.MiniGame.Questions
         [SerializeField] private TMP_InputField answerInput;
         [SerializeField] private Button submitButton;
 
-        public event Action<bool> OnAnswered;
+        public event Action<AnswerResult> OnAnswered;
         public GameObject GameObject => gameObject;
 
         private string _expectedAnswer;
         private string _template;
+        private QuestionData _question;
+        private string _typed = string.Empty;
+
+        public string PlayerAnswer => _typed;
+        public string CorrectAnswer => _expectedAnswer ?? string.Empty;
 
         public float MistakeDelaySeconds => IQuestionView.DefaultMistakeDelay;
 
         public void Setup(QuestionData question)
         {
+            _question = question;
+            _typed = string.Empty;
             questionText.text = CodeText.Plain(question.QuestionTextFor(Loc.Current));
             _template = question.codeTemplate;
             codeTemplateText.text = CodeText.Format(_template);
@@ -62,10 +70,12 @@ namespace PeliCode.MiniGame.Questions
             answerInput.interactable = false;
             submitButton.interactable = false;
 
-            bool correct = AnswerMatcher.Matches(answerInput.text, _expectedAnswer);
-            if (correct) answerInput.textComponent.color = UITheme.Success;
+            _typed = answerInput.text.Trim();
+            var result = AnswerMatcher.Evaluate(answerInput.text, _question);
+            if (result == AnswerResult.Correct) answerInput.textComponent.color = UITheme.Success;
+            else if (result == AnswerResult.Partial) answerInput.textComponent.color = UITheme.Warning;
 
-            OnAnswered?.Invoke(correct);
+            OnAnswered?.Invoke(result);
         }
 
         public void Clear()
@@ -77,12 +87,14 @@ namespace PeliCode.MiniGame.Questions
         }
 
         /// <summary>
-        /// Lo que escribio el jugador queda en rojo y la respuesta correcta aparece en verde,
-        /// dentro del codigo. Tambien va al mensaje de abajo ("La respuesta era: int").
+        /// Lo que escribio el jugador queda en rojo (amarillo si era casi correcto) y la respuesta
+        /// correcta aparece en verde, dentro del codigo. Tambien va al mensaje de abajo
+        /// ("La respuesta era: int").
         /// </summary>
         public string RevealAnswer()
         {
-            if (!string.IsNullOrWhiteSpace(answerInput.text)) answerInput.textComponent.color = UITheme.Error;
+            if (!string.IsNullOrWhiteSpace(answerInput.text) && answerInput.textComponent.color != UITheme.Warning)
+                answerInput.textComponent.color = UITheme.Error;
             codeTemplateText.text = CodeText.FormatFilled(_template, _expectedAnswer, UITheme.Success);
             return _expectedAnswer;
         }

@@ -38,7 +38,7 @@ announcements.loading	Cargando...	Loading...
 announcements.none	Sin novedades por el momento.	No news for now.
 minigames.difficulty	Dificultad:	Difficulty:
 difficulty.Facil	Fácil	Easy
-difficulty.Medio	Normal	Normal
+difficulty.Medio	Medio	Medium
 difficulty.Dificil	Difícil	Hard
 category.VariablesTiposOperadores	Variables, tipos y operadores	Variables, types and operators
 category.Condicionales	Condicionales	Conditionals
@@ -52,6 +52,9 @@ ranked.play	Jugar	Play
 ranked.loading	Cargando ranking...	Loading ranking...
 ranked.empty	Todavía no hay puntajes. ¡Sé el primero!	No scores yet. Be the first!
 ranked.loadFailed	No se pudo cargar el ranking. Revisa tu conexión.	The ranking could not be loaded. Check your connection.
+ranked.rulesTitle	Reglas del modo ranked	Ranked mode rules
+ranked.rulesOk	Entendido	Got it
+ranked.rules	• Las preguntas mezclan las 5 categorías y se vuelven más difíciles a medida que aciertas.\n• Cada acierto vale 1 punto. Un error, o que se acabe el tiempo ({0} segundos por pregunta), termina la partida.\n• En completar el código, una respuesta casi correcta (por ejemplo, con otra mayúscula) vale medio punto. Puedes tener {1} por partida: {2} se va llenando hasta {3}, y la siguiente cuenta como error.\n• En ranked no se puede salir a mitad de partida.\n• Tu mejor puntaje entra al Top 25.	• Questions mix the 5 categories and get harder as you answer correctly.\n• Each correct answer is worth 1 point. A mistake, or running out of time ({0} seconds per question), ends the game.\n• In complete the code, an almost correct answer (for example, with different capitalization) is worth half a point. You can have {1} per game: {2} fills up until {3}, and the next one counts as a mistake.\n• In ranked you cannot quit in the middle of a game.\n• Your best score goes to the Top 25.
 options.music	Música	Music
 options.sfx	Efectos de sonido	Sound effects
 options.logOut	Cerrar sesión	Log out
@@ -75,10 +78,22 @@ game.retry	Jugar de nuevo	Play again
 game.normalHeader	{0} · {1}	{0} · {1}
 game.newRecord	¡Nuevo récord!	New record!
 game.result	Resultado: {0}/{1} ({2:0}%)	Score: {0}/{1} ({2:0}%)
-game.rankedResult	Respuestas correctas: {0}	Correct answers: {0}
+game.rankedResult	Puntaje: {0}	Score: {0}
+game.rankedHeader	Ranked	Ranked
 game.loadFailed	No se pudieron cargar las preguntas. Revisa tu conexión e inténtalo de nuevo.	The questions could not be loaded. Check your connection and try again.
 game.noQuestions	Todavía no hay preguntas para este minijuego.	There are no questions for this minigame yet.
 game.saveFailed	No se pudo guardar el resultado (sin conexión).	Your result could not be saved (no connection).
+game.partial	¡Casi! Medio punto (+0.5).	Almost! Half a point (+0.5).
+game.exactAnswerWas	La respuesta exacta era: {0}	The exact answer was: {0}
+
+# Resumen del final de la partida
+review.yourAnswer	Tu respuesta:	Your answer:
+review.correctAnswer	Respuesta correcta:	Correct answer:
+review.noAnswer	(sin respuesta)	(no answer)
+review.Correct	Correcta	Correct
+review.Partial	Casi correcta: medio punto	Almost correct: half a point
+review.Wrong	Incorrecta	Wrong
+review.timeUp	Se acabó el tiempo	Time's up
 common.player	Jugador	Player
 loading.text	CARGANDO	LOADING
 # Contraseña: ver y cambiar

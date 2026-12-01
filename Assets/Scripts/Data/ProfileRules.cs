@@ -69,9 +69,9 @@ namespace PeliCode.Data
                     stat.easyPercentage = 0f;
                     stat.mediumPercentage = 0f;
                     stat.hardPercentage = 0f;
-                    stat.easyGames = stat.easyCorrect = stat.easyAnswered = 0;
-                    stat.mediumGames = stat.mediumCorrect = stat.mediumAnswered = 0;
-                    stat.hardGames = stat.hardCorrect = stat.hardAnswered = 0;
+                    stat.easyGames = stat.easyCorrect = stat.easyPartial = stat.easyAnswered = 0;
+                    stat.mediumGames = stat.mediumCorrect = stat.mediumPartial = stat.mediumAnswered = 0;
+                    stat.hardGames = stat.hardCorrect = stat.hardPartial = stat.hardAnswered = 0;
                     stat.weekStamp = currentWeekStamp;
                     changed = true;
                 }
@@ -82,8 +82,9 @@ namespace PeliCode.Data
         /// <summary>
         /// Suma una partida normal (no ranked) al porcentaje de su categoria/dificultad.
         /// Regla del tercer documento: el porcentaje combina todas las partidas de la semana
-        /// (100 % y luego 0 % dan 50 %), contando aciertos sobre preguntas respondidas.
-        /// Una partida sin preguntas no cambia nada.
+        /// (100 % y luego 0 % dan 50 %), contando puntos sobre preguntas respondidas: un acierto
+        /// vale 1 y una respuesta casi correcta (partialAnswers) 0.5. Una partida sin preguntas no
+        /// cambia nada.
         /// </summary>
         public static void RegisterNormalGameResult(
             PlayerProfileData profile,
@@ -91,7 +92,8 @@ namespace PeliCode.Data
             Difficulty difficulty,
             int correctAnswers,
             int totalQuestions,
-            DateTime nowUtc)
+            DateTime nowUtc,
+            int partialAnswers = 0)
         {
             if (totalQuestions <= 0) return;
 
@@ -109,26 +111,28 @@ namespace PeliCode.Data
             switch (difficulty)
             {
                 case Difficulty.Facil:
-                    stat.easyPercentage = Accumulate(ref stat.easyGames, ref stat.easyCorrect, ref stat.easyAnswered,
-                        correctAnswers, totalQuestions);
+                    stat.easyPercentage = Accumulate(ref stat.easyGames, ref stat.easyCorrect, ref stat.easyPartial,
+                        ref stat.easyAnswered, correctAnswers, partialAnswers, totalQuestions);
                     break;
                 case Difficulty.Medio:
-                    stat.mediumPercentage = Accumulate(ref stat.mediumGames, ref stat.mediumCorrect, ref stat.mediumAnswered,
-                        correctAnswers, totalQuestions);
+                    stat.mediumPercentage = Accumulate(ref stat.mediumGames, ref stat.mediumCorrect, ref stat.mediumPartial,
+                        ref stat.mediumAnswered, correctAnswers, partialAnswers, totalQuestions);
                     break;
                 case Difficulty.Dificil:
-                    stat.hardPercentage = Accumulate(ref stat.hardGames, ref stat.hardCorrect, ref stat.hardAnswered,
-                        correctAnswers, totalQuestions);
+                    stat.hardPercentage = Accumulate(ref stat.hardGames, ref stat.hardCorrect, ref stat.hardPartial,
+                        ref stat.hardAnswered, correctAnswers, partialAnswers, totalQuestions);
                     break;
             }
         }
 
-        private static float Accumulate(ref int games, ref int correct, ref int answered, int gameCorrect, int gameAnswered)
+        private static float Accumulate(ref int games, ref int correct, ref int partial, ref int answered,
+            int gameCorrect, int gamePartial, int gameAnswered)
         {
             games++;
             correct += gameCorrect;
+            partial += gamePartial;
             answered += gameAnswered;
-            return correct / (float)answered * 100f;
+            return (correct + partial * 0.5f) / answered * 100f;
         }
 
         /// <summary>Dia en que empieza la "semana" de los porcentajes: los fines de semana se reinician.</summary>

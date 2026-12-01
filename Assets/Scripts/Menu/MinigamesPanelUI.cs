@@ -1,32 +1,34 @@
 using PeliCode.Core;
 using PeliCode.Data;
+using PeliCode.Localization;
 using PeliCode.UI;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace PeliCode.Menu
 {
     /// <summary>
-    /// Panel principal de Minijuegos: 5 botones de categoria + 3 botones de
-    /// dificultad. Al pulsar una categoria, se guarda la sesion y se carga
-    /// la escena MiniGame.
+    /// Panel principal de Minijuegos: el selector de dificultad "◄ DIFICULTAD ►" arriba y los
+    /// 5 botones de categoria debajo. Las flechas recorren Facil -> Medio -> Dificil en bucle;
+    /// el fondo del selector y los botones de categoria toman el color de la dificultad
+    /// (UITheme.ForDifficulty). Al pulsar una categoria, se guarda la sesion y se carga la
+    /// escena MiniGame.
     /// </summary>
     public class MinigamesPanelUI : MonoBehaviour
     {
         [Header("Botones de categoria (orden segun MiniGameCategory)")]
         [SerializeField] private Button[] categoryButtons = new Button[5];
 
-        [Header("Botones de dificultad")]
-        [SerializeField] private Button easyButton;
-        [SerializeField] private Button normalButton;
-        [SerializeField] private Button hardButton;
-
-        [Header("Indicador visual de dificultad seleccionada (opcional)")]
-        [SerializeField] private GameObject easySelectedMark;
-        [SerializeField] private GameObject normalSelectedMark;
-        [SerializeField] private GameObject hardSelectedMark;
+        [Header("Selector de dificultad")]
+        [SerializeField] private Button previousDifficultyButton;
+        [SerializeField] private Button nextDifficultyButton;
+        [SerializeField] private TMP_Text difficultyText;        // solo el nombre: "Fácil"
+        [SerializeField] private Image difficultyBackground;     // toma el color de la dificultad
 
         private Difficulty _selectedDifficulty;
+
+        public Difficulty SelectedDifficulty => _selectedDifficulty;
 
         private void Awake()
         {
@@ -39,23 +41,38 @@ namespace PeliCode.Menu
                 categoryButtons[i].onClick.AddListener(() => StartMiniGame(category));
             }
 
-            easyButton.onClick.AddListener(() => SelectDifficulty(Difficulty.Facil));
-            normalButton.onClick.AddListener(() => SelectDifficulty(Difficulty.Medio));
-            hardButton.onClick.AddListener(() => SelectDifficulty(Difficulty.Dificil));
+            previousDifficultyButton.onClick.AddListener(() => SelectDifficulty(DifficultyCycle.Previous(_selectedDifficulty)));
+            nextDifficultyButton.onClick.AddListener(() => SelectDifficulty(DifficultyCycle.Next(_selectedDifficulty)));
 
             SelectDifficulty(_selectedDifficulty);
         }
 
-        private void SelectDifficulty(Difficulty difficulty)
+        private void OnEnable() => Loc.LanguageChanged += ShowDifficulty;
+        private void OnDisable() => Loc.LanguageChanged -= ShowDifficulty;
+
+        public void SelectDifficulty(Difficulty difficulty)
         {
             _selectedDifficulty = difficulty;
-            if (easySelectedMark) easySelectedMark.SetActive(difficulty == Difficulty.Facil);
-            if (normalSelectedMark) normalSelectedMark.SetActive(difficulty == Difficulty.Medio);
-            if (hardSelectedMark) hardSelectedMark.SetActive(difficulty == Difficulty.Dificil);
+            ShowDifficulty();
+        }
 
-            UITheme.SetSelected(easyButton, difficulty == Difficulty.Facil);
-            UITheme.SetSelected(normalButton, difficulty == Difficulty.Medio);
-            UITheme.SetSelected(hardButton, difficulty == Difficulty.Dificil);
+        private void ShowDifficulty()
+        {
+            Color color = UITheme.ForDifficulty(_selectedDifficulty);
+            if (difficultyText != null)
+            {
+                difficultyText.text = Loc.Get("difficulty." + _selectedDifficulty);
+                difficultyText.color = UITheme.TextOnDifficulty;
+            }
+            if (difficultyBackground != null) difficultyBackground.color = color;
+
+            foreach (var button in categoryButtons)
+            {
+                if (button == null) continue;
+                UITheme.Paint(button, color);
+                var label = button.GetComponentInChildren<TMP_Text>(true);
+                if (label != null) label.color = UITheme.TextOnDifficulty;
+            }
         }
 
         private void StartMiniGame(MiniGameCategory category)

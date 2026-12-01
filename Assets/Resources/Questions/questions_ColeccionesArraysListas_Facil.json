@@ -1,1549 +1,702 @@
 {
   "questions": [
     {
-      "id": "col-facil-1",
+      "id": "col-facil-01",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿En qué índice está el primer elemento de un array?",
-      "questionTextEn": "At which index is the first element of an array?",
-      "correctAnswer": "0",
+      "questionText": "¿Qué muestra Debug.Log?  int[] monedas = {5, 10, 15};  Debug.Log(monedas[0]);",
+      "questionTextEn": "What does Debug.Log print?  int[] monedas = {5, 10, 15};  Debug.Log(monedas[0]);",
+      "correctAnswer": "5",
       "incorrectAnswerPool": [
-        "1",
-        "-1",
-        "Length"
-      ]
+        "10",
+        "15",
+        "0",
+        "30"
+      ],
+      "explanation": "Los índices empiezan en 0, así que monedas[0] es el primer elemento: 5.",
+      "explanationEn": "Indexes start at 0, so monedas[0] is the first element: 5."
     },
     {
-      "id": "col-facil-2",
+      "id": "col-facil-02",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué método agrega un elemento a una List<int>?",
-      "questionTextEn": "Which method adds an element to a List<int>?",
-      "correctAnswer": "Add",
+      "questionText": "¿Qué muestra Debug.Log?  string[] armas = {\"espada\", \"arco\", \"hacha\"};  Debug.Log(armas[2]);",
+      "questionTextEn": "What does Debug.Log print?  string[] armas = {\"espada\", \"arco\", \"hacha\"};  Debug.Log(armas[2]);",
+      "correctAnswer": "hacha",
       "incorrectAnswerPool": [
-        "Push",
-        "Append",
-        "Put",
-        "Join"
-      ]
+        "arco",
+        "espada",
+        "Error: índice fuera de rango",
+        "2"
+      ],
+      "correctAnswerEn": "hacha",
+      "incorrectAnswerPoolEn": [
+        "arco",
+        "espada",
+        "Error: index out of range",
+        "2"
+      ],
+      "explanation": "Con los índices 0, 1 y 2, la posición 2 es el tercer elemento: \"hacha\".",
+      "explanationEn": "With indexes 0, 1 and 2, position 2 is the third element: \"hacha\"."
     },
     {
-      "id": "col-facil-3",
+      "id": "col-facil-03",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "CompletarCodigo",
-      "questionText": "Completa para crear un array de 5 enteros.",
-      "questionTextEn": "Fill in the blank to create an array of 5 integers.",
-      "codeTemplate": "int[] numeros = new int[____];",
-      "expectedAnswer": "5"
+      "questionText": "Completa para crear un array con espacio para 5 puntajes.",
+      "questionTextEn": "Fill in the blank to create an array with room for 5 scores.",
+      "codeTemplate": "int[] puntajes = new int[____];\nDebug.Log(puntajes.Length);  // muestra 5",
+      "expectedAnswer": "5",
+      "explanation": "Entre corchetes va el tamaño: new int[5] crea 5 posiciones, con índices del 0 al 4.",
+      "explanationEn": "The size goes inside the brackets: new int[5] creates 5 slots, with indexes 0 to 4."
     },
     {
-      "id": "col-facil-4",
+      "id": "col-facil-04",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "ArrastrarCodigo",
-      "questionText": "Ordena para crear una lista y mostrar cuántos elementos tiene.",
-      "questionTextEn": "Put the lines in order to create a list and print how many elements it has.",
+      "questionText": "Ordena para crear la mochila, guardar una espada y mostrar 1.",
+      "questionTextEn": "Put the lines in order to create the backpack, store a sword and print 1.",
       "codeBlocks": [
-        "List<string> frutas = new List<string>();",
-        "frutas.Add(\"mango\");",
-        "Console.WriteLine(frutas.Count);"
+        "Debug.Log(mochila.Count);",
+        "mochila.Add(\"espada\");",
+        "List<string> mochila = new List<string>();"
       ],
       "correctOrder": [
-        0,
+        2,
         1,
-        2
-      ]
+        0
+      ],
+      "explanation": "Primero se crea la lista, luego se agrega la espada y al final se muestra Count; antes del Add mostraría 0.",
+      "explanationEn": "First create the list, then add the sword and finally print Count; before the Add it would print 0."
     },
     {
-      "id": "col-facil-5",
+      "id": "col-facil-05",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "DetectarError",
-      "questionText": "int[] a = new int[3];  ¿Qué línea falla al ejecutar?",
-      "questionTextEn": "int[] a = new int[3];  Which line fails at run time?",
+      "questionText": "¿Cuál no compila?",
+      "questionTextEn": "Which one does not compile?",
       "codeSnippetsOptions": [
-        "a[0] = 1;",
-        "a[1] = 2;",
-        "a[2] = 3;",
-        "a[3] = 4;"
+        "int[] vidas = {3, 2, 1};",
+        "int[] vidas = new int[3];",
+        "int vidas[] = new int[3];",
+        "int[] vidas = new int[] {3, 2, 1};"
       ],
-      "buggyIndex": 3
+      "buggyIndex": 2,
+      "explanation": "En C# los corchetes van junto al tipo: int[] vidas. Ponerlos después del nombre es estilo de C y no compila.",
+      "explanationEn": "In C# the brackets go with the type: int[] vidas. Putting them after the name is C style and does not compile."
     },
     {
-      "id": "col-facil-6",
+      "id": "col-facil-06",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué es un array?",
-      "questionTextEn": "What is an array?",
-      "correctAnswer": "Una colección de tamaño fijo de elementos del mismo tipo",
-      "incorrectAnswerPool": [
-        "Una variable que guarda un solo número",
-        "Una colección que crece sola al agregar elementos",
-        "Un texto con varias palabras",
-        "Un método que ordena números",
-        "Una colección que mezcla tipos distintos sin límite"
-      ],
-      "correctAnswerEn": "A fixed-size collection of elements of the same type",
-      "incorrectAnswerPoolEn": [
-        "A variable that stores a single number",
-        "A collection that grows by itself when adding elements",
-        "A text with several words",
-        "A method that sorts numbers",
-        "A collection that mixes different types with no limit"
-      ]
-    },
-    {
-      "id": "col-facil-7",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "En int[] a;, ¿qué símbolos indican que a es un array?",
-      "questionTextEn": "In int[] a;, which symbols show that a is an array?",
-      "correctAnswer": "[]",
-      "incorrectAnswerPool": [
-        "()",
-        "{}",
-        "<>",
-        "||"
-      ]
-    },
-    {
-      "id": "col-facil-8",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "Un array tiene 5 elementos. ¿Cuál es el índice del último?",
-      "questionTextEn": "An array has 5 elements. What is the index of the last one?",
+      "questionText": "¿Qué muestra Debug.Log?  int[] vidas = {3, 2, 1, 0};  Debug.Log(vidas.Length);",
+      "questionTextEn": "What does Debug.Log print?  int[] vidas = {3, 2, 1, 0};  Debug.Log(vidas.Length);",
       "correctAnswer": "4",
       "incorrectAnswerPool": [
-        "5",
-        "6",
+        "3",
         "0",
-        "1"
-      ]
+        "6",
+        "5"
+      ],
+      "explanation": "Length cuenta cuántos elementos tiene el array (4); no es el último índice (3) ni la suma de los valores.",
+      "explanationEn": "Length counts how many elements the array has (4); it is not the last index (3) or the sum of the values."
     },
     {
-      "id": "col-facil-9",
+      "id": "col-facil-07",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué espacio de nombres hay que importar para usar List<T>?",
-      "questionTextEn": "Which namespace must be imported to use List<T>?",
-      "correctAnswer": "System.Collections.Generic",
+      "questionText": "Tienes int[] puntajes = {40, 70, 90}; ¿cómo lees el primer puntaje?",
+      "questionTextEn": "You have int[] puntajes = {40, 70, 90}; how do you read the first score?",
+      "correctAnswer": "puntajes[0]",
       "incorrectAnswerPool": [
-        "System.IO",
-        "System.Text",
-        "System.Threading",
-        "System.Linq.Lists"
-      ]
+        "puntajes[1]",
+        "puntajes(0)",
+        "puntajes.Length",
+        "puntajes[-1]"
+      ],
+      "explanation": "Un elemento se lee con corchetes y el primero está en el índice 0.",
+      "explanationEn": "An element is read with square brackets, and the first one is at index 0."
+    },
+    {
+      "id": "col-facil-08",
+      "category": "ColeccionesArraysListas",
+      "difficulty": "Facil",
+      "type": "CompletarCodigo",
+      "questionText": "Completa para mostrar el primer nivel del array.",
+      "questionTextEn": "Fill in the blank to print the first level in the array.",
+      "codeTemplate": "string[] niveles = {\"Bosque\", \"Cueva\", \"Castillo\"};\nDebug.Log(niveles[____]);  // muestra Bosque",
+      "expectedAnswer": "0",
+      "explanation": "El primer elemento de un array está en el índice 0, no en el 1.",
+      "explanationEn": "The first element of an array is at index 0, not at index 1."
+    },
+    {
+      "id": "col-facil-09",
+      "category": "ColeccionesArraysListas",
+      "difficulty": "Facil",
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para cambiar el primer puntaje y mostrar 99.",
+      "questionTextEn": "Put the lines in order to change the first score and print 99.",
+      "codeBlocks": [
+        "Debug.Log(puntajes[0]);",
+        "int[] puntajes = {10, 20, 30};",
+        "puntajes[0] = 99;"
+      ],
+      "correctOrder": [
+        1,
+        2,
+        0
+      ],
+      "explanation": "El array debe existir antes de usarlo, y la asignación va antes del Debug.Log para que muestre 99.",
+      "explanationEn": "The array must exist before it is used, and the assignment goes before Debug.Log so it prints 99."
     },
     {
       "id": "col-facil-10",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué propiedad da la cantidad de elementos de un array?",
-      "questionTextEn": "Which property gives the number of elements of an array?",
-      "correctAnswer": "Length",
-      "incorrectAnswerPool": [
-        "Count",
-        "Size",
-        "Len",
-        "Total"
-      ]
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila?\nint[] monedas = {5, 10};  List<int> gemas = new List<int> {1, 2};",
+      "questionTextEn": "Which one does not compile?\nint[] monedas = {5, 10};  List<int> gemas = new List<int> {1, 2};",
+      "codeSnippetsOptions": [
+        "Debug.Log(monedas.Length);",
+        "Debug.Log(gemas.Count);",
+        "Debug.Log(gemas.Length);",
+        "Debug.Log(monedas[1]);"
+      ],
+      "buggyIndex": 2,
+      "explanation": "Las listas no tienen Length; su cantidad se lee con Count. Length es la propiedad de los arrays.",
+      "explanationEn": "Lists do not have Length; their size is read with Count. Length is the property of arrays."
     },
     {
       "id": "col-facil-11",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué método de List<T> quita todos los elementos?",
-      "questionTextEn": "Which List<T> method removes all the elements?",
-      "correctAnswer": "Clear",
+      "questionText": "¿Cuál es el índice del último elemento?  int[] niveles = new int[5];",
+      "questionTextEn": "What is the index of the last element?  int[] niveles = new int[5];",
+      "correctAnswer": "4",
       "incorrectAnswerPool": [
-        "Delete",
-        "Empty",
-        "RemoveAll()",
-        "Reset"
-      ]
+        "5",
+        "0",
+        "6",
+        "1"
+      ],
+      "explanation": "Un array de 5 elementos usa los índices del 0 al 4; el último siempre es Length - 1.",
+      "explanationEn": "An array of 5 elements uses indexes 0 to 4; the last one is always Length - 1."
     },
     {
       "id": "col-facil-12",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué colección guarda pares de clave y valor?",
-      "questionTextEn": "Which collection stores key and value pairs?",
-      "correctAnswer": "Dictionary<TKey, TValue>",
+      "questionText": "¿Qué muestra Debug.Log?  int[] puntos = new int[3];  Debug.Log(puntos[1]);",
+      "questionTextEn": "What does Debug.Log print?  int[] puntos = new int[3];  Debug.Log(puntos[1]);",
+      "correctAnswer": "0",
       "incorrectAnswerPool": [
-        "List<T>",
-        "Queue<T>",
-        "Stack<T>",
-        "HashSet<T>"
-      ]
+        "3",
+        "1",
+        "null",
+        "Error: la posición está vacía"
+      ],
+      "correctAnswerEn": "0",
+      "incorrectAnswerPoolEn": [
+        "3",
+        "1",
+        "null",
+        "Error: the slot is empty"
+      ],
+      "explanation": "new int[3] crea 3 posiciones y cada una empieza en 0, el valor por defecto de int.",
+      "explanationEn": "new int[3] creates 3 slots and each one starts at 0, the default value of int."
     },
     {
       "id": "col-facil-13",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué colección no permite elementos repetidos?",
-      "questionTextEn": "Which collection does not allow repeated elements?",
-      "correctAnswer": "HashSet<T>",
-      "incorrectAnswerPool": [
-        "List<T>",
-        "Queue<T>",
-        "Stack<T>",
-        "int[]"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa para guardar una poción en la mochila.",
+      "questionTextEn": "Fill in the blank to store a potion in the backpack.",
+      "codeTemplate": "List<string> mochila = new List<string>();\nmochila.____(\"pocion\");\nDebug.Log(mochila.Count);  // muestra 1",
+      "expectedAnswer": "Add",
+      "explanation": "Add agrega un elemento al final de la lista y aumenta su Count en 1.",
+      "explanationEn": "Add puts an element at the end of the list and increases its Count by 1."
     },
     {
       "id": "col-facil-14",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cómo funciona una Queue<T>?",
-      "questionTextEn": "How does a Queue<T> work?",
-      "correctAnswer": "El primero que entra es el primero que sale",
-      "incorrectAnswerPool": [
-        "El último que entra es el primero que sale",
-        "Siempre sale el elemento mayor",
-        "Los elementos salen en orden alfabético",
-        "Sale un elemento al azar"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para quitar al Orco de la lista y mostrar el enemigo que queda (Slime).",
+      "questionTextEn": "Put the lines in order to remove the Orco from the list and print the one left (Slime).",
+      "codeBlocks": [
+        "List<string> enemigos = new List<string> {\"Orco\", \"Slime\"};",
+        "Debug.Log(enemigos[0]);",
+        "enemigos.Remove(\"Orco\");"
       ],
-      "correctAnswerEn": "The first one in is the first one out",
-      "incorrectAnswerPoolEn": [
-        "The last one in is the first one out",
-        "The largest element always comes out",
-        "Elements come out in alphabetical order",
-        "A random element comes out"
-      ]
+      "correctOrder": [
+        0,
+        2,
+        1
+      ],
+      "explanation": "Al quitar \"Orco\" con Remove, \"Slime\" pasa a la posición 0; por eso Debug.Log va después de Remove.",
+      "explanationEn": "After Remove takes out \"Orco\", \"Slime\" moves to position 0; that is why Debug.Log goes after Remove."
     },
     {
       "id": "col-facil-15",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cómo funciona una Stack<T>?",
-      "questionTextEn": "How does a Stack<T> work?",
-      "correctAnswer": "El último que entra es el primero que sale",
-      "incorrectAnswerPool": [
-        "El primero que entra es el primero que sale",
-        "Siempre sale el elemento menor",
-        "Solo se puede sacar el elemento del medio",
-        "Los elementos salen por índice"
+      "type": "DetectarError",
+      "questionText": "¿Cuál da error al ejecutarse?\nint[] balas = new int[3];",
+      "questionTextEn": "Which one causes an error when it runs?\nint[] balas = new int[3];",
+      "codeSnippetsOptions": [
+        "balas[0] = 6;",
+        "balas[2] = 6;",
+        "balas[3] = 6;",
+        "balas[1] = 6;"
       ],
-      "correctAnswerEn": "The last one in is the first one out",
-      "incorrectAnswerPoolEn": [
-        "The first one in is the first one out",
-        "The smallest element always comes out",
-        "Only the middle element can be taken out",
-        "Elements come out by index"
-      ]
+      "buggyIndex": 2,
+      "explanation": "new int[3] tiene los índices 0, 1 y 2; balas[3] queda fuera del array y produce un error.",
+      "explanationEn": "new int[3] has indexes 0, 1 and 2; balas[3] is outside the array and causes an error."
     },
     {
       "id": "col-facil-16",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué bucle recorre una colección sin necesidad de un índice?",
-      "questionTextEn": "Which loop goes through a collection without needing an index?",
-      "correctAnswer": "foreach",
+      "questionText": "¿Qué muestra Debug.Log?  List<string> mochila = new List<string>();  mochila.Add(\"llave\");  Debug.Log(mochila.Count);",
+      "questionTextEn": "What does Debug.Log print?  List<string> mochila = new List<string>();  mochila.Add(\"llave\");  Debug.Log(mochila.Count);",
+      "correctAnswer": "1",
       "incorrectAnswerPool": [
-        "for",
-        "while",
-        "do-while",
-        "goto"
-      ]
+        "0",
+        "2",
+        "llave",
+        "5"
+      ],
+      "explanation": "La lista empieza vacía y Add le agrega un elemento, así que Count vale 1.",
+      "explanationEn": "The list starts empty and Add puts one element in it, so Count is 1."
     },
     {
       "id": "col-facil-17",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué método agrega un elemento a una Stack<T>?",
-      "questionTextEn": "Which method adds an element to a Stack<T>?",
-      "correctAnswer": "Push",
+      "questionText": "Tienes una List<string> mochila vacía. ¿Qué línea guarda \"gema\" en ella?",
+      "questionTextEn": "You have an empty List<string> mochila. Which line stores \"gema\" in it?",
+      "correctAnswer": "mochila.Add(\"gema\");",
       "incorrectAnswerPool": [
-        "Add",
-        "Enqueue",
-        "Insert",
-        "Append"
-      ]
+        "mochila.Push(\"gema\");",
+        "mochila = \"gema\";",
+        "mochila[0] = \"gema\";",
+        "mochila.Length(\"gema\");"
+      ],
+      "explanation": "Add agrega al final de la lista. mochila[0] = ... falla porque la lista vacía todavía no tiene posición 0.",
+      "explanationEn": "Add puts the value at the end of the list. mochila[0] = ... fails because the empty list has no position 0 yet."
     },
     {
       "id": "col-facil-18",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué método agrega un elemento a una Queue<T>?",
-      "questionTextEn": "Which method adds an element to a Queue<T>?",
-      "correctAnswer": "Enqueue",
-      "incorrectAnswerPool": [
-        "Push",
-        "Add",
-        "Insert",
-        "Offer"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa para mostrar cuántos enemigos hay en el array.",
+      "questionTextEn": "Fill in the blank to print how many enemies are in the array.",
+      "codeTemplate": "int[] enemigos = {3, 8, 2, 6};\nDebug.Log(enemigos.____);  // muestra 4",
+      "expectedAnswer": "Length",
+      "explanation": "Length da la cantidad de elementos de un array: aquí hay 4 valores.",
+      "explanationEn": "Length gives the number of elements in an array: here there are 4 values."
     },
     {
       "id": "col-facil-19",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "Con int[] a = { 4, 5, 6 };  ¿cómo se accede al tercer elemento?",
-      "questionTextEn": "With int[] a = { 4, 5, 6 };  how do you access the third element?",
-      "correctAnswer": "a[2]",
-      "incorrectAnswerPool": [
-        "a[3]",
-        "a(2)",
-        "a.3",
-        "a{2}"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para guardar en tieneLlave si la mochila tiene la llave y mostrarlo (True).",
+      "questionTextEn": "Put the lines in order to store in tieneLlave whether the backpack has the key and print it (True).",
+      "codeBlocks": [
+        "bool tieneLlave = mochila.Contains(\"llave\");",
+        "List<string> mochila = new List<string> {\"llave\"};",
+        "Debug.Log(tieneLlave);"
+      ],
+      "correctOrder": [
+        1,
+        0,
+        2
+      ],
+      "explanation": "Contains devuelve un bool (True o False) que se puede guardar en una variable; la lista debe existir antes de usarla.",
+      "explanationEn": "Contains returns a bool (True or False) that can be stored in a variable; the list must exist before it is used."
     },
     {
       "id": "col-facil-20",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué pasa al leer a[5] en un array de 5 elementos?",
-      "questionTextEn": "What happens when you read a[5] on an array of 5 elements?",
-      "correctAnswer": "Lanza una excepción al ejecutar",
-      "incorrectAnswerPool": [
-        "Devuelve 0",
-        "Devuelve null",
-        "Devuelve el primer elemento",
-        "No compila nunca"
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila?\nList<string> mochila = new List<string>();",
+      "questionTextEn": "Which one does not compile?\nList<string> mochila = new List<string>();",
+      "codeSnippetsOptions": [
+        "mochila.Add(\"mapa\");",
+        "mochila.Add(5);",
+        "mochila.Add(\"5\");",
+        "mochila.Add(\"escudo\");"
       ],
-      "correctAnswerEn": "It throws an exception at run time",
-      "incorrectAnswerPoolEn": [
-        "It returns 0",
-        "It returns null",
-        "It returns the first element",
-        "It never compiles"
-      ]
+      "buggyIndex": 1,
+      "explanation": "Una List<string> solo acepta textos: 5 sin comillas es un int, en cambio \"5\" con comillas sí es un string.",
+      "explanationEn": "A List<string> only accepts text: 5 without quotes is an int, while \"5\" in quotes is a string."
     },
     {
       "id": "col-facil-21",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué indica el <int> en List<int>?",
-      "questionTextEn": "What does the <int> in List<int> mean?",
-      "correctAnswer": "El tipo de los elementos de la lista",
+      "questionText": "¿Qué muestra Debug.Log?  List<string> llaves = new List<string> {\"roja\"};  Debug.Log(llaves.Contains(\"azul\"));",
+      "questionTextEn": "What does Debug.Log print?  List<string> llaves = new List<string> {\"roja\"};  Debug.Log(llaves.Contains(\"azul\"));",
+      "correctAnswer": "False",
       "incorrectAnswerPool": [
-        "El tamaño máximo de la lista",
-        "La cantidad inicial de elementos",
-        "El índice del primer elemento",
-        "El nombre de la lista"
+        "True",
+        "azul",
+        "0",
+        "roja"
       ],
-      "correctAnswerEn": "The type of the list elements",
-      "incorrectAnswerPoolEn": [
-        "The maximum size of the list",
-        "The initial number of elements",
-        "The index of the first element",
-        "The name of the list"
-      ]
+      "explanation": "Contains devuelve True solo si el valor está en la lista; \"azul\" no está, así que muestra False.",
+      "explanationEn": "Contains returns True only if the value is in the list; \"azul\" is not there, so it prints False."
     },
     {
       "id": "col-facil-22",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué hace el método Add de una List<T>?",
-      "questionTextEn": "What does the Add method of a List<T> do?",
-      "correctAnswer": "Agrega un elemento al final de la lista",
+      "questionText": "Quieres guardar los nombres de los enemigos (\"Orco\", \"Slime\"). ¿Qué tipo usas?",
+      "questionTextEn": "You want to store the enemy names (\"Orco\", \"Slime\"). Which type do you use?",
+      "correctAnswer": "string[]",
       "incorrectAnswerPool": [
-        "Agrega un elemento al inicio de la lista",
-        "Suma todos los elementos",
-        "Reemplaza el primer elemento",
-        "Ordena la lista"
+        "int[]",
+        "string",
+        "bool[]",
+        "int"
       ],
-      "correctAnswerEn": "It adds an element at the end of the list",
-      "incorrectAnswerPoolEn": [
-        "It adds an element at the start of the list",
-        "It adds up all the elements",
-        "It replaces the first element",
-        "It sorts the list"
-      ]
+      "explanation": "Son varios textos, así que se usa un array de string: string[]. Un string solo guarda un texto.",
+      "explanationEn": "They are several texts, so you use an array of string: string[]. A single string holds only one text."
     },
     {
       "id": "col-facil-23",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cuál es la diferencia entre int[] y List<int> al agregar elementos?",
-      "questionTextEn": "What is the difference between int[] and List<int> when adding elements?",
-      "correctAnswer": "La List tiene Add y el array no",
-      "incorrectAnswerPool": [
-        "El array tiene Add y la List no",
-        "Ninguna, los dos tienen Add",
-        "El array agrega elementos más rápido sin límite",
-        "La List solo guarda un elemento"
-      ],
-      "correctAnswerEn": "The List has Add and the array does not",
-      "incorrectAnswerPoolEn": [
-        "The array has Add and the List does not",
-        "None, both have Add",
-        "The array adds elements faster with no limit",
-        "The List only stores one element"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa para mostrar cuántas monedas hay guardadas en la lista.",
+      "questionTextEn": "Fill in the blank to print how many coins are stored in the list.",
+      "codeTemplate": "List<int> monedas = new List<int> {10, 20, 5};\nDebug.Log(monedas.____);  // muestra 3",
+      "expectedAnswer": "Count",
+      "explanation": "En una List la cantidad de elementos se obtiene con Count (en los arrays es Length).",
+      "explanationEn": "In a List the number of elements is read with Count (in arrays it is Length)."
     },
     {
       "id": "col-facil-24",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cómo se llama el número que indica la posición de un elemento en un array?",
-      "questionTextEn": "What is the number that tells the position of an element in an array called?",
-      "correctAnswer": "Índice",
-      "incorrectAnswerPool": [
-        "Valor",
-        "Longitud",
-        "Clave",
-        "Contador"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para crear 6 niveles y mostrar \"Niveles: 6\".",
+      "questionTextEn": "Put the lines in order to create 6 levels and print \"Niveles: 6\".",
+      "codeBlocks": [
+        "int total = niveles.Length;",
+        "Debug.Log(\"Niveles: \" + total);",
+        "int[] niveles = new int[6];"
       ],
-      "correctAnswerEn": "Index",
-      "incorrectAnswerPoolEn": [
-        "Value",
-        "Length",
-        "Key",
-        "Counter"
-      ]
+      "correctOrder": [
+        2,
+        0,
+        1
+      ],
+      "explanation": "Cada línea usa la variable creada en la anterior: primero el array, luego su Length y al final el mensaje.",
+      "explanationEn": "Each line uses the variable created in the previous one: first the array, then its Length, then the message."
     },
     {
       "id": "col-facil-25",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cuál de estos es un array de textos?",
-      "questionTextEn": "Which of these is an array of strings?",
-      "correctAnswer": "string[] nombres",
-      "incorrectAnswerPool": [
-        "string nombres",
-        "int[] nombres",
-        "List<int> nombres",
-        "char nombres"
-      ]
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila?\nint[] llaves = new int[2];  List<int> cofres = new List<int>();",
+      "questionTextEn": "Which one does not compile?\nint[] llaves = new int[2];  List<int> cofres = new List<int>();",
+      "codeSnippetsOptions": [
+        "cofres.Add(1);",
+        "llaves.Add(1);",
+        "llaves[0] = 1;",
+        "Debug.Log(cofres.Count);"
+      ],
+      "buggyIndex": 1,
+      "explanation": "Los arrays no tienen Add porque su tamaño es fijo; en un array se guarda asignando a un índice: llaves[0] = 1.",
+      "explanationEn": "Arrays have no Add because their size is fixed; in an array you store a value by index: llaves[0] = 1."
     },
     {
       "id": "col-facil-26",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Cómo se llama cada \"casilla\" de un array?",
-      "questionTextEn": "What is each \"slot\" of an array called?",
-      "correctAnswer": "Elemento",
+      "questionText": "¿Qué propiedad te dice cuántos elementos tiene una List<int>?",
+      "questionTextEn": "Which property tells you how many elements a List<int> has?",
+      "correctAnswer": "Count",
       "incorrectAnswerPool": [
-        "Variable global",
-        "Método",
-        "Clase",
-        "Índice máximo"
+        "Length",
+        "Size",
+        "Total",
+        "Index"
       ],
-      "correctAnswerEn": "Element",
-      "incorrectAnswerPoolEn": [
-        "Global variable",
-        "Method",
-        "Class",
-        "Maximum index"
-      ]
+      "explanation": "Las listas usan Count; Length es la propiedad equivalente en los arrays.",
+      "explanationEn": "Lists use Count; Length is the equivalent property for arrays."
     },
     {
       "id": "col-facil-27",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[] a = { 4, 8, 15 };  Console.WriteLine(a[1]);",
-      "questionTextEn": "What does it print?  int[] a = { 4, 8, 15 };  Console.WriteLine(a[1]);",
-      "correctAnswer": "8",
+      "questionText": "¿Puedes agregar un quinto elemento a este array?  int[] enemigos = new int[4];",
+      "questionTextEn": "Can you add a fifth element to this array?  int[] enemigos = new int[4];",
+      "correctAnswer": "No, un array tiene tamaño fijo",
       "incorrectAnswerPool": [
-        "4",
-        "15",
-        "1",
-        "2"
-      ]
+        "Sí, con enemigos.Add(5)",
+        "Sí, asignando enemigos[4] = 5",
+        "Sí, el array crece solo",
+        "No, solo admite 3 elementos"
+      ],
+      "correctAnswerEn": "No, an array has a fixed size",
+      "incorrectAnswerPoolEn": [
+        "Yes, with enemigos.Add(5)",
+        "Yes, by assigning enemigos[4] = 5",
+        "Yes, the array grows by itself",
+        "No, it only holds 3 elements"
+      ],
+      "explanation": "El tamaño se fija al crear el array y enemigos[4] daría error. Para crecer con Add se usa una List.",
+      "explanationEn": "The size is fixed when the array is created, and enemigos[4] would fail. To grow with Add, use a List."
     },
     {
       "id": "col-facil-28",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[] a = { 7, 3, 9 };  Console.WriteLine(a[0]);",
-      "questionTextEn": "What does it print?  int[] a = { 7, 3, 9 };  Console.WriteLine(a[0]);",
-      "correctAnswer": "7",
-      "incorrectAnswerPool": [
-        "3",
-        "9",
-        "0",
-        "1"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa el tipo de la variable que guarda los nombres de los jugadores.",
+      "questionTextEn": "Fill in the type of the variable that stores the player names.",
+      "codeTemplate": "____ jugadores = {\"Ana\", \"Luis\", \"Rosa\"};\nDebug.Log(jugadores[1]);  // muestra Luis",
+      "expectedAnswer": "string[]",
+      "explanation": "Son varios textos, así que el tipo es un array de string: string[].",
+      "explanationEn": "They are several texts, so the type is an array of string: string[]."
     },
     {
       "id": "col-facil-29",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[] a = { 1, 2, 3, 4, 5, 6 };  Console.WriteLine(a.Length);",
-      "questionTextEn": "What does it print?  int[] a = { 1, 2, 3, 4, 5, 6 };  Console.WriteLine(a.Length);",
-      "correctAnswer": "6",
-      "incorrectAnswerPool": [
-        "5",
-        "7",
-        "21",
-        "1"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para mostrar el premio que está en el índice 2 (200).",
+      "questionTextEn": "Put the lines in order to print the prize stored at index 2 (200).",
+      "codeBlocks": [
+        "int nivel = 2;",
+        "int[] premios = {50, 100, 200};",
+        "Debug.Log(premios[nivel]);"
+      ],
+      "correctOrder": [
+        1,
+        0,
+        2
+      ],
+      "interchangeableGroups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "explanation": "Las dos declaraciones pueden ir en cualquier orden, pero ambas deben estar antes de usarse en premios[nivel].",
+      "explanationEn": "The two declarations can go in any order, but both must come before premios[nivel] uses them."
     },
     {
       "id": "col-facil-30",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[] a = { 2, 4, 6, 8 };  Console.WriteLine(a[a.Length - 1]);",
-      "questionTextEn": "What does it print?  int[] a = { 2, 4, 6, 8 };  Console.WriteLine(a[a.Length - 1]);",
-      "correctAnswer": "8",
-      "incorrectAnswerPool": [
-        "6",
-        "4",
-        "2",
-        "3"
-      ]
+      "type": "DetectarError",
+      "questionText": "¿Cuál NO muestra 20?\nint[] danio = {10, 20, 30};",
+      "questionTextEn": "Which one does NOT print 20?\nint[] danio = {10, 20, 30};",
+      "codeSnippetsOptions": [
+        "Debug.Log(danio[1]);",
+        "Debug.Log(danio[2]);",
+        "Debug.Log(danio[0] + 10);",
+        "Debug.Log(danio[2] - 10);"
+      ],
+      "buggyIndex": 1,
+      "explanation": "danio[2] es el tercer elemento (30). El 20 está en el índice 1 porque se cuenta desde 0.",
+      "explanationEn": "danio[2] is the third element (30). The 20 is at index 1 because counting starts at 0."
     },
     {
       "id": "col-facil-31",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[] a = new int[4];  Console.WriteLine(a[2]);",
-      "questionTextEn": "What does it print?  int[] a = new int[4];  Console.WriteLine(a[2]);",
-      "correctAnswer": "0",
+      "questionText": "¿Qué muestra Debug.Log?  int[] salud = {100, 80};  salud[1] = 50;  Debug.Log(salud[1]);",
+      "questionTextEn": "What does Debug.Log print?  int[] salud = {100, 80};  salud[1] = 50;  Debug.Log(salud[1]);",
+      "correctAnswer": "50",
       "incorrectAnswerPool": [
-        "2",
-        "4",
-        "1",
-        "null"
-      ]
+        "80",
+        "100",
+        "130",
+        "30"
+      ],
+      "explanation": "La asignación salud[1] = 50 reemplaza el 80 que estaba guardado en esa posición.",
+      "explanationEn": "The assignment salud[1] = 50 replaces the 80 that was stored in that position."
     },
     {
       "id": "col-facil-32",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string[] n = { \"Ana\", \"Luis\" };  Console.WriteLine(n[1]);",
-      "questionTextEn": "What does it print?  string[] n = { \"Ana\", \"Luis\" };  Console.WriteLine(n[1]);",
-      "correctAnswer": "Luis",
+      "questionText": "¿Qué muestra Debug.Log?  List<int> balas = new List<int> {5, 7};  balas.Remove(5);  Debug.Log(balas.Count);",
+      "questionTextEn": "What does Debug.Log print?  List<int> balas = new List<int> {5, 7};  balas.Remove(5);  Debug.Log(balas.Count);",
+      "correctAnswer": "1",
       "incorrectAnswerPool": [
-        "Ana",
-        "1",
-        "Ana Luis",
-        "n[1]"
-      ]
+        "2",
+        "0",
+        "7",
+        "5"
+      ],
+      "explanation": "Remove(5) quita el valor 5 de la lista; queda solo el 7, así que Count es 1.",
+      "explanationEn": "Remove(5) takes the value 5 out of the list; only 7 is left, so Count is 1."
     },
     {
       "id": "col-facil-33",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[] a = { 1, 2, 3 };  a[1] = 10;  Console.WriteLine(a[1]);",
-      "questionTextEn": "What does it print?  int[] a = { 1, 2, 3 };  a[1] = 10;  Console.WriteLine(a[1]);",
-      "correctAnswer": "10",
-      "incorrectAnswerPool": [
-        "2",
-        "1",
-        "3",
-        "12"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa para dejar en 0 la salud del segundo enemigo.",
+      "questionTextEn": "Fill in the blank to set the second enemy's health to 0.",
+      "codeTemplate": "int[] salud = {50, 50, 50};\nsalud[____] = 0;\nDebug.Log(salud[1]);  // muestra 0",
+      "expectedAnswer": "1",
+      "explanation": "El segundo elemento está en el índice 1, porque el primero está en el índice 0.",
+      "explanationEn": "The second element is at index 1, because the first one is at index 0."
     },
     {
       "id": "col-facil-34",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[] a = { 5, 6, 7 };  Console.WriteLine(a[0] + a[2]);",
-      "questionTextEn": "What does it print?  int[] a = { 5, 6, 7 };  Console.WriteLine(a[0] + a[2]);",
-      "correctAnswer": "12",
-      "incorrectAnswerPool": [
-        "11",
-        "13",
-        "18",
-        "5"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para agregar 30 a la lista y mostrarlo leyendo el índice 1.",
+      "questionTextEn": "Put the lines in order to add 30 to the list and print it by reading index 1.",
+      "codeBlocks": [
+        "puntos.Add(30);",
+        "Debug.Log(puntos[1]);",
+        "List<int> puntos = new List<int> {15};"
+      ],
+      "correctOrder": [
+        2,
+        0,
+        1
+      ],
+      "explanation": "Add agrega al final: el 15 sigue en el índice 0 y el 30 queda en el 1. Antes del Add, puntos[1] no existe.",
+      "explanationEn": "Add appends at the end: 15 stays at index 0 and 30 lands at index 1. Before the Add, puntos[1] does not exist."
     },
     {
       "id": "col-facil-35",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var l = new List<int>();  l.Add(3);  l.Add(5);  Console.WriteLine(l.Count);",
-      "questionTextEn": "What does it print?  var l = new List<int>();  l.Add(3);  l.Add(5);  Console.WriteLine(l.Count);",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "1",
-        "3",
-        "5",
-        "8"
-      ]
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila?",
+      "questionTextEn": "Which one does not compile?",
+      "codeSnippetsOptions": [
+        "List<int> puntos = new List<int>();",
+        "List<int> puntos = new List<int>;",
+        "List<string> nombres = new List<string>();",
+        "List<int> puntos = new List<int> {1, 2};"
+      ],
+      "buggyIndex": 1,
+      "explanation": "Al crear la lista se llama a new List<int>() con paréntesis; sin paréntesis ni llaves no compila.",
+      "explanationEn": "To create the list you call new List<int>() with parentheses; without parentheses or braces it does not compile."
     },
     {
       "id": "col-facil-36",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var l = new List<string> { \"a\", \"b\", \"c\" };  l.Remove(\"b\");  Console.WriteLine(l.Count);",
-      "questionTextEn": "What does it print?  var l = new List<string> { \"a\", \"b\", \"c\" };  l.Remove(\"b\");  Console.WriteLine(l.Count);",
-      "correctAnswer": "2",
+      "questionText": "¿Qué pasa al ejecutar?  string[] jefes = {\"Golem\", \"Hidra\"};  Debug.Log(jefes[2]);",
+      "questionTextEn": "What happens when it runs?  string[] jefes = {\"Golem\", \"Hidra\"};  Debug.Log(jefes[2]);",
+      "correctAnswer": "Error: índice fuera de rango",
       "incorrectAnswerPool": [
-        "3",
-        "1",
-        "0",
-        "b"
-      ]
+        "Muestra Hidra",
+        "Muestra Golem",
+        "Muestra un texto vacío",
+        "Muestra 2"
+      ],
+      "correctAnswerEn": "Error: index out of range",
+      "incorrectAnswerPoolEn": [
+        "Prints Hidra",
+        "Prints Golem",
+        "Prints an empty text",
+        "Prints 2"
+      ],
+      "explanation": "El array tiene 2 elementos (índices 0 y 1); jefes[2] no existe y Unity muestra un error de índice.",
+      "explanationEn": "The array has 2 elements (indexes 0 and 1); jefes[2] does not exist, so Unity shows an index error."
     },
     {
       "id": "col-facil-37",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var l = new List<int> { 10, 20, 30 };  Console.WriteLine(l[2]);",
-      "questionTextEn": "What does it print?  var l = new List<int> { 10, 20, 30 };  Console.WriteLine(l[2]);",
-      "correctAnswer": "30",
+      "questionText": "¿Qué muestra Debug.Log?  int[] puntajes = {40, 70, 90};  int i = 1;  Debug.Log(puntajes[i]);",
+      "questionTextEn": "What does Debug.Log print?  int[] puntajes = {40, 70, 90};  int i = 1;  Debug.Log(puntajes[i]);",
+      "correctAnswer": "70",
       "incorrectAnswerPool": [
-        "20",
-        "3",
-        "10",
+        "40",
+        "90",
+        "1",
         "2"
-      ]
+      ],
+      "explanation": "El índice puede ser una variable: i vale 1, así que se lee puntajes[1], que es 70.",
+      "explanationEn": "The index can be a variable: i is 1, so it reads puntajes[1], which is 70."
     },
     {
       "id": "col-facil-38",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var l = new List<int> { 10, 20, 30 };  Console.WriteLine(l.Contains(20));",
-      "questionTextEn": "What does it print?  var l = new List<int> { 10, 20, 30 };  Console.WriteLine(l.Contains(20));",
-      "correctAnswer": "True",
-      "incorrectAnswerPool": [
-        "False",
-        "20",
-        "1",
-        "Sí"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa para revisar si la mochila tiene la llave.",
+      "questionTextEn": "Fill in the blank to check whether the backpack has the key.",
+      "codeTemplate": "List<string> mochila = new List<string> {\"mapa\", \"llave\"};\nDebug.Log(mochila.____(\"llave\"));  // muestra True",
+      "expectedAnswer": "Contains",
+      "explanation": "Contains busca un valor en la lista y devuelve True si lo encuentra.",
+      "explanationEn": "Contains looks for a value in the list and returns True if it finds it."
     },
     {
       "id": "col-facil-39",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var l = new List<int> { 10, 20, 30 };  Console.WriteLine(l.IndexOf(30));",
-      "questionTextEn": "What does it print?  var l = new List<int> { 10, 20, 30 };  Console.WriteLine(l.IndexOf(30));",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "3",
-        "1",
-        "30",
-        "0"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para crear un equipo de 2 puestos, poner al Arquero en el segundo y mostrarlo.",
+      "questionTextEn": "Put the lines in order to create a 2-slot team, put the Arquero in the second slot and print it.",
+      "codeBlocks": [
+        "string[] equipo = new string[2];",
+        "Debug.Log(equipo[1]);",
+        "equipo[1] = \"Arquero\";"
+      ],
+      "correctOrder": [
+        0,
+        2,
+        1
+      ],
+      "explanation": "new string[2] crea los puestos 0 y 1; el segundo es equipo[1], y hay que asignarlo antes de mostrarlo.",
+      "explanationEn": "new string[2] creates slots 0 and 1; the second one is equipo[1], and it must be assigned before printing it."
     },
     {
       "id": "col-facil-40",
       "category": "ColeccionesArraysListas",
       "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var l = new List<int> { 10, 20, 30 };  Console.WriteLine(l.IndexOf(99));",
-      "questionTextEn": "What does it print?  var l = new List<int> { 10, 20, 30 };  Console.WriteLine(l.IndexOf(99));",
-      "correctAnswer": "-1",
-      "incorrectAnswerPool": [
-        "0",
-        "3",
-        "99",
-        "1"
-      ]
-    },
-    {
-      "id": "col-facil-41",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int total = 0;  foreach (int n in new int[] { 1, 2, 3 })  total += n;  Console.WriteLine(total);",
-      "questionTextEn": "What does it print?  int total = 0;  foreach (int n in new int[] { 1, 2, 3 })  total += n;  Console.WriteLine(total);",
-      "correctAnswer": "6",
-      "incorrectAnswerPool": [
-        "3",
-        "123",
-        "0",
-        "5"
-      ]
-    },
-    {
-      "id": "col-facil-42",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[] a = { 5, 6, 7 };  for (int i = 0; i < 3; i++)  Console.Write(a[i]);",
-      "questionTextEn": "What does it print?  int[] a = { 5, 6, 7 };  for (int i = 0; i < 3; i++)  Console.Write(a[i]);",
-      "correctAnswer": "567",
-      "incorrectAnswerPool": [
-        "765",
-        "012",
-        "18",
-        "5 6 7"
-      ]
-    },
-    {
-      "id": "col-facil-43",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[,] m = new int[2, 3];  Console.WriteLine(m.GetLength(1));",
-      "questionTextEn": "What does it print?  int[,] m = new int[2, 3];  Console.WriteLine(m.GetLength(1));",
-      "correctAnswer": "3",
-      "incorrectAnswerPool": [
-        "2",
-        "6",
-        "1",
-        "5"
-      ]
-    },
-    {
-      "id": "col-facil-44",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[,] m = { { 1, 2 }, { 3, 4 } };  Console.WriteLine(m[1, 0]);",
-      "questionTextEn": "What does it print?  int[,] m = { { 1, 2 }, { 3, 4 } };  Console.WriteLine(m[1, 0]);",
-      "correctAnswer": "3",
-      "incorrectAnswerPool": [
-        "2",
-        "1",
-        "4",
-        "0"
-      ]
-    },
-    {
-      "id": "col-facil-45",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var d = new Dictionary<string, int>();  d[\"uno\"] = 1;  d[\"dos\"] = 2;  Console.WriteLine(d[\"dos\"]);",
-      "questionTextEn": "What does it print?  var d = new Dictionary<string, int>();  d[\"uno\"] = 1;  d[\"dos\"] = 2;  Console.WriteLine(d[\"dos\"]);",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "1",
-        "0",
-        "3",
-        "dos"
-      ]
-    },
-    {
-      "id": "col-facil-46",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var d = new Dictionary<string, int>();  d[\"a\"] = 10;  d[\"b\"] = 20;  d[\"a\"] = 30;  Console.WriteLine(d.Count);",
-      "questionTextEn": "What does it print?  var d = new Dictionary<string, int>();  d[\"a\"] = 10;  d[\"b\"] = 20;  d[\"a\"] = 30;  Console.WriteLine(d.Count);",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "3",
-        "1",
-        "60",
-        "0"
-      ]
-    },
-    {
-      "id": "col-facil-47",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var h = new HashSet<int>();  h.Add(1);  h.Add(1);  h.Add(2);  Console.WriteLine(h.Count);",
-      "questionTextEn": "What does it print?  var h = new HashSet<int>();  h.Add(1);  h.Add(1);  h.Add(2);  Console.WriteLine(h.Count);",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "3",
-        "1",
-        "0",
-        "4"
-      ]
-    },
-    {
-      "id": "col-facil-48",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var q = new Queue<int>();  q.Enqueue(1);  q.Enqueue(2);  Console.WriteLine(q.Dequeue());",
-      "questionTextEn": "What does it print?  var q = new Queue<int>();  q.Enqueue(1);  q.Enqueue(2);  Console.WriteLine(q.Dequeue());",
-      "correctAnswer": "1",
-      "incorrectAnswerPool": [
-        "2",
-        "0",
-        "3",
-        "12"
-      ]
-    },
-    {
-      "id": "col-facil-49",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var s = new Stack<int>();  s.Push(1);  s.Push(2);  Console.WriteLine(s.Pop());",
-      "questionTextEn": "What does it print?  var s = new Stack<int>();  s.Push(1);  s.Push(2);  Console.WriteLine(s.Pop());",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "1",
-        "0",
-        "3",
-        "12"
-      ]
-    },
-    {
-      "id": "col-facil-50",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var s = new Stack<int>();  s.Push(5);  s.Push(8);  Console.WriteLine(s.Peek());",
-      "questionTextEn": "What does it print?  var s = new Stack<int>();  s.Push(5);  s.Push(8);  Console.WriteLine(s.Peek());",
-      "correctAnswer": "8",
-      "incorrectAnswerPool": [
-        "5",
-        "13",
-        "0",
-        "3"
-      ]
-    },
-    {
-      "id": "col-facil-51",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var l = new List<string>();  l.Add(\"A\");  l.Add(\"B\");  l.Add(\"C\");  Console.WriteLine(string.Join(\", \", l));",
-      "questionTextEn": "What does it print?  var l = new List<string>();  l.Add(\"A\");  l.Add(\"B\");  l.Add(\"C\");  Console.WriteLine(string.Join(\", \", l));",
-      "correctAnswer": "A, B, C",
-      "incorrectAnswerPool": [
-        "ABC",
-        "A B C",
-        "A,B,C",
-        "C, B, A"
-      ]
-    },
-    {
-      "id": "col-facil-52",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var l = new List<int> { 1, 2, 3 };  l.RemoveAt(0);  Console.WriteLine(l[0]);",
-      "questionTextEn": "What does it print?  var l = new List<int> { 1, 2, 3 };  l.RemoveAt(0);  Console.WriteLine(l[0]);",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "1",
-        "3",
-        "0",
-        "6"
-      ]
-    },
-    {
-      "id": "col-facil-53",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var l = new List<int> { 1, 2, 3 };  l.Clear();  Console.WriteLine(l.Count);",
-      "questionTextEn": "What does it print?  var l = new List<int> { 1, 2, 3 };  l.Clear();  Console.WriteLine(l.Count);",
-      "correctAnswer": "0",
-      "incorrectAnswerPool": [
-        "3",
-        "1",
-        "-1",
-        "6"
-      ]
-    },
-    {
-      "id": "col-facil-54",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var l = new List<int> { 1, 2, 3 };  l.Reverse();  Console.WriteLine(string.Join(\",\", l));",
-      "questionTextEn": "What does it print?  var l = new List<int> { 1, 2, 3 };  l.Reverse();  Console.WriteLine(string.Join(\",\", l));",
-      "correctAnswer": "3,2,1",
-      "incorrectAnswerPool": [
-        "1,2,3",
-        "3,1,2",
-        "2,1,3",
-        "123"
-      ]
-    },
-    {
-      "id": "col-facil-55",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[] a = { 3, 1, 2 };  Array.Sort(a);  Console.WriteLine(a[0]);",
-      "questionTextEn": "What does it print?  int[] a = { 3, 1, 2 };  Array.Sort(a);  Console.WriteLine(a[0]);",
-      "correctAnswer": "1",
-      "incorrectAnswerPool": [
-        "3",
-        "2",
-        "0",
-        "6"
-      ]
-    },
-    {
-      "id": "col-facil-56",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  var l = new List<int> { 4, 5, 6 };  l[0] = 9;  Console.WriteLine(l[0]);",
-      "questionTextEn": "What does it print?  var l = new List<int> { 4, 5, 6 };  l[0] = 9;  Console.WriteLine(l[0]);",
-      "correctAnswer": "9",
-      "incorrectAnswerPool": [
-        "4",
-        "5",
-        "6",
-        "0"
-      ]
-    },
-    {
-      "id": "col-facil-57",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string[] s = new string[2];  Console.WriteLine(s[0] == null);",
-      "questionTextEn": "What does it print?  string[] s = new string[2];  Console.WriteLine(s[0] == null);",
-      "correctAnswer": "True",
-      "incorrectAnswerPool": [
-        "False",
-        "null",
-        "0",
-        "Error"
-      ]
-    },
-    {
-      "id": "col-facil-58",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  bool[] b = new bool[2];  Console.WriteLine(b[1]);",
-      "questionTextEn": "What does it print?  bool[] b = new bool[2];  Console.WriteLine(b[1]);",
-      "correctAnswer": "False",
-      "incorrectAnswerPool": [
-        "True",
-        "0",
-        "null",
-        "1"
-      ]
-    },
-    {
-      "id": "col-facil-59",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  char[] c = { 'h', 'o', 'y' };  Console.WriteLine(new string(c));",
-      "questionTextEn": "What does it print?  char[] c = { 'h', 'o', 'y' };  Console.WriteLine(new string(c));",
-      "correctAnswer": "hoy",
-      "incorrectAnswerPool": [
-        "3",
-        "h o y",
-        "System.Char[]",
-        "yoh"
-      ]
-    },
-    {
-      "id": "col-facil-60",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  foreach (string s in new string[] { \"a\", \"b\" })  Console.Write(s + \"-\");",
-      "questionTextEn": "What does it print?  foreach (string s in new string[] { \"a\", \"b\" })  Console.Write(s + \"-\");",
-      "correctAnswer": "a-b-",
-      "incorrectAnswerPool": [
-        "a-b",
-        "-a-b",
-        "ab",
-        "b-a-"
-      ]
-    },
-    {
-      "id": "col-facil-61",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int[] a = { };  Console.WriteLine(a.Length);",
-      "questionTextEn": "What does it print?  int[] a = { };  Console.WriteLine(a.Length);",
-      "correctAnswer": "0",
-      "incorrectAnswerPool": [
-        "1",
-        "-1",
-        "null",
-        "Error"
-      ]
-    },
-    {
-      "id": "col-facil-62",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para crear un array de 8 enteros.",
-      "questionTextEn": "Fill in the blank to create an array of 8 integers.",
-      "codeTemplate": "int[] a = new int[____];\nConsole.WriteLine(a.Length);",
-      "expectedAnswer": "8"
-    },
-    {
-      "id": "col-facil-63",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para crear una lista de enteros.",
-      "questionTextEn": "Fill in the blank to create a list of integers.",
-      "codeTemplate": "var l = new ____<int>();\nl.Add(1);\nConsole.WriteLine(l.Count);",
-      "expectedAnswer": "List"
-    },
-    {
-      "id": "col-facil-64",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para agregar el 7 a la lista.",
-      "questionTextEn": "Fill in the blank to add 7 to the list.",
-      "codeTemplate": "var l = new List<int>();\nl.____(7);\nConsole.WriteLine(l.Count);",
-      "expectedAnswer": "Add"
-    },
-    {
-      "id": "col-facil-65",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para mostrar cuántos elementos tiene el array.",
-      "questionTextEn": "Fill in the blank to print how many elements the array has.",
-      "codeTemplate": "int[] nums = { 1, 2, 3 };\nConsole.WriteLine(nums.____);",
-      "expectedAnswer": "Length"
-    },
-    {
-      "id": "col-facil-66",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa con el índice para mostrar el primer elemento.",
-      "questionTextEn": "Fill in the blank with the index to print the first element.",
-      "codeTemplate": "int[] nums = { 4, 5, 6 };\nConsole.WriteLine(nums[____]);",
-      "expectedAnswer": "0"
-    },
-    {
-      "id": "col-facil-67",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el tipo de los valores del diccionario.",
-      "questionTextEn": "Fill in the type of the dictionary values.",
-      "codeTemplate": "Dictionary<string, ____> edades = new Dictionary<string, int>();",
-      "expectedAnswer": "int"
-    },
-    {
-      "id": "col-facil-68",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para crear una cola de enteros.",
-      "questionTextEn": "Fill in the blank to create a queue of integers.",
-      "codeTemplate": "var cola = new ____<int>();\ncola.Enqueue(4);\nConsole.WriteLine(cola.Count);",
-      "expectedAnswer": "Queue"
-    },
-    {
-      "id": "col-facil-69",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para apilar el 3 en la pila.",
-      "questionTextEn": "Fill in the blank to stack the 3 on the stack.",
-      "codeTemplate": "var pila = new Stack<int>();\npila.____(3);\nConsole.WriteLine(pila.Count);",
-      "expectedAnswer": "Push"
-    },
-    {
-      "id": "col-facil-70",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para saber si la lista contiene el 5.",
-      "questionTextEn": "Fill in the blank to find out whether the list contains 5.",
-      "codeTemplate": "var l = new List<int> { 1, 5 };\nConsole.WriteLine(l.____(5));",
-      "expectedAnswer": "Contains"
-    },
-    {
-      "id": "col-facil-71",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para quitar el primer elemento por su posición.",
-      "questionTextEn": "Fill in the blank to remove the first element by its position.",
-      "codeTemplate": "var l = new List<string> { \"a\", \"b\" };\nl.____(0);\nConsole.WriteLine(l[0]);",
-      "expectedAnswer": "RemoveAt"
-    },
-    {
-      "id": "col-facil-72",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para crear una matriz de 2 filas y 4 columnas.",
-      "questionTextEn": "Fill in the blank to create a matrix with 2 rows and 4 columns.",
-      "codeTemplate": "int[,] m = new int[2, ____];\nConsole.WriteLine(m.Length);",
-      "expectedAnswer": "4"
-    },
-    {
-      "id": "col-facil-73",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para crear un array de textos de tamaño 3.",
-      "questionTextEn": "Fill in the blank to create an array of strings of size 3.",
-      "codeTemplate": "string[] nombres = new ____[3];\nConsole.WriteLine(nombres.Length);",
-      "expectedAnswer": "string"
-    },
-    {
-      "id": "col-facil-74",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para crear un conjunto sin repetidos.",
-      "questionTextEn": "Fill in the blank to create a set with no repeated values.",
-      "codeTemplate": "var conjunto = new ____<int>();\nconjunto.Add(2);\nconjunto.Add(2);\nConsole.WriteLine(conjunto.Count);",
-      "expectedAnswer": "HashSet"
-    },
-    {
-      "id": "col-facil-75",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para crear un array, asignar su primer elemento y mostrarlo.",
-      "questionTextEn": "Put the lines in order to create an array, set its first element and print it.",
-      "codeBlocks": [
-        "int[] a = new int[3];",
-        "a[0] = 5;",
-        "Console.WriteLine(a[0]);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "col-facil-76",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para crear una lista de textos, agregar dos y mostrar el segundo.",
-      "questionTextEn": "Put the lines in order to create a list of strings, add two and print the second one.",
-      "codeBlocks": [
-        "var l = new List<string>();",
-        "l.Add(\"hola\");",
-        "l.Add(\"mundo\");",
-        "Console.WriteLine(l[1]);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    {
-      "id": "col-facil-77",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para mostrar cada nombre del array.",
-      "questionTextEn": "Put the lines in order to print every name in the array.",
-      "codeBlocks": [
-        "string[] n = { \"Ana\", \"Bea\" };",
-        "foreach (string x in n)",
-        "    Console.WriteLine(x);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "col-facil-78",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para apilar dos números y sacar el último.",
-      "questionTextEn": "Put the lines in order to stack two numbers and take out the last one.",
-      "codeBlocks": [
-        "var p = new Stack<int>();",
-        "p.Push(1);",
-        "p.Push(2);",
-        "Console.WriteLine(p.Pop());"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    {
-      "id": "col-facil-79",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para encolar dos letras y mostrar la cola en orden de salida.",
-      "questionTextEn": "Put the lines in order to enqueue two letters and print the queue in the order they will come out.",
-      "codeBlocks": [
-        "var c = new Queue<string>();",
-        "c.Enqueue(\"a\");",
-        "c.Enqueue(\"b\");",
-        "Console.WriteLine(string.Join(\",\", c));"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    {
-      "id": "col-facil-80",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para guardar un valor en un diccionario y mostrarlo.",
-      "questionTextEn": "Put the lines in order to store a value in a dictionary and print it.",
-      "codeBlocks": [
-        "var d = new Dictionary<string, int>();",
-        "d[\"pan\"] = 3;",
-        "Console.WriteLine(d[\"pan\"]);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "col-facil-81",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "El array nums ya existe. Ordena para sumar sus elementos con foreach.",
-      "questionTextEn": "The array nums already exists. Put the lines in order to add up its elements with foreach.",
-      "codeBlocks": [
-        "int suma = 0;",
-        "foreach (int n in nums)",
-        "    suma += n;",
-        "Console.WriteLine(suma);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    {
-      "id": "col-facil-82",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para quitar el primer elemento de la lista y mostrar el nuevo primero.",
-      "questionTextEn": "Put the lines in order to remove the first element of the list and print the new first one.",
-      "codeBlocks": [
-        "var l = new List<int> { 4, 5, 6 };",
-        "l.RemoveAt(0);",
-        "Console.WriteLine(l[0]);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "col-facil-83",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para mostrar el último elemento de un array.",
-      "questionTextEn": "Put the lines in order to print the last element of an array.",
-      "codeBlocks": [
-        "int[] a = { 3, 6, 9 };",
-        "int ultimo = a[a.Length - 1];",
-        "Console.WriteLine(ultimo);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "col-facil-84",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para crear una matriz, guardar un valor y mostrarlo.",
-      "questionTextEn": "Put the lines in order to create a matrix, store a value and print it.",
-      "codeBlocks": [
-        "int[,] m = new int[2, 2];",
-        "m[1, 1] = 7;",
-        "Console.WriteLine(m[1, 1]);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "col-facil-85",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para llenar un array con los dobles de 0, 1 y 2 y mostrar el último.",
-      "questionTextEn": "Put the lines in order to fill an array with the doubles of 0, 1 and 2 and print the last one.",
-      "codeBlocks": [
-        "int[] c = new int[3];",
-        "for (int i = 0; i < c.Length; i++)",
-        "    c[i] = i * 2;",
-        "Console.WriteLine(c[2]);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    {
-      "id": "col-facil-86",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para crear un conjunto, agregar un valor y preguntar si lo contiene.",
-      "questionTextEn": "Put the lines in order to create a set, add a value and ask whether it contains it.",
-      "codeBlocks": [
-        "var h = new HashSet<int>();",
-        "h.Add(4);",
-        "Console.WriteLine(h.Contains(4));"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "col-facil-87",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para ordenar un array y mostrar su primer elemento.",
-      "questionTextEn": "Put the lines in order to sort an array and print its first element.",
-      "codeBlocks": [
-        "int[] a = { 3, 1, 2 };",
-        "Array.Sort(a);",
-        "Console.WriteLine(a[0]);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "col-facil-88",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
       "type": "DetectarError",
-      "questionText": "¿Qué línea no compila?",
-      "questionTextEn": "Which line does not compile?",
+      "questionText": "¿Cuál NO muestra True?\nList<string> mochila = new List<string> {\"llave\", \"mapa\"};",
+      "questionTextEn": "Which one does NOT print True?\nList<string> mochila = new List<string> {\"llave\", \"mapa\"};",
       "codeSnippetsOptions": [
-        "int[] a = new int[3];",
-        "int[] b = { 1, 2, 3 };",
-        "int[] c = new int[3] { 1, 2 };",
-        "int[] d = new int[] { 1, 2 };"
+        "Debug.Log(mochila.Contains(\"llave\"));",
+        "Debug.Log(mochila.Contains(\"mapa\"));",
+        "Debug.Log(mochila.Contains(\"espada\"));",
+        "Debug.Log(mochila.Count == 2);"
       ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "col-facil-89",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea falla al ejecutarse?",
-      "questionTextEn": "Which line fails at run time?",
-      "codeSnippetsOptions": [
-        "int[] a = new int[3]; a[2] = 1;",
-        "int[] a = new int[3]; a[3] = 1;",
-        "int[] a = new int[3]; a[0] = 1;",
-        "int[] a = new int[3]; a[1] = 1;"
-      ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "col-facil-90",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "La lista l es de enteros. ¿Qué línea no compila?",
-      "questionTextEn": "The list l is a list of integers. Which line does not compile?",
-      "codeSnippetsOptions": [
-        "l.Add(1);",
-        "l.Remove(1);",
-        "l.Clear();",
-        "l.Push(2);"
-      ],
-      "buggyIndex": 3
-    },
-    {
-      "id": "col-facil-91",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "El array a es de enteros. ¿Qué línea no compila?",
-      "questionTextEn": "The array a is an array of integers. Which line does not compile?",
-      "codeSnippetsOptions": [
-        "int n = a.Length;",
-        "int n = a[0];",
-        "int n = a.Count;",
-        "int n = a[2];"
-      ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "col-facil-92",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "El array a es de enteros. ¿Qué línea no compila?",
-      "questionTextEn": "The array a is an array of integers. Which line does not compile?",
-      "codeSnippetsOptions": [
-        "a[1] = \"uno\";",
-        "a[0] = 5;",
-        "a[2] = 7;",
-        "a[0] = a[2];"
-      ],
-      "buggyIndex": 0
-    },
-    {
-      "id": "col-facil-93",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "La lista l está vacía. ¿Qué línea falla al ejecutarse?",
-      "questionTextEn": "The list l is empty. Which line fails at run time?",
-      "codeSnippetsOptions": [
-        "l.Clear();",
-        "l.Add(1);",
-        "l.RemoveAt(0);",
-        "Console.WriteLine(l.Count);"
-      ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "col-facil-94",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea no compila?",
-      "questionTextEn": "Which line does not compile?",
-      "codeSnippetsOptions": [
-        "int[,] m = new int[2, 3];",
-        "int[,] m = new int[2][3];",
-        "int[,] m = { { 1, 2 }, { 3, 4 } };"
-      ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "col-facil-95",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "El diccionario d tiene claves de texto y valores enteros. ¿Qué línea no compila?",
-      "questionTextEn": "The dictionary d has string keys and integer values. Which line does not compile?",
-      "codeSnippetsOptions": [
-        "d.Add(\"c\");",
-        "d[\"a\"] = 1;",
-        "d.Add(\"b\", 2);",
-        "int n = d.Count;"
-      ],
-      "buggyIndex": 0
-    },
-    {
-      "id": "col-facil-96",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "El diccionario d solo tiene la clave \"a\". ¿Qué línea falla al ejecutarse?",
-      "questionTextEn": "The dictionary d only has the key \"a\". Which line fails at run time?",
-      "codeSnippetsOptions": [
-        "int x = d[\"a\"];",
-        "bool t = d.ContainsKey(\"b\");",
-        "d[\"b\"] = 2;",
-        "int x = d[\"b\"];"
-      ],
-      "buggyIndex": 3
-    },
-    {
-      "id": "col-facil-97",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "La cola q está vacía. ¿Qué línea falla al ejecutarse?",
-      "questionTextEn": "The queue q is empty. Which line fails at run time?",
-      "codeSnippetsOptions": [
-        "q.Dequeue();",
-        "q.Enqueue(1);",
-        "int n = q.Count;",
-        "q.Clear();"
-      ],
-      "buggyIndex": 0
-    },
-    {
-      "id": "col-facil-98",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "La pila s está vacía. ¿Qué línea falla al ejecutarse?",
-      "questionTextEn": "The stack s is empty. Which line fails at run time?",
-      "codeSnippetsOptions": [
-        "s.Push(1);",
-        "int n = s.Count;",
-        "s.Clear();",
-        "s.Peek();"
-      ],
-      "buggyIndex": 3
-    },
-    {
-      "id": "col-facil-99",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea no compila?",
-      "questionTextEn": "Which line does not compile?",
-      "codeSnippetsOptions": [
-        "string[] n = new string[2];",
-        "string[] n = { \"a\", \"b\" };",
-        "string n[] = new string[2];",
-        "string[] n = new string[] { \"a\" };"
-      ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "col-facil-100",
-      "category": "ColeccionesArraysListas",
-      "difficulty": "Facil",
-      "type": "DetectarError",
-      "questionText": "Debe sumar todos los elementos de a (el resultado es 6). ¿Qué bucle no lo logra?",
-      "questionTextEn": "It must add up all the elements of a (the result is 6). Which loop does not manage it?",
-      "codeSnippetsOptions": [
-        "for (int i = 0; i < a.Length; i++) s += a[i];",
-        "foreach (int x in a) s += x;",
-        "for (int i = 1; i < a.Length; i++) s += a[i];",
-        "for (int i = 0; i <= a.Length - 1; i++) s += a[i];"
-      ],
-      "buggyIndex": 2
+      "buggyIndex": 2,
+      "explanation": "\"espada\" no está en la mochila, así que Contains devuelve False. Las otras tres expresiones son verdaderas.",
+      "explanationEn": "\"espada\" is not in the backpack, so Contains returns False. The other three expressions are true."
     }
   ]
 }

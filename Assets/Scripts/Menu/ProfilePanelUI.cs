@@ -11,9 +11,9 @@ namespace PeliCode.Menu
     /// <summary>
     /// Panel de Usuario/Perfil. Muestra el nombre (grande), el top ranked y la mejor racha,
     /// la racha actual como un numero dentro de una insignia (solo desde
-    /// ProfileRules.StreakBadgeMinDays dias seguidos) y, segun la dificultad seleccionada,
-    /// el porcentaje de acierto de las 5 categorias: el nombre arriba y el porcentaje
-    /// grande y centrado debajo.
+    /// ProfileRules.StreakBadgeMinDays dias seguidos) y el porcentaje de acierto de las 5
+    /// categorias: cada una con sus tres dificultades a la vez (Facil | Medio | Dificil),
+    /// cada casilla del color de su dificultad.
     /// </summary>
     public class ProfilePanelUI : MonoBehaviour
     {
@@ -26,23 +26,12 @@ namespace PeliCode.Menu
         [SerializeField] private GameObject streakBadge;
         [SerializeField] private TMP_Text currentStreakText; // solo el numero
 
-        [Header("Botones de dificultad")]
-        [SerializeField] private Button easyButton;
-        [SerializeField] private Button normalButton;
-        [SerializeField] private Button hardButton;
+        [Header("Porcentajes: 5 categorias, cada una con Facil | Medio | Dificil")]
+        [SerializeField] private TMP_Text[] categoryTitles = new TMP_Text[5];          // en orden de MiniGameCategory
+        [SerializeField] private TMP_Text[] percentageTexts = new TMP_Text[15];        // categoria * 3 + dificultad
+        [SerializeField] private Image[] percentageBackgrounds = new Image[15];        // el color de cada dificultad
 
-        [Header("Panel de informacion (5 TMP, uno por minijuego, en orden 1-5)")]
-        [SerializeField] private TMP_Text[] minigameInfoTexts = new TMP_Text[5];
-
-        private Difficulty _selectedDifficulty = Difficulty.Facil;
         private PlayerProfileData _profile;
-
-        private void Awake()
-        {
-            easyButton.onClick.AddListener(() => SelectDifficulty(Difficulty.Facil));
-            normalButton.onClick.AddListener(() => SelectDifficulty(Difficulty.Medio));
-            hardButton.onClick.AddListener(() => SelectDifficulty(Difficulty.Dificil));
-        }
 
         private void OnEnable()
         {
@@ -74,43 +63,46 @@ namespace PeliCode.Menu
             currentStreakText.text = _profile.currentStreak.ToString();
             currentStreakText.color = StreakNumberColor(ProfileRules.ShowsStreakBadge(_profile.currentStreak));
 
-            SelectDifficulty(_selectedDifficulty);
+            ShowPercentages();
         }
+
+        /// <summary>Posicion de una categoria y dificultad en percentageTexts y percentageBackgrounds.</summary>
+        public static int CellIndex(MiniGameCategory category, Difficulty difficulty) => (int)category * 3 + (int)difficulty;
 
         /// <summary>Oscuro sobre la imagen clara de la racha; claro sobre el fondo cuando no hay imagen.</summary>
         public static Color StreakNumberColor(bool onBadgeImage) => onBadgeImage ? UITheme.TextOnAccent : UITheme.Text;
 
-        /// <summary>"Condicionales:" arriba y el porcentaje grande, en negrita y centrado debajo.</summary>
-        public static string FormatStat(string categoryName, float percentage) =>
-            $"{categoryName}:\n<align=center><size=170%><b>{percentage:0}%</b></size></align>";
+        /// <summary>Una casilla: el nombre de la dificultad y debajo el porcentaje grande, en negrita.</summary>
+        public static string FormatCell(string difficultyName, float percentage) =>
+            $"{difficultyName}\n<size=150%><b>{percentage:0}%</b></size>";
 
-        private void SelectDifficulty(Difficulty difficulty)
+        public static float PercentageOf(MiniGameStat stat, Difficulty difficulty) => stat == null ? 0f : difficulty switch
         {
-            _selectedDifficulty = difficulty;
-            UITheme.SetSelected(easyButton, difficulty == Difficulty.Facil);
-            UITheme.SetSelected(normalButton, difficulty == Difficulty.Medio);
-            UITheme.SetSelected(hardButton, difficulty == Difficulty.Dificil);
-            if (_profile == null) return;
+            Difficulty.Facil => stat.easyPercentage,
+            Difficulty.Medio => stat.mediumPercentage,
+            Difficulty.Dificil => stat.hardPercentage,
+            _ => 0f
+        };
 
-            int i = 0;
+        /// <summary>Las 5 categorias, cada una con sus 3 dificultades a la vez (ya no hay que elegir dificultad).</summary>
+        private void ShowPercentages()
+        {
             foreach (MiniGameCategory category in System.Enum.GetValues(typeof(MiniGameCategory)))
             {
-                if (i >= minigameInfoTexts.Length) break;
+                int c = (int)category;
+                if (c < categoryTitles.Length && categoryTitles[c] != null)
+                    categoryTitles[c].text = Loc.Get("category." + category);
 
-                float percentage = 0f;
-                if (_profile.minigameStats.TryGetValue(category.ToString(), out var stat))
+                _profile.minigameStats.TryGetValue(category.ToString(), out var stat);
+                foreach (Difficulty difficulty in System.Enum.GetValues(typeof(Difficulty)))
                 {
-                    percentage = difficulty switch
-                    {
-                        Difficulty.Facil => stat.easyPercentage,
-                        Difficulty.Medio => stat.mediumPercentage,
-                        Difficulty.Dificil => stat.hardPercentage,
-                        _ => 0f
-                    };
+                    int i = CellIndex(category, difficulty);
+                    if (i < percentageBackgrounds.Length && percentageBackgrounds[i] != null)
+                        percentageBackgrounds[i].color = UITheme.ForDifficulty(difficulty);
+                    if (i >= percentageTexts.Length || percentageTexts[i] == null) continue;
+                    percentageTexts[i].text = FormatCell(Loc.Get("difficulty." + difficulty), PercentageOf(stat, difficulty));
+                    percentageTexts[i].color = UITheme.TextOnDifficulty;
                 }
-
-                minigameInfoTexts[i].text = FormatStat(Loc.Get("category." + category), percentage);
-                i++;
             }
         }
     }

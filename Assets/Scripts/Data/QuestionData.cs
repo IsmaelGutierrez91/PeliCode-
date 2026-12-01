@@ -55,10 +55,16 @@ namespace PeliCode.Data
         // --- CompletarCodigo ---
         public string codeTemplate;          // codigo con "____" donde el usuario escribe
         public string expectedAnswer;        // respuesta esperada; distingue mayusculas como C# (ver AnswerMatcher)
+        public List<string> alternativeAnswers; // opcional: otras respuestas igual de correctas (punto completo)
+        public List<string> answerVariants;     // opcional: respuestas casi correctas (medio punto), ej. un descuido de escritura
 
         // --- ArrastrarCodigo ---
         public List<string> codeBlocks;      // bloques desordenados a mostrar
         public List<int> correctOrder;       // orden correcto por indice de codeBlocks
+        // Opcional: grupos de indices de codeBlocks que pueden ir en cualquier orden entre ellos,
+        // ocupando las mismas casillas (ej. dos declaraciones independientes: A + B == B + A).
+        // Las lineas con el mismo texto (como dos "}") ya se pueden intercambiar sin esto.
+        public List<List<int>> interchangeableGroups;
 
         // --- DetectarError ---
         public List<string> codeSnippetsOptions; // varios bloques de codigo (botones)

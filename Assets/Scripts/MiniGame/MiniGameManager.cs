@@ -22,6 +22,8 @@ namespace PeliCode.MiniGame
     /// para saber si es partida normal o ranked, arma el pool de preguntas,
     /// controla el flujo de pregunta -> respuesta -> siguiente, el cronometro
     /// y guarda resultados al finalizar.
+    /// Barra de arriba: en normal "SALIR | TIEMPO | N° DE PREGUNTA"; en ranked "○○○ | TIEMPO |
+    /// PUNTAJE", sin salir (ver RankedRules). Al final, un resumen deslizable con las preguntas.
     /// </summary>
     public class MiniGameManager : MonoBehaviour, ISceneReadiness
     {
@@ -33,10 +35,13 @@ namespace PeliCode.MiniGame
         [Header("Referencias")]
         [SerializeField] private TimerController timer;
         [SerializeField] private TMP_Text feedbackText;   // "Correcto!" / "Incorrecto"
-        [SerializeField] private TMP_Text progressText;   // "3 / 10"
+        [SerializeField] private TMP_Text progressText;   // normal: "3 / 10"; ranked: el puntaje
+        [SerializeField] private TMP_Text halfPointsText; // ranked: "●○○", los medios puntos usados
         [SerializeField] private GameObject resultsPanel;
+        [SerializeField] private TMP_Text resultsHeaderText; // "Condicionales - Fácil" o "Ranked"
         [SerializeField] private TMP_Text resultsText;
-        [SerializeField] private Button exitButton;   // barra superior: abandonar la partida
+        [SerializeField] private ReviewListUI reviewList;   // las preguntas de la partida, con su explicacion
+        [SerializeField] private Button exitButton;   // barra superior: abandonar la partida (solo modo normal)
         [SerializeField] private Button retryButton;  // panel de resultados: jugar otra vez
 
         [Header("Vistas de pregunta (una activa a la vez)")]
@@ -59,6 +64,8 @@ namespace PeliCode.MiniGame
         private bool _finished;
         private bool _poolReady;
         private bool _abandoned;
+        private int _halfPointsUsed;
+        private readonly List<QuestionReview> _reviews = new List<QuestionReview>();
         private float _startedAt = -1f; // cuando se vio la primera pregunta, para la duracion del historial
 
         /// <summary>La pantalla de carga sigue hasta que las preguntas estan cargadas.</summary>
@@ -79,6 +86,7 @@ namespace PeliCode.MiniGame
             progressText.text = string.Empty;
 
             timer.OnTimerExpired += OnTimerExpired;
+            SetUpTopBar();
 
             _pool = _isRanked
                 ? await BuildRankedPoolAsync()
@@ -104,6 +112,17 @@ namespace PeliCode.MiniGame
             }
 
             ShowNextQuestion();
+        }
+
+        /// <summary>Normal: salir a la izquierda. Ranked: los medios puntos en su lugar; no se puede salir.</summary>
+        private void SetUpTopBar()
+        {
+            if (exitButton != null) exitButton.gameObject.SetActive(!_isRanked);
+            if (halfPointsText != null)
+            {
+                halfPointsText.gameObject.SetActive(_isRanked);
+                halfPointsText.text = RankedRules.Marks(0);
+            }
         }
 
         private void OnDestroy()
@@ -164,10 +183,12 @@ namespace PeliCode.MiniGame
 
             SetFeedback(string.Empty, UITheme.Text);
             progressText.text = _isRanked
-                ? $"{_scoreManager.CorrectAnswers}"
+                ? Points.Format(_scoreManager.Points)
                 : $"{_poolIndex + 1} / {_pool.Count}";
 
-            QuestionData question = _isRanked ? _rankedPicker.Next(_scoreManager.CorrectAnswers) : _pool[_poolIndex];
+            QuestionData question = _isRanked
+                ? _rankedPicker.Next(_scoreManager.CorrectAnswers + _scoreManager.PartialAnswers)
+                : _pool[_poolIndex];
             _currentQuestion = question;
             _activeView = GetViewFor(question.type);
 
@@ -200,16 +221,16 @@ namespace PeliCode.MiniGame
         private void OnTimerExpired()
         {
             // Sin respuesta a tiempo = error, en ambos modos.
-            HandleAnswer(false, timedOut: true);
+            HandleAnswer(AnswerResult.Wrong, timedOut: true);
         }
 
-        private void OnQuestionAnswered(bool correct)
+        private void OnQuestionAnswered(AnswerResult result)
         {
             timer.StopTimer();
-            HandleAnswer(correct);
+            HandleAnswer(result);
         }
 
-        private void HandleAnswer(bool correct, bool timedOut = false)
+        private void HandleAnswer(AnswerResult answered, bool timedOut = false)
         {
             if (_finished || _activeView == null) return;
 
@@ -219,21 +240,50 @@ namespace PeliCode.MiniGame
             view.Clear();
             _activeView = null;
 
-            _scoreManager.RegisterAnswer(correct);
-            SetFeedback(correct
-                    ? Loc.Get("game.correct")
-                    : MistakeFeedback(timedOut, view.RevealAnswer(), question.ExplanationFor(Loc.Current)),
-                correct ? UITheme.Success : UITheme.Error);
+            // En ranked, un casi correcto con los tres medios puntos ya usados cuenta como error.
+            var result = _isRanked ? RankedRules.Apply(answered, _halfPointsUsed) : answered;
+            if (_isRanked && result == AnswerResult.Partial) _halfPointsUsed++;
+            _scoreManager.RegisterAnswer(result);
+
+            string revealed = result == AnswerResult.Correct ? null : view.RevealAnswer();
+            _reviews.Add(new QuestionReview
+            {
+                question = question,
+                result = result,
+                timedOut = timedOut,
+                playerAnswer = view.PlayerAnswer,
+                correctAnswer = view.CorrectAnswer
+            });
+
+            string explanation = question.ExplanationFor(Loc.Current);
+            switch (result)
+            {
+                case AnswerResult.Correct:
+                    SetFeedback(Loc.Get("game.correct"), UITheme.Success);
+                    break;
+                case AnswerResult.Partial:
+                    SetFeedback(PartialFeedback(revealed, explanation), UITheme.Warning);
+                    break;
+                default:
+                    SetFeedback(MistakeFeedback(timedOut, revealed, explanation), UITheme.Error);
+                    break;
+            }
             var audio = AudioManager.Instance;
             if (audio != null)
             {
-                if (correct) audio.PlayCorrect();
-                else audio.PlayWrong();
+                if (result == AnswerResult.Wrong) audio.PlayWrong();
+                else audio.PlayCorrect();
+            }
+
+            if (_isRanked)
+            {
+                if (halfPointsText != null) halfPointsText.text = RankedRules.Marks(_halfPointsUsed);
+                progressText.text = Points.Format(_scoreManager.Points);
             }
 
             _poolIndex++;
 
-            if (!correct && _isRanked)
+            if (_isRanked && RankedRules.EndsTheGame(result))
             {
                 // En ranked, un fallo termina la partida (despues de ver la respuesta correcta).
                 Invoke(nameof(EndRankedGame), view.MistakeDelaySeconds);
@@ -241,8 +291,19 @@ namespace PeliCode.MiniGame
             else
             {
                 // En modo normal, un fallo solo pasa a la siguiente pregunta.
-                Invoke(nameof(ShowNextQuestion), correct ? NextQuestionDelay : view.MistakeDelaySeconds);
+                Invoke(nameof(ShowNextQuestion), result == AnswerResult.Correct ? NextQuestionDelay : view.MistakeDelaySeconds);
             }
+        }
+
+        /// <summary>"¡Casi! Medio punto. La respuesta exacta era: Debug.Log" y la explicacion.</summary>
+        public static string PartialFeedback(string revealedAnswer, string explanation)
+        {
+            string text = Loc.Get("game.partial");
+            if (!string.IsNullOrWhiteSpace(revealedAnswer))
+                text += " " + Loc.Format("game.exactAnswerWas", CodeText.Plain(revealedAnswer));
+            if (!string.IsNullOrWhiteSpace(explanation))
+                text += "\n" + CodeText.Plain(explanation);
+            return text;
         }
 
         /// <summary>"Incorrecto. La respuesta era: int" y, si la pregunta la trae, la explicacion.</summary>
@@ -273,13 +334,12 @@ namespace PeliCode.MiniGame
         {
             if (!BeginEnd()) return;
 
-            resultsText.text =
-                Loc.Format("game.normalHeader",
-                    Loc.Get("category." + MiniGameSessionData.Category),
-                    Loc.Get("difficulty." + MiniGameSessionData.Difficulty)) +
-                "\n\n" +
-                Loc.Format("game.result",
-                    _scoreManager.CorrectAnswers, _scoreManager.TotalAnswered, _scoreManager.GetPercentage());
+            ShowResultsHeader(Loc.Format("game.normalHeader",
+                Loc.Get("category." + MiniGameSessionData.Category),
+                Loc.Get("difficulty." + MiniGameSessionData.Difficulty)));
+            resultsText.text = Loc.Format("game.result",
+                Points.Format(_scoreManager.Points), _scoreManager.TotalAnswered, _scoreManager.GetPercentage());
+            if (reviewList != null) reviewList.Show(_reviews); // todas las preguntas de la tanda
 
             var profile = AuthManager.Instance.CurrentProfile;
             if (profile == null) return; // escena abierta sin iniciar sesion (solo en el editor)
@@ -289,7 +349,8 @@ namespace PeliCode.MiniGame
                 MiniGameSessionData.Category,
                 MiniGameSessionData.Difficulty,
                 _scoreManager.CorrectAnswers,
-                _scoreManager.TotalAnswered);
+                _scoreManager.TotalAnswered,
+                _scoreManager.PartialAnswers);
 
             var record = BuildRecord(completed: true);
             await SaveAsync(async () =>
@@ -303,8 +364,12 @@ namespace PeliCode.MiniGame
         {
             if (!BeginEnd()) return;
 
-            int finalScore = _scoreManager.CorrectAnswers;
-            resultsText.text = Loc.Format("game.rankedResult", finalScore);
+            float finalScore = _scoreManager.Points;
+            ShowResultsHeader(Loc.Get("game.rankedHeader"));
+            resultsText.text = Loc.Format("game.rankedResult", Points.Format(finalScore));
+            // En ranked solo la ultima pregunta: la que termino la partida
+            if (reviewList != null && _reviews.Count > 0)
+                reviewList.Show(new[] { _reviews[_reviews.Count - 1] }, new[] { _reviews.Count });
 
             var profile = AuthManager.Instance.CurrentProfile;
             if (profile == null) return;
@@ -322,6 +387,12 @@ namespace PeliCode.MiniGame
                 await LeaderboardManager.Instance.SubmitScoreAsync(finalScore);
                 await CloudSaveManager.Instance.AppendGameRecordAsync(record);
             });
+        }
+
+        private void ShowResultsHeader(string text)
+        {
+            if (resultsHeaderText != null) resultsHeaderText.text = text;
+            else resultsText.text = text + "\n\n"; // escena sin el titulo aparte
         }
 
         private bool BeginEnd()
@@ -390,10 +461,10 @@ namespace PeliCode.MiniGame
             float seconds = _startedAt < 0f ? 0f : Time.realtimeSinceStartup - _startedAt;
             return _isRanked
                 ? GameRecord.Ranked(_scoreManager.CorrectAnswers, _scoreManager.TotalAnswered, seconds,
-                    completed, CloudSaveManager.PlayerNow)
+                    completed, CloudSaveManager.PlayerNow, _scoreManager.PartialAnswers)
                 : GameRecord.Normal(MiniGameSessionData.Category, MiniGameSessionData.Difficulty,
                     _scoreManager.CorrectAnswers, _scoreManager.TotalAnswered, _pool.Count, seconds,
-                    completed, CloudSaveManager.PlayerNow);
+                    completed, CloudSaveManager.PlayerNow, _scoreManager.PartialAnswers);
         }
 
         /// <summary>Otra partida igual (misma categoria y dificultad, o ranked).</summary>

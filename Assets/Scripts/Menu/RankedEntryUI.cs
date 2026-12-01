@@ -1,3 +1,4 @@
+using PeliCode.MiniGame;
 using PeliCode.UI;
 using TMPro;
 using UnityEngine;
@@ -15,10 +16,10 @@ namespace PeliCode.Menu
         [SerializeField] private TMP_Text scoreText;
         [SerializeField] private Image background;
 
-        public void SetData(int rank, string playerName, int score, bool isMe)
+        public void SetData(int rank, string playerName, double score, bool isMe)
         {
             playerNameText.text = $"{rank}.  {CodeText.Plain(playerName)}";
-            scoreText.text = score.ToString();
+            scoreText.text = Points.Format((float)score);
 
             Color text = isMe ? UITheme.TextOnAccent : UITheme.Text;
             playerNameText.color = text;

@@ -1,5 +1,4 @@
 using System;
-using PeliCode.Localization;
 using TMPro;
 using UnityEngine;
 
@@ -55,11 +54,14 @@ namespace PeliCode.MiniGame
             UpdateText();
         }
 
+        public int SecondsPerQuestion => secondsPerQuestion;
+
+        /// <summary>Solo el numero de segundos que quedan, redondeado hacia arriba: "60", "42", "0".</summary>
+        public static string Label(float remaining) => Mathf.CeilToInt(Mathf.Max(0f, remaining)).ToString();
+
         private void UpdateText()
         {
-            if (timerText != null)
-                // "Tiempo: 42": la etiqueta no se pierde al actualizar el numero.
-                timerText.text = Loc.Format("game.time", Mathf.CeilToInt(_remaining));
+            if (timerText != null) timerText.text = Label(_remaining);
         }
     }
 }

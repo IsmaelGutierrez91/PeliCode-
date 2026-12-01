@@ -20,11 +20,10 @@ namespace PeliCode.Tests
         }
 
         [Test]
-        public void StatShowsTheNameAndABigCenteredPercentageBelow()
+        public void StatShowsTheDifficultyAndABigPercentageBelow()
         {
-            string text = ProfilePanelUI.FormatStat("Condicionales", 66.6f);
-            StringAssert.StartsWith("Condicionales:\n", text);
-            StringAssert.Contains("<align=center>", text);
+            string text = ProfilePanelUI.FormatCell("Medio", 66.6f);
+            StringAssert.StartsWith("Medio\n", text);
             StringAssert.Contains("<b>67%</b>", text);
         }
 

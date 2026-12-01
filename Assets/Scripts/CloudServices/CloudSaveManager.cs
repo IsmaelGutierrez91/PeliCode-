@@ -98,10 +98,11 @@ namespace PeliCode.CloudServices
             MiniGameCategory category,
             Difficulty difficulty,
             int correctAnswers,
-            int totalQuestions)
+            int totalQuestions,
+            int partialAnswers = 0)
         {
             ProfileRules.RegisterNormalGameResult(
-                profile, category, difficulty, correctAnswers, totalQuestions, PlayerNow);
+                profile, category, difficulty, correctAnswers, totalQuestions, PlayerNow, partialAnswers);
         }
     }
 }

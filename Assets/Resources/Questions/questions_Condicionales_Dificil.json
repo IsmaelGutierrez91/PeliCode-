@@ -1,1709 +1,821 @@
 {
   "questions": [
     {
-      "id": "cond-dificil-1",
+      "id": "cond-dificil-01",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int x = 15;  string r = x > 10 ? (x > 20 ? \"A\" : \"B\") : \"C\";  Console.WriteLine(r);",
-      "questionTextEn": "What does it print?  int x = 15;  string r = x > 10 ? (x > 20 ? \"A\" : \"B\") : \"C\";  Console.WriteLine(r);",
-      "correctAnswer": "B",
+      "questionText": "¿Qué muestra Debug.Log?  int salud = 50;  int escudo = 0;  if (salud > 60 && escudo > 0 || salud > 40) salud += 10;  Debug.Log(salud);",
+      "questionTextEn": "What does Debug.Log show?  int salud = 50;  int escudo = 0;  if (salud > 60 && escudo > 0 || salud > 40) salud += 10;  Debug.Log(salud);",
+      "correctAnswer": "60",
       "incorrectAnswerPool": [
-        "A",
-        "C",
-        "AB"
-      ]
+        "50",
+        "40",
+        "70",
+        "10"
+      ],
+      "explanation": "&& se evalúa antes que ||: (false && false) || true da true, así que salud sube a 60.",
+      "explanationEn": "&& is evaluated before ||: (false && false) || true gives true, so salud goes up to 60."
     },
     {
-      "id": "cond-dificil-2",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene ok?  bool ok = !(3 > 2) || (5 == 5 && 2 > 4);",
-      "questionTextEn": "What is the value of ok?  bool ok = !(3 > 2) || (5 == 5 && 2 > 4);",
-      "correctAnswer": "false",
-      "incorrectAnswerPool": [
-        "true",
-        "null",
-        "0"
-      ]
-    },
-    {
-      "id": "cond-dificil-3",
+      "id": "cond-dificil-02",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "CompletarCodigo",
-      "questionText": "Completa el operador ternario.",
-      "questionTextEn": "Fill in the ternary operator.",
-      "codeTemplate": "string estado = edad >= 18 ____ \"adulto\" : \"menor\";",
-      "expectedAnswer": "?"
+      "questionText": "Completa: el cofre se abre con llave o con nivel 10 o más, y además sin enemigos cerca.",
+      "questionTextEn": "Fill it in: the chest opens with the key or with level 10 or more, and also with no enemies nearby.",
+      "codeTemplate": "bool tieneLlave = false;\nint nivel = 12;\nint enemigosCerca = 0;\nif ((tieneLlave || nivel >= 10) && ____)\n{\n    Debug.Log(\"Cofre abierto\");\n}",
+      "expectedAnswer": "enemigosCerca == 0",
+      "alternativeAnswers": [
+        "enemigosCerca <= 0",
+        "enemigosCerca < 1",
+        "0 == enemigosCerca"
+      ],
+      "explanation": "Los paréntesis resuelven primero el ||; luego && exige además que no haya enemigos: enemigosCerca == 0.",
+      "explanationEn": "The parentheses solve the || first; then && also requires no enemies: enemigosCerca == 0."
     },
     {
-      "id": "cond-dificil-4",
+      "id": "cond-dificil-03",
+      "category": "Condicionales",
+      "difficulty": "Dificil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int vidas = 1;  if (vidas == 1) vidas = 0;  if (vidas == 0) vidas = 3;  Debug.Log(vidas);",
+      "questionTextEn": "What does Debug.Log show?  int vidas = 1;  if (vidas == 1) vidas = 0;  if (vidas == 0) vidas = 3;  Debug.Log(vidas);",
+      "correctAnswer": "3",
+      "incorrectAnswerPool": [
+        "0",
+        "1",
+        "4",
+        "2"
+      ],
+      "explanation": "Son dos if separados: el primero deja vidas en 0, y el segundo ve ese 0 y lo cambia a 3.",
+      "explanationEn": "They are two separate ifs: the first sets vidas to 0, and the second sees that 0 and changes it to 3."
+    },
+    {
+      "id": "cond-dificil-04",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "ArrastrarCodigo",
-      "questionText": "Ordena para clasificar una temperatura.",
-      "questionTextEn": "Put the lines in order to classify a temperature.",
+      "questionText": "Ordena: compra solo si alcanza el dinero y hay espacio; luego muestra lo que te queda.",
+      "questionTextEn": "Order it: buy only if there is enough money and space; then show what you have left.",
       "codeBlocks": [
-        "if (t < 10)",
-        "    Console.WriteLine(\"Frío\");",
-        "else if (t < 25)",
-        "    Console.WriteLine(\"Templado\");",
-        "else",
-        "    Console.WriteLine(\"Calor\");"
+        "    Debug.Log(\"Compraste. Te quedan \" + monedas);",
+        "int monedas = 120;",
+        "{",
+        "bool tieneEspacio = true;",
+        "    monedas -= precio;",
+        "if (monedas >= precio && tieneEspacio)",
+        "}",
+        "int precio = 100;"
       ],
       "correctOrder": [
-        0,
         1,
-        2,
+        7,
         3,
+        5,
+        2,
         4,
-        5
-      ]
+        0,
+        6
+      ],
+      "interchangeableGroups": [
+        [
+          1,
+          7,
+          3
+        ]
+      ],
+      "explanation": "Las tres variables van antes del if (en cualquier orden); dentro, primero se paga y luego se muestra el saldo.",
+      "explanationEn": "The three variables go before the if (in any order); inside, you pay first and then show the balance."
     },
     {
-      "id": "cond-dificil-5",
+      "id": "cond-dificil-05",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "DetectarError",
-      "questionText": "Con nota 11 o más debe mostrar \"Aprobado\". ¿Qué bloque tiene un error de lógica?",
-      "questionTextEn": "It should print \"Aprobado\" (passed) for a grade of 11 or more. Which block has a logic error?",
+      "questionText": "¿Cuál no compila?\nint puntaje = 120;",
+      "questionTextEn": "Which one does not compile?\nint puntaje = 120;",
       "codeSnippetsOptions": [
-        "if (nota >= 11) Console.WriteLine(\"Aprobado\");",
-        "if (nota > 10) Console.WriteLine(\"Aprobado\");",
-        "if (nota < 11) Console.WriteLine(\"Aprobado\");",
-        "if (!(nota < 11)) Console.WriteLine(\"Aprobado\");"
+        "if (puntaje > 100) { int bonus = 50; } Debug.Log(bonus);",
+        "int bonus = 0; if (puntaje > 100) bonus = 50; Debug.Log(bonus);",
+        "if (puntaje > 100) { int extra = 5; Debug.Log(extra); }",
+        "bool alto = puntaje > 100; if (alto) Debug.Log(\"Alto\");"
       ],
-      "buggyIndex": 2
+      "buggyIndex": 0,
+      "explanation": "bonus se declaró dentro de las llaves del if y deja de existir al cerrarlas; por eso Debug.Log no la encuentra.",
+      "explanationEn": "bonus was declared inside the if braces and stops existing when they close; that is why Debug.Log cannot find it."
     },
     {
-      "id": "cond-dificil-6",
+      "id": "cond-dificil-06",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = 3;  if (a > 1) if (a > 5) Console.WriteLine(\"X\"); else Console.WriteLine(\"Y\");",
-      "questionTextEn": "What does it print?  int a = 3;  if (a > 1) if (a > 5) Console.WriteLine(\"X\"); else Console.WriteLine(\"Y\");",
-      "correctAnswer": "Y",
+      "questionText": "¿Qué muestra Debug.Log?  int nivel = 2;  if (nivel >= 2) nivel = 5;  else if (nivel >= 5) nivel = 9;  Debug.Log(nivel);",
+      "questionTextEn": "What does Debug.Log show?  int nivel = 2;  if (nivel >= 2) nivel = 5;  else if (nivel >= 5) nivel = 9;  Debug.Log(nivel);",
+      "correctAnswer": "5",
       "incorrectAnswerPool": [
-        "X",
-        "XY",
-        "Nada"
-      ],
-      "correctAnswerEn": "Y",
-      "incorrectAnswerPoolEn": [
-        "X",
-        "XY",
-        "Nothing"
-      ]
-    },
-    {
-      "id": "cond-dificil-7",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cuántas veces se llama a f() en  if (false && f())?",
-      "questionTextEn": "How many times is f() called in  if (false && f())?",
-      "correctAnswer": "0",
-      "incorrectAnswerPool": [
-        "1",
+        "9",
         "2",
-        "3"
-      ]
+        "7",
+        "14"
+      ],
+      "explanation": "En una cadena solo se ejecuta la primera rama true; el else if ni se revisa, aunque nivel ya valga 5.",
+      "explanationEn": "In a chain only the first true branch runs; the else if is not even checked, even though nivel is now 5."
     },
     {
-      "id": "cond-dificil-8",
+      "id": "cond-dificil-07",
+      "category": "Condicionales",
+      "difficulty": "Dificil",
+      "type": "CompletarCodigo",
+      "questionText": "Completa sin usar !: la condición debe equivaler a !(vidas > 0 && tiempo > 0).",
+      "questionTextEn": "Fill it in without using !: the condition must be equivalent to !(vidas > 0 && tiempo > 0).",
+      "codeTemplate": "int vidas = 2;\nint tiempo = 0;\nif (vidas <= 0 ____ tiempo <= 0)\n{\n    Debug.Log(\"Juego terminado\");\n}",
+      "expectedAnswer": "||",
+      "explanation": "Negar un && lo convierte en ||: no (con vidas y con tiempo) es lo mismo que (sin vidas o sin tiempo).",
+      "explanationEn": "Negating an && turns it into ||: not (lives and time) is the same as (no lives or no time)."
+    },
+    {
+      "id": "cond-dificil-08",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene r?  int n = 7;  string r = n % 2 == 0 ? \"par\" : n > 5 ? \"impar grande\" : \"impar\";",
-      "questionTextEn": "What is the value of r?  int n = 7;  string r = n % 2 == 0 ? \"par\" : n > 5 ? \"impar grande\" : \"impar\";",
-      "correctAnswer": "impar grande",
+      "questionText": "¿Qué muestra Debug.Log?  int vidas = 3;  int puntos = 0;  if (vidas == 0) vidas = 3;  puntos = 100;  Debug.Log(puntos);",
+      "questionTextEn": "What does Debug.Log show?  int vidas = 3;  int puntos = 0;  if (vidas == 0) vidas = 3;  puntos = 100;  Debug.Log(puntos);",
+      "correctAnswer": "100",
       "incorrectAnswerPool": [
-        "par",
-        "impar",
-        "par grande"
-      ]
+        "0",
+        "3",
+        "103",
+        "Error de compilación"
+      ],
+      "correctAnswerEn": "100",
+      "incorrectAnswerPoolEn": [
+        "0",
+        "3",
+        "103",
+        "Compile error"
+      ],
+      "explanation": "Sin llaves el if controla solo vidas = 3; puntos = 100 es otra instrucción que siempre se ejecuta.",
+      "explanationEn": "Without braces the if controls only vidas = 3; puntos = 100 is another statement that always runs."
     },
     {
-      "id": "cond-dificil-9",
+      "id": "cond-dificil-09",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué condición equivale a !(a && b)?",
-      "questionTextEn": "Which condition is equivalent to !(a && b)?",
-      "correctAnswer": "!a || !b",
-      "incorrectAnswerPool": [
-        "!a && !b",
-        "a || b",
-        "!a && b",
-        "a && !b"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena: el crítico duplica el daño, se resta a la salud y se muestra el resultado.\nint salud = 100; int dano = 40; bool critico = true;",
+      "questionTextEn": "Order it: a crit doubles the damage, then it is subtracted from health and shown.\nint salud = 100; int dano = 40; bool critico = true;",
+      "codeBlocks": [
+        "salud -= dano;",
+        "    Debug.Log(\"Salud: \" + salud);",
+        "if (salud <= 0)",
+        "    dano = dano * 2;",
+        "else",
+        "if (critico)",
+        "    Debug.Log(\"Derrotado\");"
+      ],
+      "correctOrder": [
+        5,
+        3,
+        0,
+        2,
+        6,
+        4,
+        1
+      ],
+      "explanation": "El daño se duplica antes de restarlo (40 * 2 = 80) y la salud se revisa después de restar: 100 - 80 = 20.",
+      "explanationEn": "The damage is doubled before subtracting it (40 * 2 = 80) and health is checked after subtracting: 100 - 80 = 20."
     },
     {
       "id": "cond-dificil-10",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string s = null;  if (s != null && s.Length > 0) Console.WriteLine(\"lleno\"); else Console.WriteLine(\"vacío\");",
-      "questionTextEn": "What does it print?  string s = null;  if (s != null && s.Length > 0) Console.WriteLine(\"lleno\"); else Console.WriteLine(\"vacío\");",
-      "correctAnswer": "vacío",
-      "incorrectAnswerPool": [
-        "lleno",
-        "null",
-        "llenovacío"
-      ]
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila?\nint nivel = 3;",
+      "questionTextEn": "Which one does not compile?\nint nivel = 3;",
+      "codeSnippetsOptions": [
+        "string zona = \"Mar\"; if (nivel > 2) zona = \"Cueva\"; Debug.Log(zona);",
+        "if (nivel > 2) { string zona = \"Cueva\"; Debug.Log(zona); }",
+        "string zona; if (nivel > 2) zona = \"Cueva\"; Debug.Log(zona);",
+        "string zona; if (nivel > 2) zona = \"Cueva\"; else zona = \"Mar\";"
+      ],
+      "buggyIndex": 2,
+      "explanation": "Si el if fuera false, zona quedaría sin valor; C# no deja usar una variable que podría no tener un valor asignado.",
+      "explanationEn": "If the if were false, zona would have no value; C# does not let you use a variable that might not be assigned."
     },
     {
       "id": "cond-dificil-11",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para que solo entre si se cumplen las dos condiciones.",
-      "questionTextEn": "Fill in the blank so it only enters when both conditions are true.",
-      "codeTemplate": "if (edad >= 18 ____ tieneEntrada)\n{\n    Console.WriteLine(\"Puede pasar\");\n}",
-      "expectedAnswer": "&&"
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int dano = 10;  if (dano > 5) { dano += 10; if (dano > 25) dano = 0; }  Debug.Log(dano);",
+      "questionTextEn": "What does Debug.Log show?  int dano = 10;  if (dano > 5) { dano += 10; if (dano > 25) dano = 0; }  Debug.Log(dano);",
+      "correctAnswer": "20",
+      "incorrectAnswerPool": [
+        "0",
+        "10",
+        "25",
+        "30"
+      ],
+      "explanation": "Entra al primer if y dano pasa a 20; el if interno revisa 20 > 25, que es false, así que queda en 20.",
+      "explanationEn": "It enters the first if and dano becomes 20; the inner if checks 20 > 25, which is false, so it stays at 20."
     },
     {
       "id": "cond-dificil-12",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "CompletarCodigo",
-      "questionText": "Completa con el operador que usa el valor de la derecha si el de la izquierda es null.",
-      "questionTextEn": "Fill in the operator that uses the right value when the left one is null.",
-      "codeTemplate": "string nombre = apodo ____ \"Invitado\";",
-      "expectedAnswer": "??"
+      "questionText": "Completa: al curarte gastas una poción. El comentario muestra el resultado esperado.",
+      "questionTextEn": "Fill it in: healing uses up one potion. The comment shows the expected result.",
+      "codeTemplate": "int salud = 40;\nint pociones = 2;\nif (salud < 50 && pociones > 0)\n{\n    salud += 30;\n    ____;\n}\nDebug.Log(salud + \" / \" + pociones);   // 70 / 1",
+      "expectedAnswer": "pociones--",
+      "alternativeAnswers": [
+        "pociones -= 1",
+        "pociones = pociones - 1",
+        "--pociones"
+      ],
+      "explanation": "Para gastar una poción hay que restar 1 a pociones; va dentro del if porque solo pasa cuando te curas.",
+      "explanationEn": "To use up a potion you subtract 1 from pociones; it goes inside the if because it only happens when you heal."
     },
     {
       "id": "cond-dificil-13",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para validar una contraseña.",
-      "questionTextEn": "Put the lines in order to validate a password.",
-      "codeBlocks": [
-        "if (clave.Length < 8)",
-        "    Console.WriteLine(\"Muy corta\");",
-        "else if (!clave.Any(char.IsDigit))",
-        "    Console.WriteLine(\"Falta un número\");",
-        "else",
-        "    Console.WriteLine(\"Aceptada\");"
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué se muestra?  int vidas = 0;  bool pausa = false;  if (!(vidas > 0 && !pausa)) Debug.Log(\"Detenido\"); else Debug.Log(\"Jugando\");",
+      "questionTextEn": "What is shown?  int vidas = 0;  bool pausa = false;  if (!(vidas > 0 && !pausa)) Debug.Log(\"Detenido\"); else Debug.Log(\"Jugando\");",
+      "correctAnswer": "Detenido",
+      "incorrectAnswerPool": [
+        "Jugando",
+        "Los dos mensajes",
+        "(no muestra nada)",
+        "Error de compilación"
       ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
+      "correctAnswerEn": "Detenido",
+      "incorrectAnswerPoolEn": [
+        "Jugando",
+        "Both messages",
+        "(nothing is shown)",
+        "Compile error"
+      ],
+      "explanation": "Dentro del paréntesis vidas > 0 es false, así que el && da false; el ! de afuera lo vuelve true.",
+      "explanationEn": "Inside the parentheses vidas > 0 is false, so the && gives false; the outer ! turns it into true."
     },
     {
       "id": "cond-dificil-14",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "ArrastrarCodigo",
-      "questionText": "Ordena para aplicar un descuento si la compra supera 100.",
-      "questionTextEn": "Put the lines in order to apply a discount when the purchase is over 100.",
+      "questionText": "Ordena el if anidado: si estás vivo, disparas si hay balas o recargas si no.\nint vidas = 2; int balas = 0;",
+      "questionTextEn": "Order the nested if: if you are alive, shoot if there are bullets or reload if not.\nint vidas = 2; int balas = 0;",
       "codeBlocks": [
-        "double total = 120;",
-        "if (total > 100)",
-        "    total *= 0.9;",
-        "Console.WriteLine(total);"
+        "    if (balas > 0)",
+        "if (vidas > 0)",
+        "    else",
+        "{",
+        "}",
+        "        Debug.Log(\"Disparas\");",
+        "        Debug.Log(\"Recargando\");"
       ],
       "correctOrder": [
-        0,
         1,
+        3,
+        0,
+        5,
         2,
-        3
-      ]
+        6,
+        4
+      ],
+      "explanation": "El if/else de las balas va completo dentro de las llaves del if de vidas; la sangría muestra qué pertenece a qué.",
+      "explanationEn": "The bullets if/else goes entirely inside the braces of the lives if; the indentation shows what belongs to what."
     },
     {
       "id": "cond-dificil-15",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "DetectarError",
-      "questionText": "¿Qué bloque no compila?",
-      "questionTextEn": "Which block does not compile?",
+      "questionText": "¿Cuál NO muestra \"Peligro\"?\nint salud = 40; bool escudo = false;",
+      "questionTextEn": "Which one does NOT show \"Peligro\"?\nint salud = 40; bool escudo = false;",
       "codeSnippetsOptions": [
-        "if (x > 0) y = 1; else y = 2;",
-        "y = x > 0 ? 1 : 2;",
-        "if (x > 0) { y = 1; } else { y = 2; }",
-        "if x > 0 { y = 1; }"
+        "if (salud < 50 && !escudo) Debug.Log(\"Peligro\");",
+        "if (!(salud < 50 && !escudo)) Debug.Log(\"Peligro\");",
+        "if (!escudo && salud < 50) Debug.Log(\"Peligro\");",
+        "if (!(salud >= 50 || escudo)) Debug.Log(\"Peligro\");"
       ],
-      "buggyIndex": 3
+      "buggyIndex": 1,
+      "explanation": "salud < 50 && !escudo es true y el ! de afuera lo vuelve false. La última opción es la misma idea escrita con ||.",
+      "explanationEn": "salud < 50 && !escudo is true and the outer ! makes it false. The last option is the same idea written with ||."
     },
     {
       "id": "cond-dificil-16",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué es la evaluación en cortocircuito?",
-      "questionTextEn": "What is short-circuit evaluation?",
-      "correctAnswer": "Dejar de evaluar el resto de la expresión cuando el resultado ya está decidido",
+      "questionText": "¿Qué muestra Debug.Log?  int balas = 17;  int cargadores = balas / 5;  if (balas % 5 > 0) cargadores++;  Debug.Log(cargadores);",
+      "questionTextEn": "What does Debug.Log show?  int balas = 17;  int cargadores = balas / 5;  if (balas % 5 > 0) cargadores++;  Debug.Log(cargadores);",
+      "correctAnswer": "4",
       "incorrectAnswerPool": [
-        "Evaluar siempre todas las partes de izquierda a derecha",
-        "Evaluar primero la parte con mayor número",
-        "Convertir la condición en un entero",
-        "Saltarse el if cuando hay un error"
+        "3",
+        "2",
+        "5",
+        "17"
       ],
-      "correctAnswerEn": "Stopping the evaluation of the rest of the expression once the result is already decided",
-      "incorrectAnswerPoolEn": [
-        "Always evaluating every part from left to right",
-        "Evaluating the part with the biggest number first",
-        "Converting the condition into an integer",
-        "Skipping the if when there is an error"
-      ],
-      "explanation": "Con && basta un false y con || basta un true para conocer el resultado.",
-      "explanationEn": "With && one false is enough, and with || one true is enough to know the result."
+      "explanation": "17 / 5 da 3 por la división entera; sobran 2 balas (17 % 5), así que se suma un cargador más: 4.",
+      "explanationEn": "17 / 5 gives 3 because of integer division; 2 bullets are left over (17 % 5), so one more magazine is added: 4."
     },
     {
       "id": "cond-dificil-17",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué diferencia hay entre & y && cuando los operandos son bool?",
-      "questionTextEn": "What is the difference between & and && when the operands are bool?",
-      "correctAnswer": "& evalúa siempre los dos lados y && puede saltarse el derecho",
-      "incorrectAnswerPool": [
-        "& compara números y && compara textos",
-        "No hay ninguna diferencia",
-        "& es \"o\" y && es \"y\"",
-        "&& evalúa siempre los dos lados y & puede saltarse el derecho"
+      "type": "CompletarCodigo",
+      "questionText": "Completa lo que falta: sin mapa, el jugador termina en la Cueva (mira el comentario).",
+      "questionTextEn": "Fill in what is missing: without a map, the player ends up in the Cueva (see the comment).",
+      "codeTemplate": "int nivel = 8;\nbool tieneMapa = false;\nstring zona = \"Bosque\";\nif (nivel >= 5)\n{\n    if (tieneMapa)\n        zona = \"Castillo\";\n    ____\n        zona = \"Cueva\";\n}\nDebug.Log(zona);   // Cueva",
+      "expectedAnswer": "else",
+      "alternativeAnswers": [
+        "if (!tieneMapa)",
+        "if (tieneMapa == false)"
       ],
-      "correctAnswerEn": "& always evaluates both sides and && may skip the right one",
-      "incorrectAnswerPoolEn": [
-        "& compares numbers and && compares strings",
-        "There is no difference",
-        "& is \"or\" and && is \"and\"",
-        "&& always evaluates both sides and & may skip the right one"
-      ]
+      "explanation": "El else interno pertenece al if (tieneMapa) y se ejecuta cuando no hay mapa; ambos están dentro del if del nivel.",
+      "explanationEn": "The inner else belongs to if (tieneMapa) and runs when there is no map; both are inside the level if."
     },
     {
       "id": "cond-dificil-18",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué devuelve el operador ^ con dos valores bool?",
-      "questionTextEn": "What does the ^ operator return with two bool values?",
-      "correctAnswer": "true solo si exactamente uno de los dos es true",
+      "questionText": "¿Qué muestra Debug.Log?  int premio = 0;  int pts = 95;  if (pts >= 50) premio = 10; else if (pts >= 90) premio = 50;  Debug.Log(premio);",
+      "questionTextEn": "What does Debug.Log show?  int premio = 0;  int pts = 95;  if (pts >= 50) premio = 10; else if (pts >= 90) premio = 50;  Debug.Log(premio);",
+      "correctAnswer": "10",
       "incorrectAnswerPool": [
-        "true solo si los dos son true",
-        "true si al menos uno es true",
-        "true solo si los dos son false",
-        "Eleva el primero al segundo"
+        "50",
+        "60",
+        "0",
+        "95"
       ],
-      "correctAnswerEn": "true only if exactly one of the two is true",
-      "incorrectAnswerPoolEn": [
-        "true only if both are true",
-        "true if at least one is true",
-        "true only if both are false",
-        "Raises the first to the power of the second"
-      ],
-      "explanation": "^ es la \"o exclusiva\" (XOR).",
-      "explanationEn": "^ is the exclusive \"or\" (XOR)."
+      "explanation": "95 >= 50 ya es true, así que premio es 10 y el else if no se revisa: la condición de 90 nunca llega a usarse.",
+      "explanationEn": "95 >= 50 is already true, so premio is 10 and the else if is not checked: the 90 condition is never used."
     },
     {
       "id": "cond-dificil-19",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué resultado tiene a ?? b?",
-      "questionTextEn": "What is the result of a ?? b?",
-      "correctAnswer": "a si a no es null; si es null, b",
-      "incorrectAnswerPool": [
-        "b si b no es null; si es null, a",
-        "Siempre true o false",
-        "La suma de a y b",
-        "a si a es null; si no, b"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena: múltiplo de 5 pero no de 10 suma 50; múltiplo de 10 suma 100; si no, 10.\nint nivel = 15; int puntos = 0;",
+      "questionTextEn": "Order it: multiple of 5 but not of 10 adds 50; multiple of 10 adds 100; else 10.\nint nivel = 15; int puntos = 0;",
+      "codeBlocks": [
+        "    puntos += 10;",
+        "    puntos += 50;",
+        "if (nivel % 5 == 0 && nivel % 10 != 0)",
+        "    puntos += 100;",
+        "else if (nivel % 10 == 0)",
+        "else",
+        "Debug.Log(puntos);"
       ],
-      "correctAnswerEn": "a if a is not null; if it is null, b",
-      "incorrectAnswerPoolEn": [
-        "b if b is not null; if it is null, a",
-        "Always true or false",
-        "The sum of a and b",
-        "a if a is null; otherwise b"
-      ]
+      "correctOrder": [
+        2,
+        1,
+        4,
+        3,
+        5,
+        0,
+        6
+      ],
+      "explanation": "Cada suma va bajo su condición; % 5 == 0 detecta múltiplos de 5 y % 10 != 0 descarta los de 10 (15 cumple ambas).",
+      "explanationEn": "Each addition goes under its condition; % 5 == 0 finds multiples of 5 and % 10 != 0 rules out those of 10."
     },
     {
       "id": "cond-dificil-20",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué hace x ??= 5 cuando x es int? y vale 3?",
-      "questionTextEn": "What does x ??= 5 do when x is an int? holding 3?",
-      "correctAnswer": "Nada: x sigue valiendo 3",
-      "incorrectAnswerPool": [
-        "Asigna 5 a x",
-        "Asigna null a x",
-        "Lanza una excepción",
-        "Suma 5 a x"
+      "type": "DetectarError",
+      "questionText": "¿Cuál NO muestra 2?\nint vidas = 2; int pociones = 0;",
+      "questionTextEn": "Which one does NOT show 2?\nint vidas = 2; int pociones = 0;",
+      "codeSnippetsOptions": [
+        "if (pociones > 0) { pociones--; vidas++; } Debug.Log(vidas);",
+        "if (pociones > 0) vidas++; Debug.Log(vidas);",
+        "if (pociones > 0) pociones--; vidas++; Debug.Log(vidas);",
+        "if (pociones == 0) Debug.Log(vidas);"
       ],
-      "correctAnswerEn": "Nothing: x still holds 3",
-      "incorrectAnswerPoolEn": [
-        "Assigns 5 to x",
-        "Assigns null to x",
-        "Throws an exception",
-        "Adds 5 to x"
-      ],
-      "explanation": "??= solo asigna cuando la variable es null.",
-      "explanationEn": "??= only assigns when the variable is null."
+      "buggyIndex": 2,
+      "explanation": "Sin llaves, el if solo controla pociones--; vidas++ queda fuera y se ejecuta siempre, así que muestra 3.",
+      "explanationEn": "Without braces, the if only controls pociones--; vidas++ is outside and always runs, so it shows 3."
     },
     {
       "id": "cond-dificil-21",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué hace el operador ?. en s?.Length?",
-      "questionTextEn": "What does the ?. operator do in s?.Length?",
-      "correctAnswer": "Accede a Length solo si s no es null; si es null, el resultado es null",
+      "questionText": "En la condición a && b, si a es false, ¿qué pasa con b?",
+      "questionTextEn": "In the condition a && b, if a is false, what happens to b?",
+      "correctAnswer": "No se evalúa",
       "incorrectAnswerPool": [
-        "Siempre lanza una excepción si s es null",
-        "Compara s con Length",
-        "Convierte s en un entero",
-        "Asigna null a s"
+        "Se evalúa igual",
+        "Se vuelve true",
+        "Da un error",
+        "Se evalúa antes que a"
       ],
-      "correctAnswerEn": "Accesses Length only if s is not null; if s is null, the result is null",
+      "correctAnswerEn": "It is not evaluated",
       "incorrectAnswerPoolEn": [
-        "Always throws an exception if s is null",
-        "Compares s with Length",
-        "Converts s into an integer",
-        "Assigns null to s"
-      ]
+        "It is evaluated anyway",
+        "It becomes true",
+        "It causes an error",
+        "It is evaluated before a"
+      ],
+      "explanation": "Si a es false, a && b ya es false sin importar b, así que C# no evalúa b (evaluación en cortocircuito).",
+      "explanationEn": "If a is false, a && b is already false no matter what b is, so C# does not evaluate b (short-circuit evaluation)."
     },
     {
       "id": "cond-dificil-22",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué expresión equivale a !(a || b) según De Morgan?",
-      "questionTextEn": "Which expression is equivalent to !(a || b) according to De Morgan?",
-      "correctAnswer": "!a && !b",
-      "incorrectAnswerPool": [
-        "!a || !b",
-        "a && b",
-        "!a || b",
-        "a && !b"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa: en el aire solo se permite el doble salto si todavía no se usó.",
+      "questionTextEn": "Fill it in: in the air the double jump is only allowed if it has not been used yet.",
+      "codeTemplate": "bool enSuelo = false;\nbool dobleSaltoUsado = false;\nint saltos = 0;\nif (enSuelo)\n    saltos = 1;\nelse if (____)\n{\n    saltos = 2;\n    dobleSaltoUsado = true;\n}\nDebug.Log(saltos);   // 2",
+      "expectedAnswer": "!dobleSaltoUsado",
+      "alternativeAnswers": [
+        "dobleSaltoUsado == false",
+        "dobleSaltoUsado != true"
+      ],
+      "explanation": "El else if solo se revisa en el aire (enSuelo es false); !dobleSaltoUsado da true si el doble salto aún no se gastó.",
+      "explanationEn": "The else if is only checked in the air (enSuelo is false); !dobleSaltoUsado is true if the double jump is unused."
     },
     {
       "id": "cond-dificil-23",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Por qué no es buena idea comparar dos double con == cuando vienen de cálculos?",
-      "questionTextEn": "Why is it a bad idea to compare two doubles with == when they come from calculations?",
-      "correctAnswer": "Por los errores de redondeo en la representación binaria",
+      "questionText": "¿Qué muestra Debug.Log?  string clave = \"Dragon\";  if (clave == \"dragon\") Debug.Log(\"Abre\"); else Debug.Log(\"Cerrado\");",
+      "questionTextEn": "What does Debug.Log show?  string clave = \"Dragon\";  if (clave == \"dragon\") Debug.Log(\"Abre\"); else Debug.Log(\"Cerrado\");",
+      "correctAnswer": "Cerrado",
       "incorrectAnswerPool": [
-        "Porque == no se puede usar con double",
-        "Porque double no admite decimales",
-        "Porque el compilador lo prohíbe",
-        "Porque == compara solo la parte entera"
+        "Abre",
+        "Los dos mensajes",
+        "(no muestra nada)",
+        "Error de compilación"
       ],
-      "correctAnswerEn": "Because of rounding errors in the binary representation",
+      "correctAnswerEn": "Cerrado",
       "incorrectAnswerPoolEn": [
-        "== cannot be used with double",
-        "double does not support decimals",
-        "The compiler forbids it",
-        "== only compares the integer part"
-      ]
+        "Abre",
+        "Both messages",
+        "(nothing is shown)",
+        "Compile error"
+      ],
+      "explanation": "== distingue mayúsculas de minúsculas: \"Dragon\" y \"dragon\" son textos distintos, así que va al else.",
+      "explanationEn": "== is case-sensitive: \"Dragon\" and \"dragon\" are different strings, so it goes to the else."
     },
     {
       "id": "cond-dificil-24",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cuál es el orden de precedencia de estos operadores, de mayor a menor?",
-      "questionTextEn": "What is the precedence order of these operators, from highest to lowest?",
-      "correctAnswer": "!, &&, ||",
-      "incorrectAnswerPool": [
-        "||, &&, !",
-        "&&, ||, !",
-        "!, ||, &&",
-        "Todos tienen la misma precedencia"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena: suma un golpe al combo; con 5 cobras combo * 10 y el combo se reinicia.\nint combo = 4; int puntos = 0;",
+      "questionTextEn": "Order it: add a hit to the combo; at 5 you earn combo * 10 and the combo resets.\nint combo = 4; int puntos = 0;",
+      "codeBlocks": [
+        "}",
+        "    combo = 0;",
+        "if (combo >= 5)",
+        "    puntos += combo * 10;",
+        "{",
+        "combo++;",
+        "Debug.Log(puntos + \" \" + combo);"
       ],
-      "correctAnswerEn": "!, &&, ||",
-      "incorrectAnswerPoolEn": [
-        "||, &&, !",
-        "&&, ||, !",
-        "!, ||, &&",
-        "All have the same precedence"
-      ]
+      "correctOrder": [
+        5,
+        2,
+        4,
+        3,
+        1,
+        0,
+        6
+      ],
+      "explanation": "Se cobra antes de reiniciar: si combo = 0 fuera primero, se sumaría 0 * 10. combo++ va antes del if para llegar a 5.",
+      "explanationEn": "You cash in before resetting: if combo = 0 came first, 0 * 10 would be added. combo++ goes before the if to reach 5."
     },
     {
       "id": "cond-dificil-25",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué comprueba la expresión s is not null?",
-      "questionTextEn": "What does the expression s is not null check?",
-      "correctAnswer": "Que s tiene un valor distinto de null",
-      "incorrectAnswerPool": [
-        "Que s es una cadena vacía",
-        "Que s es de tipo null",
-        "Que s vale cero",
-        "Nada, no compila"
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila?\nint oro = 50; int costo = 30;",
+      "questionTextEn": "Which one does not compile?\nint oro = 50; int costo = 30;",
+      "codeSnippetsOptions": [
+        "if (oro >= costo) oro -= costo; else Debug.Log(\"No\");",
+        "if (oro >= costo) oro -= costo; Debug.Log(\"Ok\"); else Debug.Log(\"No\");",
+        "if (oro < costo) Debug.Log(\"No\"); else { oro -= costo; }",
+        "if (oro < costo) Debug.Log(\"No\"); else oro -= costo;"
       ],
-      "correctAnswerEn": "That s holds a value other than null",
-      "incorrectAnswerPoolEn": [
-        "That s is an empty string",
-        "That s is of type null",
-        "That s is zero",
-        "Nothing, it does not compile"
-      ]
+      "buggyIndex": 1,
+      "explanation": "Sin llaves el if controla una sola línea; Debug.Log(\"Ok\") queda fuera y el else se queda sin su if. Faltan { }.",
+      "explanationEn": "Without braces the if controls a single line; Debug.Log(\"Ok\") is outside and the else is left without its if."
     },
     {
       "id": "cond-dificil-26",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué comprueba x is > 0 and < 10?",
-      "questionTextEn": "What does x is > 0 and < 10 check?",
-      "correctAnswer": "Que x es mayor que 0 y menor que 10",
+      "questionText": "¿Qué muestra Debug.Log?  int salud = 30;  salud -= 10;  if (salud < 25) salud += 15;  if (salud > 30) salud -= 20;  Debug.Log(salud);",
+      "questionTextEn": "What does Debug.Log show?  int salud = 30;  salud -= 10;  if (salud < 25) salud += 15;  if (salud > 30) salud -= 20;  Debug.Log(salud);",
+      "correctAnswer": "15",
       "incorrectAnswerPool": [
-        "Que x vale 0 o 10",
-        "Que x es mayor que 0 o menor que 10",
-        "Que x está fuera del rango 0 a 10",
-        "Asigna 0 a x"
+        "35",
+        "20",
+        "30",
+        "5"
       ],
-      "correctAnswerEn": "That x is greater than 0 and less than 10",
-      "incorrectAnswerPoolEn": [
-        "That x is 0 or 10",
-        "That x is greater than 0 or less than 10",
-        "That x is outside the range 0 to 10",
-        "Assigns 0 to x"
-      ]
+      "explanation": "30 - 10 = 20; como 20 < 25, sube a 35; luego 35 > 30, así que baja a 15.",
+      "explanationEn": "30 - 10 = 20; since 20 < 25, it goes up to 35; then 35 > 30, so it drops to 15."
     },
     {
       "id": "cond-dificil-27",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué tipo tiene el resultado de la expresión (true ? 1 : 2.5)?",
-      "questionTextEn": "What is the type of the result of the expression (true ? 1 : 2.5)?",
-      "correctAnswer": "double",
-      "incorrectAnswerPool": [
-        "int",
-        "float",
-        "decimal",
-        "object"
+      "type": "CompletarCodigo",
+      "questionText": "Completa la condición: si no lograste comprar, muestra cuánto te falta.",
+      "questionTextEn": "Fill in the condition: if you could not buy it, show how much you are missing.",
+      "codeTemplate": "int monedas = 30;\nint precio = 45;\nbool compro = false;\nif (monedas >= precio)\n{\n    monedas -= precio;\n    compro = true;\n}\nif (____)\n    Debug.Log(\"Te faltan \" + (precio - monedas));",
+      "expectedAnswer": "!compro",
+      "alternativeAnswers": [
+        "compro == false",
+        "compro != true"
       ],
-      "correctAnswerEn": "double",
-      "incorrectAnswerPoolEn": [
-        "int",
-        "float",
-        "decimal",
-        "object"
-      ],
-      "explanation": "Los dos resultados se unifican en el tipo común: el 1 se convierte a double.",
-      "explanationEn": "The two results are unified to the common type: 1 is converted to double."
+      "explanation": "compro solo pasa a true si se hizo la compra; !compro es true cuando no alcanzó el dinero (faltan 45 - 30 = 15).",
+      "explanationEn": "compro only becomes true if the purchase happened; !compro is true when money was short (45 - 30 = 15 missing)."
     },
     {
       "id": "cond-dificil-28",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "En un if sin llaves anidado con un solo else, ¿a qué if pertenece el else?",
-      "questionTextEn": "In a nested if without braces with a single else, which if does the else belong to?",
-      "correctAnswer": "Al if más cercano que aún no tiene else",
+      "questionText": "¿Qué muestra Debug.Log?  int vidas = 2;  bool fin = vidas == 0;  fin = !fin;  if (fin) vidas++;  Debug.Log(vidas);",
+      "questionTextEn": "What does Debug.Log show?  int vidas = 2;  bool fin = vidas == 0;  fin = !fin;  if (fin) vidas++;  Debug.Log(vidas);",
+      "correctAnswer": "3",
       "incorrectAnswerPool": [
-        "Al primer if de todos",
-        "Al que tenga la condición más larga",
-        "A todos los if a la vez",
-        "Depende de la sangría del código"
+        "2",
+        "1",
+        "0",
+        "True"
       ],
-      "correctAnswerEn": "The nearest if that does not yet have an else",
-      "incorrectAnswerPoolEn": [
-        "The very first if",
-        "The one with the longest condition",
-        "All ifs at once",
-        "It depends on the indentation of the code"
-      ],
-      "explanation": "La sangría es solo visual: el compilador asocia else con el if más cercano.",
-      "explanationEn": "Indentation is only visual: the compiler pairs else with the nearest if."
+      "explanation": "fin empieza en false (vidas no es 0); !fin lo cambia a true, así que vidas sube a 3.",
+      "explanationEn": "fin starts as false (vidas is not 0); !fin changes it to true, so vidas goes up to 3."
     },
     {
       "id": "cond-dificil-29",
       "category": "Condicionales",
       "difficulty": "Dificil",
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena: abre con la llave; sin ella, usa una bomba; al final muestra las bombas.\nbool tieneLlave = false; int bombas = 1;",
+      "questionTextEn": "Order it: open with the key; without it, use a bomb; at the end show the bombs.\nbool tieneLlave = false; int bombas = 1;",
+      "codeBlocks": [
+        "    Debug.Log(\"Vuelas la puerta\");",
+        "    Debug.Log(\"Abres con la llave\");",
+        "Debug.Log(\"Bombas: \" + bombas);",
+        "else if (bombas > 0)",
+        "if (tieneLlave)",
+        "}",
+        "    bombas--;",
+        "{"
+      ],
+      "correctOrder": [
+        4,
+        1,
+        3,
+        7,
+        6,
+        0,
+        5,
+        2
+      ],
+      "interchangeableGroups": [
+        [
+          6,
+          0
+        ]
+      ],
+      "explanation": "El else if solo se revisa sin llave; dentro, gastar la bomba y mostrar el mensaje pueden ir en cualquier orden.",
+      "explanationEn": "The else if is only checked without the key; inside, using the bomb and showing the message can go in any order."
+    },
+    {
+      "id": "cond-dificil-30",
+      "category": "Condicionales",
+      "difficulty": "Dificil",
+      "type": "DetectarError",
+      "questionText": "¿Cuál NO muestra \"Entra\"?\nint nivel = 2; bool vip = true; bool llave = false;",
+      "questionTextEn": "Which one does NOT show \"Entra\"?\nint nivel = 2; bool vip = true; bool llave = false;",
+      "codeSnippetsOptions": [
+        "if (vip || nivel >= 5 && llave) Debug.Log(\"Entra\");",
+        "if (vip || (nivel >= 5 && llave)) Debug.Log(\"Entra\");",
+        "if ((vip || nivel >= 5) && llave) Debug.Log(\"Entra\");",
+        "if (llave && nivel >= 5 || vip) Debug.Log(\"Entra\");"
+      ],
+      "buggyIndex": 2,
+      "explanation": "Los paréntesis hacen el || primero y luego exigen llave, que es false. Sin ellos, && va antes que || y basta vip.",
+      "explanationEn": "The parentheses do the || first and then require llave, which is false. Without them, && goes before || and vip is enough."
+    },
+    {
+      "id": "cond-dificil-31",
+      "category": "Condicionales",
+      "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "Para usar un bool? en un if, ¿cuál de estas formas es válida?",
-      "questionTextEn": "To use a bool? in an if, which of these forms is valid?",
-      "correctAnswer": "if (flag == true)",
+      "questionText": "¿Qué muestra Debug.Log?  int nivel = 3;  if (nivel != 3 || nivel != 4) Debug.Log(\"Normal\"); else Debug.Log(\"Especial\");",
+      "questionTextEn": "What does Debug.Log show?  int nivel = 3;  if (nivel != 3 || nivel != 4) Debug.Log(\"Normal\"); else Debug.Log(\"Especial\");",
+      "correctAnswer": "Normal",
       "incorrectAnswerPool": [
-        "if (flag)",
-        "if (flag = true)",
-        "if (flag.Length > 0)",
-        "if (flag is bool)"
-      ]
+        "Especial",
+        "Los dos mensajes",
+        "(no muestra nada)",
+        "Error de compilación"
+      ],
+      "correctAnswerEn": "Normal",
+      "incorrectAnswerPoolEn": [
+        "Especial",
+        "Both messages",
+        "(nothing is shown)",
+        "Compile error"
+      ],
+      "explanation": "nivel != 4 es true, y con || basta una parte true. De hecho, esta condición es true para cualquier nivel.",
+      "explanationEn": "nivel != 4 is true, and with || one true part is enough. In fact, this condition is true for any level."
+    },
+    {
+      "id": "cond-dificil-32",
+      "category": "Condicionales",
+      "difficulty": "Dificil",
+      "type": "CompletarCodigo",
+      "questionText": "Completa: el jefe pasa a Fase 2 cuando su salud baja a la mitad de saludMax o menos.",
+      "questionTextEn": "Fill it in: the boss enters Fase 2 when its health drops to half of saludMax or less.",
+      "codeTemplate": "int saludMax = 255;\nint salud = 127;\nif (salud <= saludMax / 4)\n    Debug.Log(\"Fase 3\");\nelse if (salud <= ____)\n    Debug.Log(\"Fase 2\");\nelse\n    Debug.Log(\"Fase 1\");",
+      "expectedAnswer": "saludMax / 2",
+      "explanation": "saludMax / 2 es división entera: 255 / 2 da 127, y 127 <= 127 es true, así que entra en Fase 2.",
+      "explanationEn": "saludMax / 2 is integer division: 255 / 2 gives 127, and 127 <= 127 is true, so it enters Fase 2."
+    },
+    {
+      "id": "cond-dificil-33",
+      "category": "Condicionales",
+      "difficulty": "Dificil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué se muestra?  int oro = 10;  int nivel = 4;  if (nivel > 5) oro = 30; else if (nivel > 3) oro = 20;  Debug.Log(oro + nivel);",
+      "questionTextEn": "What is shown?  int oro = 10;  int nivel = 4;  if (nivel > 5) oro = 30; else if (nivel > 3) oro = 20;  Debug.Log(oro + nivel);",
+      "correctAnswer": "24",
+      "incorrectAnswerPool": [
+        "20",
+        "34",
+        "14",
+        "204"
+      ],
+      "explanation": "4 no supera 5 pero sí 3, así que oro pasa a 20; luego + suma dos int: 20 + 4 = 24.",
+      "explanationEn": "4 is not above 5 but is above 3, so oro becomes 20; then + adds two ints: 20 + 4 = 24."
+    },
+    {
+      "id": "cond-dificil-34",
+      "category": "Condicionales",
+      "difficulty": "Dificil",
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena: correr gasta 15 de energía, sin bajar de 0; con 0, dejas de correr.\nint energia = 10; bool corriendo = true;",
+      "questionTextEn": "Order it: running costs 15 energy, never below 0; at 0, you stop running.\nint energia = 10; bool corriendo = true;",
+      "codeBlocks": [
+        "    energia -= 15;",
+        "    energia = 0;",
+        "    corriendo = false;",
+        "if (corriendo)",
+        "if (energia == 0)",
+        "if (energia < 0)",
+        "Debug.Log(energia + \" \" + corriendo);"
+      ],
+      "correctOrder": [
+        3,
+        0,
+        5,
+        1,
+        4,
+        2,
+        6
+      ],
+      "explanation": "Primero se gasta (10 - 15 = -5), luego se corrige a 0 y recién entonces se revisa si llegó a 0 para dejar de correr.",
+      "explanationEn": "First energy is spent (10 - 15 = -5), then it is fixed to 0, and only then it checks for 0 to stop running."
+    },
+    {
+      "id": "cond-dificil-35",
+      "category": "Condicionales",
+      "difficulty": "Dificil",
+      "type": "DetectarError",
+      "questionText": "¿Cuál no compila?\nfloat velocidad = 4f; bool corriendo = true;",
+      "questionTextEn": "Which one does not compile?\nfloat velocidad = 4f; bool corriendo = true;",
+      "codeSnippetsOptions": [
+        "if (corriendo) velocidad = 9f;",
+        "if (velocidad > 4) Debug.Log(\"Rapido\");",
+        "if (corriendo) velocidad = 9.5;",
+        "if (!corriendo && velocidad > 2f) velocidad -= 1f;"
+      ],
+      "buggyIndex": 2,
+      "explanation": "9.5 sin f es un double y no se puede guardar directo en un float; hay que escribir 9.5f. Comparar con el int 4 sí vale.",
+      "explanationEn": "9.5 without f is a double and cannot be stored directly in a float; write 9.5f. Comparing with the int 4 is fine."
     },
     {
       "id": "cond-dificil-36",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene c al final?  int c = 0;  if (c++ > 0 && c++ > 0) { }",
-      "questionTextEn": "What value does c hold at the end?  int c = 0;  if (c++ > 0 && c++ > 0) { }",
-      "correctAnswer": "1",
+      "questionText": "¿Qué pasa con una variable declarada dentro de las llaves { } de un if?",
+      "questionTextEn": "What happens to a variable declared inside the braces { } of an if?",
+      "correctAnswer": "Solo existe dentro de ese bloque",
       "incorrectAnswerPool": [
-        "0",
-        "2",
-        "3",
-        "-1"
+        "Existe en todo el script",
+        "Se puede usar después del if",
+        "Se borra al terminar el juego",
+        "Cambia de tipo al salir"
       ],
-      "explanation": "c++ > 0 es false (0 > 0) y c pasa a 1; && no evalúa la segunda parte.",
-      "explanationEn": "c++ > 0 is false (0 > 0) and c becomes 1; && does not evaluate the second part."
+      "correctAnswerEn": "It only exists inside that block",
+      "incorrectAnswerPoolEn": [
+        "It exists in the whole script",
+        "It can be used after the if",
+        "It is deleted when the game ends",
+        "It changes type when leaving"
+      ],
+      "explanation": "Una variable vive en el bloque donde se declara; si la necesitas después del if, declárala antes, fuera de las llaves.",
+      "explanationEn": "A variable lives in the block where it is declared; if you need it after the if, declare it before, outside the braces."
     },
     {
       "id": "cond-dificil-37",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene c al final?  int c = 0;  if (c++ > 0 || c++ > 0) { }",
-      "questionTextEn": "What value does c hold at the end?  int c = 0;  if (c++ > 0 || c++ > 0) { }",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "0",
-        "1",
-        "3",
-        "-1"
+      "type": "CompletarCodigo",
+      "questionText": "Completa: 3 estrellas con ambas metas (vidas == 3, tiempo < 60) y 2 con al menos una.",
+      "questionTextEn": "Fill it in: 3 stars with both goals (vidas == 3, tiempo < 60) and 2 with at least one.",
+      "codeTemplate": "int vidas = 3;\nint tiempo = 80;\nint estrellas = 1;\nif (vidas == 3 && tiempo < 60)\n    estrellas = 3;\nelse if (____)\n    estrellas = 2;\nDebug.Log(estrellas);   // 2",
+      "expectedAnswer": "vidas == 3 || tiempo < 60",
+      "alternativeAnswers": [
+        "tiempo < 60 || vidas == 3"
       ],
-      "explanation": "La primera parte es false (c pasa a 1), así que || evalúa la segunda (1 > 0) y c pasa a 2.",
-      "explanationEn": "The first part is false (c becomes 1), so || evaluates the second (1 > 0) and c becomes 2."
+      "explanation": "Si no se cumplieron ambas metas, el else if revisa si se cumplió al menos una: eso es un ||. Aquí vidas == 3 es true.",
+      "explanationEn": "If both goals were not met, the else if checks whether at least one was: that is an ||. Here vidas == 3 is true."
     },
     {
       "id": "cond-dificil-38",
       "category": "Condicionales",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene c al final?  int c = 0;  if (++c > 0 || ++c > 0) { }",
-      "questionTextEn": "What value does c hold at the end?  int c = 0;  if (++c > 0 || ++c > 0) { }",
-      "correctAnswer": "1",
+      "questionText": "¿Por qué muestra Fin si vidas vale 3?  int vidas = 3;  if (vidas == 0); Debug.Log(\"Fin\");",
+      "questionTextEn": "Why does it show Fin if vidas is 3?  int vidas = 3;  if (vidas == 0); Debug.Log(\"Fin\");",
+      "correctAnswer": "El ; termina el if antes de Debug.Log",
       "incorrectAnswerPool": [
-        "0",
-        "2",
-        "3",
-        "-1"
+        "vidas == 0 siempre es true",
+        "Debug.Log ignora los if",
+        "Falta un else después",
+        "== le asigna 0 a vidas"
       ],
-      "explanation": "++c vale 1, 1 > 0 es true y || se detiene.",
-      "explanationEn": "++c is 1, 1 > 0 is true and || stops."
+      "correctAnswerEn": "The ; ends the if before Debug.Log",
+      "incorrectAnswerPoolEn": [
+        "vidas == 0 is always true",
+        "Debug.Log ignores ifs",
+        "An else is missing after it",
+        "== assigns 0 to vidas"
+      ],
+      "explanation": "El ; tras el paréntesis es una instrucción vacía: el if solo controla eso y Debug.Log queda fuera, así que siempre corre.",
+      "explanationEn": "The ; after the parenthesis is an empty statement: the if only controls that, and Debug.Log is outside, so it always runs."
     },
     {
       "id": "cond-dificil-39",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = 5;  if (a++ == 5 && a == 6) Console.WriteLine(\"Sí\"); else Console.WriteLine(\"No\");",
-      "questionTextEn": "What does it print?  int a = 5;  if (a++ == 5 && a == 6) Console.WriteLine(\"Sí\"); else Console.WriteLine(\"No\");",
-      "correctAnswer": "Sí",
-      "incorrectAnswerPool": [
-        "No",
-        "SíNo",
-        "5",
-        "6"
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena: rango A con 800+ y alguna vida; B con 800+ o más de 2 vidas; si no, C.\nint puntaje = 850; int vidas = 0;",
+      "questionTextEn": "Order it: rank A with 800+ and some lives; B with 800+ or over 2 lives; else C.\nint puntaje = 850; int vidas = 0;",
+      "codeBlocks": [
+        "    rango = \"B\";",
+        "string rango = \"C\";",
+        "Debug.Log(rango);",
+        "else if (puntaje >= 800 || vidas > 2)",
+        "    rango = \"A\";",
+        "if (puntaje >= 800 && vidas > 0)"
       ],
-      "explanation": "a++ compara con el valor antiguo (5) y luego a pasa a 6.",
-      "explanationEn": "a++ compares with the old value (5) and then a becomes 6."
+      "correctOrder": [
+        1,
+        5,
+        4,
+        3,
+        0,
+        2
+      ],
+      "explanation": "Sin vidas no se cumple el && de A, pero sí el || de B (850 >= 800). rango empieza en \"C\" por si no se cumple ninguna.",
+      "explanationEn": "With no lives the && for A fails, but the || for B holds (850 >= 800). rango starts as \"C\" in case none holds."
     },
     {
       "id": "cond-dificil-40",
       "category": "Condicionales",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene x al final?  int x = 5;  if (x-- > 5 || --x > 3) { }",
-      "questionTextEn": "What value does x hold at the end?  int x = 5;  if (x-- > 5 || --x > 3) { }",
-      "correctAnswer": "3",
-      "incorrectAnswerPool": [
-        "5",
-        "4",
-        "2",
-        "6"
-      ],
-      "explanation": "x-- > 5 es false (x pasa a 4); --x deja x en 3 y 3 > 3 también es false.",
-      "explanationEn": "x-- > 5 is false (x becomes 4); --x leaves x at 3 and 3 > 3 is also false."
-    },
-    {
-      "id": "cond-dificil-41",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int c = 0;  bool b = (c++ == 0) | (c++ == 5);  Console.WriteLine(b + \" \" + c);",
-      "questionTextEn": "What does it print?  int c = 0;  bool b = (c++ == 0) | (c++ == 5);  Console.WriteLine(b + \" \" + c);",
-      "correctAnswer": "True 2",
-      "incorrectAnswerPool": [
-        "True 1",
-        "False 2",
-        "False 1",
-        "True 0"
-      ],
-      "explanation": "El | evalúa siempre los dos lados, así que c se incrementa dos veces.",
-      "explanationEn": "The | always evaluates both sides, so c is incremented twice."
-    },
-    {
-      "id": "cond-dificil-42",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene c al final?  int c = 0;  if (c == 0) c++;  if (c == 1) c++;  if (c == 1) c += 10;",
-      "questionTextEn": "What value does c hold at the end?  int c = 0;  if (c == 0) c++;  if (c == 1) c++;  if (c == 1) c += 10;",
-      "correctAnswer": "2",
-      "incorrectAnswerPool": [
-        "1",
-        "11",
-        "12",
-        "0"
-      ],
-      "explanation": "Cada if se evalúa con el valor actual: 0 pasa a 1, 1 pasa a 2 y el tercero ya no se cumple.",
-      "explanationEn": "Each if is evaluated with the current value: 0 becomes 1, 1 becomes 2 and the third no longer holds."
-    },
-    {
-      "id": "cond-dificil-43",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene x al final?  int x = 3;  if (x == 3) x = 4; else if (x == 4) x = 5; else x = 6;",
-      "questionTextEn": "What value does x hold at the end?  int x = 3;  if (x == 3) x = 4; else if (x == 4) x = 5; else x = 6;",
-      "correctAnswer": "4",
-      "incorrectAnswerPool": [
-        "3",
-        "5",
-        "6",
-        "0"
-      ],
-      "explanation": "Al ser else if, tras cumplirse la primera ya no se mira la segunda.",
-      "explanationEn": "Being else if, once the first holds the second is not checked."
-    },
-    {
-      "id": "cond-dificil-44",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene r al final?\nbool r = true || false && false;",
-      "questionTextEn": "What value does r hold at the end?\nbool r = true || false && false;",
-      "correctAnswer": "true",
-      "incorrectAnswerPool": [
-        "false",
-        "null",
-        "0",
-        "1"
-      ],
-      "explanation": "&& se evalúa antes: false && false es false y luego true || false es true.",
-      "explanationEn": "&& goes first: false && false is false and then true || false is true."
-    },
-    {
-      "id": "cond-dificil-45",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene r al final?\nbool r = false && true || true;",
-      "questionTextEn": "What value does r hold at the end?\nbool r = false && true || true;",
-      "correctAnswer": "true",
-      "incorrectAnswerPool": [
-        "false",
-        "null",
-        "0",
-        "1"
-      ],
-      "explanation": "(false && true) es false y false || true es true.",
-      "explanationEn": "(false && true) is false and false || true is true."
-    },
-    {
-      "id": "cond-dificil-46",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene r al final?\nbool r = 1 + 2 * 3 == 7 && 10 / 4 == 2;",
-      "questionTextEn": "What value does r hold at the end?\nbool r = 1 + 2 * 3 == 7 && 10 / 4 == 2;",
-      "correctAnswer": "true",
-      "incorrectAnswerPool": [
-        "false",
-        "7",
-        "2",
-        "null"
-      ],
-      "explanation": "1 + 2 * 3 vale 7 y 10 / 4 es una división entera que vale 2.",
-      "explanationEn": "1 + 2 * 3 is 7 and 10 / 4 is an integer division giving 2."
-    },
-    {
-      "id": "cond-dificil-47",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?\nConsole.WriteLine(5 / 2 == 2.5);",
-      "questionTextEn": "What does it print?\nConsole.WriteLine(5 / 2 == 2.5);",
-      "correctAnswer": "False",
-      "incorrectAnswerPool": [
-        "True",
-        "2.5",
-        "2",
-        "Error de compilación"
-      ],
-      "explanation": "5 / 2 es una división entera y vale 2, no 2.5.",
-      "explanationEn": "5 / 2 is an integer division and gives 2, not 2.5."
-    },
-    {
-      "id": "cond-dificil-48",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?\nConsole.WriteLine(5 / 2.0 == 2.5);",
-      "questionTextEn": "What does it print?\nConsole.WriteLine(5 / 2.0 == 2.5);",
-      "correctAnswer": "True",
-      "incorrectAnswerPool": [
-        "False",
-        "2.5",
-        "2",
-        "Error de compilación"
-      ],
-      "explanation": "Con un operando double la división es decimal y vale 2.5.",
-      "explanationEn": "With a double operand the division is decimal and gives 2.5."
-    },
-    {
-      "id": "cond-dificil-49",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?\nConsole.WriteLine(0.1 + 0.2 == 0.3);",
-      "questionTextEn": "What does it print?\nConsole.WriteLine(0.1 + 0.2 == 0.3);",
-      "correctAnswer": "False",
-      "incorrectAnswerPool": [
-        "True",
-        "0.3",
-        "0",
-        "Error de compilación"
-      ],
-      "explanation": "0.1 + 0.2 da 0.30000000000000004 en double.",
-      "explanationEn": "0.1 + 0.2 gives 0.30000000000000004 in double."
-    },
-    {
-      "id": "cond-dificil-50",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?\nConsole.WriteLine(0.1m + 0.2m == 0.3m);",
-      "questionTextEn": "What does it print?\nConsole.WriteLine(0.1m + 0.2m == 0.3m);",
-      "correctAnswer": "True",
-      "incorrectAnswerPool": [
-        "False",
-        "0.3",
-        "0",
-        "Error de compilación"
-      ],
-      "explanation": "decimal representa estos valores de forma exacta.",
-      "explanationEn": "decimal represents these values exactly."
-    },
-    {
-      "id": "cond-dificil-51",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?\nConsole.WriteLine(Math.Abs(0.1 + 0.2 - 0.3) < 1e-9);",
-      "questionTextEn": "What does it print?\nConsole.WriteLine(Math.Abs(0.1 + 0.2 - 0.3) < 1e-9);",
-      "correctAnswer": "True",
-      "incorrectAnswerPool": [
-        "False",
-        "0",
-        "1E-09",
-        "Error de compilación"
-      ],
-      "explanation": "La diferencia es minúscula (unos 5,5e-17), menor que la tolerancia.",
-      "explanationEn": "The difference is tiny (about 5.5e-17), smaller than the tolerance."
-    },
-    {
-      "id": "cond-dificil-52",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int m = int.MaxValue;  Console.WriteLine(m + 1 < 0);",
-      "questionTextEn": "What does it print?  int m = int.MaxValue;  Console.WriteLine(m + 1 < 0);",
-      "correctAnswer": "True",
-      "incorrectAnswerPool": [
-        "False",
-        "Error de compilación",
-        "2147483648",
-        "Excepción"
-      ],
-      "explanation": "Por defecto el entero desborda y vuelve al valor mínimo negativo.",
-      "explanationEn": "By default the integer overflows and wraps around to the negative minimum."
-    },
-    {
-      "id": "cond-dificil-53",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?\nConsole.WriteLine(-7 % 2 == 1);",
-      "questionTextEn": "What does it print?\nConsole.WriteLine(-7 % 2 == 1);",
-      "correctAnswer": "False",
-      "incorrectAnswerPool": [
-        "True",
-        "-1",
-        "1",
-        "Error de compilación"
-      ],
-      "explanation": "El resto conserva el signo del dividendo: -7 % 2 vale -1.",
-      "explanationEn": "The remainder keeps the sign of the dividend: -7 % 2 is -1."
-    },
-    {
-      "id": "cond-dificil-54",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = 7, b = 2;  if (a / b * b == a) Console.WriteLine(\"Exacto\"); else Console.WriteLine(\"Con resto\");",
-      "questionTextEn": "What does it print?  int a = 7, b = 2;  if (a / b * b == a) Console.WriteLine(\"Exacto\"); else Console.WriteLine(\"Con resto\");",
-      "correctAnswer": "Con resto",
-      "incorrectAnswerPool": [
-        "Exacto",
-        "ExactoCon resto",
-        "3.5",
-        "Nada"
-      ],
-      "explanation": "7 / 2 * 2 vale 6, que no es 7.",
-      "explanationEn": "7 / 2 * 2 is 6, which is not 7."
-    },
-    {
-      "id": "cond-dificil-55",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  double n = double.NaN;  Console.WriteLine(n > 0 || n <= 0);",
-      "questionTextEn": "What does it print?  double n = double.NaN;  Console.WriteLine(n > 0 || n <= 0);",
-      "correctAnswer": "False",
-      "incorrectAnswerPool": [
-        "True",
-        "NaN",
-        "Error de compilación",
-        "Excepción"
-      ],
-      "explanation": "Cualquier comparación con NaN es false.",
-      "explanationEn": "Any comparison with NaN is false."
-    },
-    {
-      "id": "cond-dificil-56",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?\nConsole.WriteLine(true ? 1 : 2.5);",
-      "questionTextEn": "What does it print?\nConsole.WriteLine(true ? 1 : 2.5);",
-      "correctAnswer": "1",
-      "incorrectAnswerPool": [
-        "1.0",
-        "2.5",
-        "True",
-        "Error de compilación"
-      ],
-      "explanation": "El resultado se convierte a double, pero 1 se imprime como \"1\".",
-      "explanationEn": "The result is converted to double, but 1 prints as \"1\"."
-    },
-    {
-      "id": "cond-dificil-57",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = 2;  if (a > 5) if (a > 1) Console.Write(\"X\"); else Console.Write(\"Y\"); else Console.Write(\"Z\");",
-      "questionTextEn": "What does it print?  int a = 2;  if (a > 5) if (a > 1) Console.Write(\"X\"); else Console.Write(\"Y\"); else Console.Write(\"Z\");",
-      "correctAnswer": "Z",
-      "incorrectAnswerPool": [
-        "X",
-        "Y",
-        "XY",
-        "Nada"
-      ],
-      "explanation": "El primer else va con el if interior; el segundo else va con el if exterior, que es false.",
-      "explanationEn": "The first else goes with the inner if; the second else goes with the outer if, which is false."
-    },
-    {
-      "id": "cond-dificil-58",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int n = 15;  string r;  if (n > 5) r = \"A\"; else if (n > 10) r = \"B\"; else r = \"C\";  Console.WriteLine(r);",
-      "questionTextEn": "What does it print?  int n = 15;  string r;  if (n > 5) r = \"A\"; else if (n > 10) r = \"B\"; else r = \"C\";  Console.WriteLine(r);",
-      "correctAnswer": "A",
-      "incorrectAnswerPool": [
-        "B",
-        "C",
-        "AB",
-        "Nada"
-      ],
-      "explanation": "n > 5 se cumple primero, así que nunca se llega a n > 10.",
-      "explanationEn": "n > 5 holds first, so n > 10 is never reached."
-    },
-    {
-      "id": "cond-dificil-59",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  bool b = false;  if (b = true) Console.Write(\"Entra \");  Console.Write(b);",
-      "questionTextEn": "What does it print?  bool b = false;  if (b = true) Console.Write(\"Entra \");  Console.Write(b);",
-      "correctAnswer": "Entra True",
-      "incorrectAnswerPool": [
-        "True",
-        "Entra False",
-        "False",
-        "Error de compilación"
-      ],
-      "explanation": "b = true asigna true y el resultado de la asignación es la condición.",
-      "explanationEn": "b = true assigns true and the result of the assignment is the condition."
-    },
-    {
-      "id": "cond-dificil-60",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string s = null;  Console.WriteLine(s ?? \"vacío\");",
-      "questionTextEn": "What does it print?  string s = null;  Console.WriteLine(s ?? \"vacío\");",
-      "correctAnswer": "vacío",
-      "incorrectAnswerPool": [
-        "null",
-        "Nada",
-        "Excepción",
-        "s"
-      ],
-      "explanation": "s es null, así que ?? devuelve el valor de la derecha.",
-      "explanationEn": "s is null, so ?? returns the right-hand value."
-    },
-    {
-      "id": "cond-dificil-61",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué valor tiene n al final?  int? n = null;  n ??= 7;  n ??= 9;",
-      "questionTextEn": "What value does n hold at the end?  int? n = null;  n ??= 7;  n ??= 9;",
-      "correctAnswer": "7",
-      "incorrectAnswerPool": [
-        "9",
-        "null",
-        "16",
-        "0"
-      ],
-      "explanation": "La primera asignación convierte n en 7; la segunda ya no ocurre porque n no es null.",
-      "explanationEn": "The first assignment makes n 7; the second does not happen because n is no longer null."
-    },
-    {
-      "id": "cond-dificil-62",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string s = null;  Console.WriteLine(s?.Length ?? 0);",
-      "questionTextEn": "What does it print?  string s = null;  Console.WriteLine(s?.Length ?? 0);",
-      "correctAnswer": "0",
-      "incorrectAnswerPool": [
-        "null",
-        "Excepción",
-        "-1",
-        "4"
-      ],
-      "explanation": "s?.Length da null y ?? lo sustituye por 0.",
-      "explanationEn": "s?.Length gives null and ?? replaces it with 0."
-    },
-    {
-      "id": "cond-dificil-63",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  object o = 5;  if (o is int n && n > 3) Console.WriteLine(\"Entero grande\"); else Console.WriteLine(\"Otro\");",
-      "questionTextEn": "What does it print?  object o = 5;  if (o is int n && n > 3) Console.WriteLine(\"Entero grande\"); else Console.WriteLine(\"Otro\");",
-      "correctAnswer": "Entero grande",
-      "incorrectAnswerPool": [
-        "Otro",
-        "Entero grandeOtro",
-        "5",
-        "Error de compilación"
-      ]
-    },
-    {
-      "id": "cond-dificil-64",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int x = 7;  Console.WriteLine(x is > 0 and < 10);",
-      "questionTextEn": "What does it print?  int x = 7;  Console.WriteLine(x is > 0 and < 10);",
-      "correctAnswer": "True",
-      "incorrectAnswerPool": [
-        "False",
-        "7",
-        "Error de compilación",
-        "Excepción"
-      ]
-    },
-    {
-      "id": "cond-dificil-65",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string s = null;  Console.WriteLine(s is not null);",
-      "questionTextEn": "What does it print?  string s = null;  Console.WriteLine(s is not null);",
-      "correctAnswer": "False",
-      "incorrectAnswerPool": [
-        "True",
-        "null",
-        "Error de compilación",
-        "Excepción"
-      ]
-    },
-    {
-      "id": "cond-dificil-66",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  object a = \"x\";  object b = new string('x', 1);  Console.WriteLine(a == b);  Console.WriteLine(a.Equals(b));",
-      "questionTextEn": "What does it print?  object a = \"x\";  object b = new string('x', 1);  Console.WriteLine(a == b);  Console.WriteLine(a.Equals(b));",
-      "correctAnswer": "False\nTrue",
-      "incorrectAnswerPool": [
-        "True\nTrue",
-        "False\nFalse",
-        "True\nFalse",
-        "Error de compilación"
-      ],
-      "explanation": "Con object, == compara referencias, mientras que Equals compara el contenido del string.",
-      "explanationEn": "With object, == compares references, while Equals compares the string content."
-    },
-    {
-      "id": "cond-dificil-67",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string s = \"\";  Console.WriteLine(s == null);",
-      "questionTextEn": "What does it print?  string s = \"\";  Console.WriteLine(s == null);",
-      "correctAnswer": "False",
-      "incorrectAnswerPool": [
-        "True",
-        "Excepción",
-        "Error de compilación",
-        "null"
-      ],
-      "explanation": "Una cadena vacía no es null.",
-      "explanationEn": "An empty string is not null."
-    },
-    {
-      "id": "cond-dificil-68",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para no evaluar s.Length cuando s es null.",
-      "questionTextEn": "Fill in the blank so s.Length is not evaluated when s is null.",
-      "codeTemplate": "string s = null;\nif (s != null ____ s.Length > 0)\n    Console.WriteLine(\"Con texto\");\nelse\n    Console.WriteLine(\"Vacío\");",
-      "expectedAnswer": "&&"
-    },
-    {
-      "id": "cond-dificil-69",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para que n solo reciba 5 cuando es null.",
-      "questionTextEn": "Fill in the blank so n only receives 5 when it is null.",
-      "codeTemplate": "int? n = 3;\nn ____ 5;\nConsole.WriteLine(n);",
-      "expectedAnswer": "??="
-    },
-    {
-      "id": "cond-dificil-70",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa con el operador de patrón de tipo.",
-      "questionTextEn": "Fill in the type-pattern operator.",
-      "codeTemplate": "object o = 42;\nif (o ____ int n && n > 40)\n    Console.WriteLine(\"Entero grande\");",
-      "expectedAnswer": "is"
-    },
-    {
-      "id": "cond-dificil-71",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el patrón para comprobar que s tiene valor.",
-      "questionTextEn": "Fill in the pattern to check that s has a value.",
-      "codeTemplate": "string s = \"x\";\nif (s is ____ null)\n    Console.WriteLine(\"Tiene valor\");",
-      "expectedAnswer": "not"
-    },
-    {
-      "id": "cond-dificil-72",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el patrón relacional que une las dos condiciones.",
-      "questionTextEn": "Fill in the relational pattern that joins both conditions.",
-      "codeTemplate": "int x = 5;\nif (x is > 0 ____ < 10)\n    Console.WriteLine(\"Un dígito\");",
-      "expectedAnswer": "and"
-    },
-    {
-      "id": "cond-dificil-73",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa con el operador de acceso seguro a null.",
-      "questionTextEn": "Fill in the null-safe access operator.",
-      "codeTemplate": "string s = null;\nConsole.WriteLine(s____Length ?? 0);",
-      "expectedAnswer": "?."
-    },
-    {
-      "id": "cond-dificil-74",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para que se evalúen siempre las dos partes de la conjunción.",
-      "questionTextEn": "Fill in the blank so both parts of the conjunction are always evaluated.",
-      "codeTemplate": "int c = 0;\nif (c > 0 ____ ++c > 0) { }\nConsole.WriteLine(c);",
-      "expectedAnswer": "&"
-    },
-    {
-      "id": "cond-dificil-75",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa el símbolo que abre la rama del ternario anidado.",
-      "questionTextEn": "Fill in the symbol that opens the branch of the nested ternary.",
-      "codeTemplate": "int n = -2;\nstring r = n > 0 ? \"pos\" : n < 0 ____ \"neg\" : \"cero\";\nConsole.WriteLine(r);",
-      "expectedAnswer": "?"
-    },
-    {
-      "id": "cond-dificil-76",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa con el método que detecta un NaN.",
-      "questionTextEn": "Fill in the method that detects a NaN.",
-      "codeTemplate": "double x = 0.0 / 0.0;\nif (double.____(x))\n    Console.WriteLine(\"No es número\");",
-      "expectedAnswer": "IsNaN"
-    },
-    {
-      "id": "cond-dificil-77",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para comparar ignorando mayúsculas y minúsculas.",
-      "questionTextEn": "Fill in the blank to compare ignoring case.",
-      "codeTemplate": "string a = \"Hola\", b = \"hola\";\nif (string.Equals(a, b, StringComparison.____))\n    Console.WriteLine(\"Iguales\");\nelse\n    Console.WriteLine(\"Distintos\");",
-      "expectedAnswer": "OrdinalIgnoreCase"
-    },
-    {
-      "id": "cond-dificil-78",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para que un número negativo impar también cuente como impar.",
-      "questionTextEn": "Fill in the blank so a negative odd number also counts as odd.",
-      "codeTemplate": "int n = -7;\nbool esImpar = n % 2 ____ 0;\nConsole.WriteLine(esImpar);",
-      "expectedAnswer": "!="
-    },
-    {
-      "id": "cond-dificil-79",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa con el operador que da 20 si edad es null.",
-      "questionTextEn": "Fill in the operator that yields 20 if edad is null.",
-      "codeTemplate": "int? edad = null;\nif ((edad ____ 20) >= 18)\n    Console.WriteLine(\"Adulto\");\nelse\n    Console.WriteLine(\"Menor\");",
-      "expectedAnswer": "??"
-    },
-    {
-      "id": "cond-dificil-80",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para evitar leer la longitud de un texto nulo.",
-      "questionTextEn": "Put the lines in order to avoid reading the length of a null text.",
-      "codeBlocks": [
-        "string s = null;",
-        "if (s != null && s.Length > 0)",
-        "    Console.WriteLine(\"Con texto\");",
-        "else",
-        "    Console.WriteLine(\"Vacío\");"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "id": "cond-dificil-81",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para clasificar un valor con else if.",
-      "questionTextEn": "Put the lines in order to classify a value with else if.",
-      "codeBlocks": [
-        "int x = 7;",
-        "string r = \"n\" + x;",
-        "if (x > 10)",
-        "    r = \"grande\";",
-        "else if (x > 5)",
-        "    r = \"mediano\";",
-        "Console.WriteLine(r);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    {
-      "id": "cond-dificil-82",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para aplicar la ley de De Morgan.",
-      "questionTextEn": "Put the lines in order to apply De Morgan's law.",
-      "codeBlocks": [
-        "bool a = true;",
-        "bool b = !a;",
-        "if (!(a && b))",
-        "    Console.WriteLine(\"No son ambas\");",
-        "else",
-        "    Console.WriteLine(\"Ambas\");"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
-      "id": "cond-dificil-83",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para dar un nombre por defecto.",
-      "questionTextEn": "Put the lines in order to give a default name.",
-      "codeBlocks": [
-        "string apodo = null;",
-        "string nombre = apodo ?? \"Invitado\";",
-        "Console.WriteLine(nombre);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "cond-dificil-84",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para incrementar un nullable solo si supera 10.",
-      "questionTextEn": "Put the lines in order to increment a nullable only if it exceeds 10.",
-      "codeBlocks": [
-        "int? n = null;",
-        "n ??= 10;",
-        "if (n > 10)",
-        "    n = n + 1;",
-        "Console.WriteLine(n);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "id": "cond-dificil-85",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el patrón de tipo con else.",
-      "questionTextEn": "Put the type pattern with else in order.",
-      "codeBlocks": [
-        "object o = 42;",
-        "if (o is int n && n > 40)",
-        "    Console.WriteLine(\"Entero grande\");",
-        "else",
-        "    Console.WriteLine(\"Otro\");"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "id": "cond-dificil-86",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para clasificar un triángulo.",
-      "questionTextEn": "Put the lines in order to classify a triangle.",
-      "codeBlocks": [
-        "int a = 3, b = 3, c = 5;",
-        "if (a == b && b == c)",
-        "    Console.WriteLine(\"Equilátero\");",
-        "else if (a == b || b == c || a == c)",
-        "    Console.WriteLine(\"Isósceles\");",
-        "else",
-        "    Console.WriteLine(\"Escaleno\");"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    {
-      "id": "cond-dificil-87",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para saber si un año es bisiesto.",
-      "questionTextEn": "Put the lines in order to find out whether a year is a leap year.",
-      "codeBlocks": [
-        "int anio = 1900;",
-        "bool bisiesto = anio % 4 == 0 && (anio % 100 != 0 || anio % 400 == 0);",
-        "Console.WriteLine(bisiesto);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "cond-dificil-88",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena el ternario encadenado.",
-      "questionTextEn": "Put the chained ternary in order.",
-      "codeBlocks": [
-        "int n = 0;",
-        "string signo = n > 0 ? \"positivo\"",
-        "    : n < 0 ? \"negativo\"",
-        "    : \"cero\";",
-        "Console.WriteLine(signo);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "id": "cond-dificil-89",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para rechazar un retiro mayor que el saldo.",
-      "questionTextEn": "Put the lines in order to reject a withdrawal larger than the balance.",
-      "codeBlocks": [
-        "double saldo = 100;",
-        "double retiro = saldo + 50;",
-        "if (retiro > saldo)",
-        "    Console.WriteLine(\"Fondos insuficientes\");",
-        "else",
-        "    saldo -= retiro;"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
-      "id": "cond-dificil-90",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para comparar doubles con tolerancia.",
-      "questionTextEn": "Put the lines in order to compare doubles with a tolerance.",
-      "codeBlocks": [
-        "double a = 0.1 + 0.2;",
-        "double b = Math.Round(a, 5);",
-        "if (Math.Abs(a - b) < 1e-9)",
-        "    Console.WriteLine(\"Casi iguales\");",
-        "else",
-        "    Console.WriteLine(\"Distintos\");"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
-      "id": "cond-dificil-91",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para no dividir entre cero.",
-      "questionTextEn": "Put the lines in order to avoid dividing by zero.",
-      "codeBlocks": [
-        "int b = 0;",
-        "int a = b + 10;",
-        "if (b != 0 && a / b > 1)",
-        "    Console.WriteLine(\"Mayor que 1\");",
-        "else",
-        "    Console.WriteLine(\"Sin dividir\");"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
-      "id": "cond-dificil-92",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
       "type": "DetectarError",
-      "questionText": "¿Qué bloque lanza una excepción al ejecutarse?\nint[] a = { 1, 2, 3 }; int i = 3;",
-      "questionTextEn": "Which block throws an exception when it runs?\nint[] a = { 1, 2, 3 }; int i = 3;",
+      "questionText": "¿Cuál NO muestra 20?\nint dano = 10; bool critico = true; bool escudo = true;",
+      "questionTextEn": "Which one does NOT show 20?\nint dano = 10; bool critico = true; bool escudo = true;",
       "codeSnippetsOptions": [
-        "if (a[i] > 0 && i < a.Length) { }",
-        "if (i < a.Length && a[i] > 0) { }",
-        "if (i >= a.Length || a[i] > 0) { }",
-        "if (i < 3 && a[i] == 1) { }"
-      ],
-      "buggyIndex": 0,
-      "explanation": "a[i] se evalúa antes de comprobar el índice: IndexOutOfRangeException.",
-      "explanationEn": "a[i] is evaluated before the index is checked: IndexOutOfRangeException."
-    },
-    {
-      "id": "cond-dificil-93",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "True solo si es sab o dom Y hay sol. ¿Qué bloque tiene un error de precedencia?\nstring d = \"sab\"; bool sol = false;",
-      "questionTextEn": "True only if it is sab or dom AND sunny. Which block has a precedence error?\nstring d = \"sab\"; bool sol = false;",
-      "codeSnippetsOptions": [
-        "bool r = (d == \"sab\" || d == \"dom\") && sol; Console.Write(r);",
-        "bool r = d == \"sab\" && sol || d == \"dom\" && sol; Console.Write(r);",
-        "bool r = !(d != \"sab\" && d != \"dom\") && sol; Console.Write(r);",
-        "bool r = d == \"sab\" || d == \"dom\" && sol; Console.Write(r);"
-      ],
-      "buggyIndex": 3,
-      "explanation": "&& se evalúa antes que ||, así que \"sab\" basta sin mirar el sol.",
-      "explanationEn": "&& goes before ||, so \"sab\" is enough without looking at the sun."
-    },
-    {
-      "id": "cond-dificil-94",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Debe mostrar \"Iguales\" si a vale 0.3 (aproximadamente). ¿Qué bloque tiene un error?\ndouble a = 0.1 + 0.2;",
-      "questionTextEn": "It must print \"Iguales\" if a is 0.3 (approximately). Which block has an error?\ndouble a = 0.1 + 0.2;",
-      "codeSnippetsOptions": [
-        "Console.Write(a == 0.3 ? \"Iguales\" : \"Distintos\");",
-        "Console.Write(Math.Abs(a - 0.3) < 1e-9 ? \"Iguales\" : \"Distintos\");",
-        "Console.Write(Math.Round(a, 2) == 0.3 ? \"Iguales\" : \"Distintos\");",
-        "Console.Write(Math.Abs(a - 0.3) <= 0.0001 ? \"Iguales\" : \"Distintos\");"
-      ],
-      "buggyIndex": 0,
-      "explanation": "0.1 + 0.2 no es exactamente 0.3 en double, así que == da false.",
-      "explanationEn": "0.1 + 0.2 is not exactly 0.3 in double, so == gives false."
-    },
-    {
-      "id": "cond-dificil-95",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Debe mostrar \"Sí\" si el promedio de a y b supera 7.2. ¿Qué bloque tiene un error?\nint a = 7, b = 8;",
-      "questionTextEn": "It must print \"Sí\" if the average of a and b exceeds 7.2. Which block has an error?\nint a = 7, b = 8;",
-      "codeSnippetsOptions": [
-        "if ((a + b) / 2.0 > 7.2) Console.Write(\"Sí\"); else Console.Write(\"No\");",
-        "if ((a + b) > 14.4) Console.Write(\"Sí\"); else Console.Write(\"No\");",
-        "if ((double)(a + b) / 2 > 7.2) Console.Write(\"Sí\"); else Console.Write(\"No\");",
-        "if ((a + b) / 2 > 7.2) Console.Write(\"Sí\"); else Console.Write(\"No\");"
-      ],
-      "buggyIndex": 3,
-      "explanation": "(a + b) / 2 es división entera y vale 7, que no supera 7.2.",
-      "explanationEn": "(a + b) / 2 is an integer division and gives 7, which does not exceed 7.2."
-    },
-    {
-      "id": "cond-dificil-96",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea no compila?\nint x = 3;",
-      "questionTextEn": "Which line does not compile?\nint x = 3;",
-      "codeSnippetsOptions": [
-        "var r = x > 0 ? 1 : 2;",
-        "var r = x > 0 ? \"a\" : 1;",
-        "var r = x > 0 ? 1 : 2.5;",
-        "var r = x > 0 ? \"a\" : \"b\";"
-      ],
-      "buggyIndex": 1,
-      "explanation": "No hay un tipo común entre string e int, así que var no puede deducir el tipo.",
-      "explanationEn": "There is no common type between string and int, so var cannot infer the type."
-    },
-    {
-      "id": "cond-dificil-97",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué bloque no compila?\nint x = 3;",
-      "questionTextEn": "Which block does not compile?\nint x = 3;",
-      "codeSnippetsOptions": [
-        "int r; if (x > 0) r = 1; else r = 2; Console.Write(r);",
-        "int r; if (x > 0) r = 1; Console.Write(r);",
-        "int r = 0; if (x > 0) r = 1; Console.Write(r);",
-        "int r; if (x > 0) r = 1; else if (x < 0) r = 2; else r = 3; Console.Write(r);"
-      ],
-      "buggyIndex": 1,
-      "explanation": "Si la condición es falsa, r queda sin asignar y C# no permite usarla.",
-      "explanationEn": "If the condition is false, r stays unassigned and C# does not allow using it."
-    },
-    {
-      "id": "cond-dificil-98",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea no compila?\nint x = 3;",
-      "questionTextEn": "Which line does not compile?\nint x = 3;",
-      "codeSnippetsOptions": [
-        "if (x > 0) { int y = 1; }",
-        "if (x > 0) x = 1;",
-        "int y; if (x > 0) y = 1;",
-        "if (x > 0) int y = 1;"
-      ],
-      "buggyIndex": 3,
-      "explanation": "Una declaración no puede ser la instrucción directa de un if sin llaves.",
-      "explanationEn": "A declaration cannot be the direct statement of an if without braces."
-    },
-    {
-      "id": "cond-dificil-99",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué bloque no compila?\nint x = 5, y = 0;",
-      "questionTextEn": "Which block does not compile?\nint x = 5, y = 0;",
-      "codeSnippetsOptions": [
-        "if (x > 0) x = 1; else x = 3;",
-        "if (x > 0) { x = 1; y = 2; } else x = 3;",
-        "if (x > 0) x = 1; y = 2; else x = 3;",
-        "if (x > 0) { x = 1; } else { y = 2; }"
+        "if (critico) dano = dano * 2; Debug.Log(dano);",
+        "if (critico && escudo) dano += 10; Debug.Log(dano);",
+        "if (critico) dano += 10; if (escudo) dano -= 5; Debug.Log(dano);",
+        "if (critico || !escudo) Debug.Log(dano + 10);"
       ],
       "buggyIndex": 2,
-      "explanation": "Sin llaves, el if solo abarca x = 1; y el else queda sin if.",
-      "explanationEn": "Without braces, the if only covers x = 1; and the else is left without an if."
-    },
-    {
-      "id": "cond-dificil-100",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "x <= 0: \"Negativo\"; de 1 a 9: \"Menor\"; mayor: nada. ¿Qué bloque tiene un error?\nint x = -5;",
-      "questionTextEn": "x <= 0: \"Negativo\"; 1 to 9: \"Menor\"; larger: nothing. Which block has an error?\nint x = -5;",
-      "codeSnippetsOptions": [
-        "if (x > 0) { if (x < 10) Console.Write(\"Menor\"); } else Console.Write(\"Negativo\");",
-        "if (x > 0 && x < 10) Console.Write(\"Menor\"); else if (x <= 0) Console.Write(\"Negativo\");",
-        "if (x <= 0) Console.Write(\"Negativo\"); else if (x < 10) Console.Write(\"Menor\");",
-        "if (x > 0) if (x < 10) Console.Write(\"Menor\"); else Console.Write(\"Negativo\");"
-      ],
-      "buggyIndex": 3,
-      "explanation": "Sin llaves, el else se une al if interior (x < 10), no al exterior.",
-      "explanationEn": "Without braces, the else pairs with the inner if (x < 10), not the outer one."
-    },
-    {
-      "id": "cond-dificil-101",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Debe mostrar \"Listo\" solo si ok es true. ¿Qué bloque tiene un error?\nbool ok = false;",
-      "questionTextEn": "It must print \"Listo\" only if ok is true. Which block has an error?\nbool ok = false;",
-      "codeSnippetsOptions": [
-        "if (ok) Console.Write(\"Listo\");",
-        "if (ok == true) Console.Write(\"Listo\");",
-        "if (!ok == false) Console.Write(\"Listo\");",
-        "if (ok = true) Console.Write(\"Listo\");"
-      ],
-      "buggyIndex": 3,
-      "explanation": "ok = true asigna true y siempre cumple la condición.",
-      "explanationEn": "ok = true assigns true and always satisfies the condition."
-    },
-    {
-      "id": "cond-dificil-102",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Debe sumar 1 a cont solo si x es positivo y luego mostrarlo. ¿Qué bloque falla?\nint x = -1, cont = 0;",
-      "questionTextEn": "It must add 1 to cont only if x is positive, then print it. Which block fails?\nint x = -1, cont = 0;",
-      "codeSnippetsOptions": [
-        "if (x > 0 || ++cont > 0) { } Console.Write(cont);",
-        "if (x > 0) cont++; Console.Write(cont);",
-        "if (x > 0 && ++cont > 0) { } Console.Write(cont);",
-        "cont += x > 0 ? 1 : 0; Console.Write(cont);"
-      ],
-      "buggyIndex": 0,
-      "explanation": "Con ||, si x > 0 es false se evalúa ++cont y cont cambia.",
-      "explanationEn": "With ||, if x > 0 is false then ++cont is evaluated and cont changes."
-    },
-    {
-      "id": "cond-dificil-103",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Debe dar true para \"ANA\" ignorando mayúsculas. ¿Qué bloque tiene un error?\nstring nombre = \"ANA\";",
-      "questionTextEn": "It must give true for \"ANA\" ignoring case. Which block has an error?\nstring nombre = \"ANA\";",
-      "codeSnippetsOptions": [
-        "Console.Write(nombre.ToLower() == \"ana\");",
-        "Console.Write(string.Equals(nombre, \"ana\", StringComparison.OrdinalIgnoreCase));",
-        "Console.Write(nombre.ToUpper() == \"ANA\");",
-        "Console.Write(nombre == \"ana\");"
-      ],
-      "buggyIndex": 3,
-      "explanation": "== distingue mayúsculas: \"ANA\" no es \"ana\".",
-      "explanationEn": "== is case sensitive: \"ANA\" is not \"ana\"."
-    },
-    {
-      "id": "cond-dificil-104",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué bloque falla al ejecutarse con o = \"5\"?\nobject o = \"5\";",
-      "questionTextEn": "Which block fails at run time with o = \"5\"?\nobject o = \"5\";",
-      "codeSnippetsOptions": [
-        "if ((int)o > 3) { }",
-        "if (o is int n && n > 3) { }",
-        "if (o is string s && s.Length > 0) { }",
-        "if (o != null && o.ToString() == \"5\") { }"
-      ],
-      "buggyIndex": 0,
-      "explanation": "El cast (int) sobre un string da InvalidCastException; is comprueba el tipo antes.",
-      "explanationEn": "The (int) cast on a string gives InvalidCastException; is checks the type first."
-    },
-    {
-      "id": "cond-dificil-105",
-      "category": "Condicionales",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea no compila?\nint x = 5;",
-      "questionTextEn": "Which line does not compile?\nint x = 5;",
-      "codeSnippetsOptions": [
-        "if (x is > 0 and < 10) { }",
-        "if (x is > 0 && < 10) { }",
-        "if (x > 0 && x < 10) { }",
-        "if (x is not 0) { }"
-      ],
-      "buggyIndex": 1,
-      "explanation": "Dentro de un patrón se une con and/or, no con && y un operando incompleto.",
-      "explanationEn": "Inside a pattern use and/or, not && with an incomplete operand."
+      "explanation": "Ambos if son true: dano sube a 20 y luego el escudo le resta 5, así que muestra 15.",
+      "explanationEn": "Both ifs are true: dano goes up to 20 and then the shield subtracts 5, so it shows 15."
     }
   ]
 }

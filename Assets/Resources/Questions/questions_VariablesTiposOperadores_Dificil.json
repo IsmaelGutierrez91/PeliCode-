@@ -1,1767 +1,797 @@
 {
   "questions": [
     {
-      "id": "var-dificil-1",
+      "id": "var-dificil-01",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Cuánto vale y?  int x = 5;  int y = x++ + ++x;",
-      "questionTextEn": "What is the value of y?  int x = 5;  int y = x++ + ++x;",
-      "correctAnswer": "12",
+      "questionText": "¿Qué muestra Debug.Log?  int puntos = 9;  puntos %= 4;  puntos += 10;  Debug.Log(puntos);",
+      "questionTextEn": "What does Debug.Log show?  int puntos = 9;  puntos %= 4;  puntos += 10;  Debug.Log(puntos);",
+      "correctAnswer": "11",
       "incorrectAnswerPool": [
-        "11",
-        "10",
-        "13",
+        "12",
+        "1",
+        "19",
         "14"
-      ]
+      ],
+      "explanation": "puntos %= 4 guarda el resto de 9 entre 4, que es 1. Luego += 10 lo deja en 11.",
+      "explanationEn": "puntos %= 4 stores the remainder of 9 divided by 4, which is 1. Then += 10 makes it 11."
     },
     {
-      "id": "var-dificil-2",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(1 + 2 + \"3\");",
-      "questionTextEn": "What does it print?  Console.WriteLine(1 + 2 + \"3\");",
-      "correctAnswer": "33",
-      "incorrectAnswerPool": [
-        "123",
-        "6",
-        "15",
-        "3 3"
-      ]
-    },
-    {
-      "id": "var-dificil-3",
+      "id": "var-dificil-02",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "CompletarCodigo",
-      "questionText": "Completa la conversión para guardar 9.7 en un entero.",
-      "questionTextEn": "Fill in the cast to store 9.7 in an integer.",
-      "codeTemplate": "double d = 9.7;\nint n = (____)d;",
-      "expectedAnswer": "int"
+      "questionText": "Completa para calcular el promedio con decimales (debe mostrar True).",
+      "questionTextEn": "Fill in to compute the average with decimals (must show True).",
+      "codeTemplate": "int puntos1 = 8;\nint puntos2 = 7;\nfloat promedio = (puntos1 + puntos2) / ____;\nDebug.Log(promedio == 7.5f);",
+      "expectedAnswer": "2f",
+      "alternativeAnswers": [
+        "2.0f"
+      ],
+      "explanation": "15 / 2 entre int daría 7. Dividir entre 2f hace que la operación sea float y se conserve el 7.5.",
+      "explanationEn": "15 / 2 with ints would give 7. Dividing by 2f makes the operation a float and keeps the 7.5."
     },
     {
-      "id": "var-dificil-4",
+      "id": "var-dificil-03",
+      "category": "VariablesTiposOperadores",
+      "difficulty": "Dificil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int vidas = 3;  int total = ++vidas * 2;  Debug.Log(total);",
+      "questionTextEn": "What does Debug.Log show?  int vidas = 3;  int total = ++vidas * 2;  Debug.Log(total);",
+      "correctAnswer": "8",
+      "incorrectAnswerPool": [
+        "6",
+        "7",
+        "4",
+        "10"
+      ],
+      "explanation": "++ delante (prefijo) suma 1 antes de usar la variable: vidas pasa a 4 y luego 4 * 2 = 8.",
+      "explanationEn": "++ in front (prefix) adds 1 before the variable is used: vidas becomes 4, then 4 * 2 = 8."
+    },
+    {
+      "id": "var-dificil-04",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "ArrastrarCodigo",
-      "questionText": "Ordena para calcular el promedio con decimales.",
-      "questionTextEn": "Put the lines in order to compute the average with decimals.",
+      "questionText": "Ordena Start para intercambiar las armas y mostrar: Arco Espada\nVariables: string arma1 = \"Espada\"; string arma2 = \"Arco\";",
+      "questionTextEn": "Put Start in order to swap the weapons and show: Arco Espada\nVariables: string arma1 = \"Espada\"; string arma2 = \"Arco\";",
       "codeBlocks": [
-        "int a = 7, b = 8;",
-        "double promedio = (a + b) / 2.0;",
-        "Console.WriteLine(promedio);"
+        "void Start()",
+        "}",
+        "    arma1 = arma2;",
+        "    Debug.Log(arma1 + \" \" + arma2);",
+        "    string temp = arma1;",
+        "    arma2 = temp;",
+        "{"
       ],
       "correctOrder": [
         0,
-        1,
-        2
-      ]
+        6,
+        4,
+        2,
+        5,
+        3,
+        1
+      ],
+      "explanation": "temp guarda una copia de arma1 antes de sobrescribirla. Sin esa copia, ambas variables terminarían con \"Arco\".",
+      "explanationEn": "temp keeps a copy of arma1 before it is overwritten. Without that copy, both variables would end up with \"Arco\"."
     },
     {
-      "id": "var-dificil-5",
+      "id": "var-dificil-05",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "DetectarError",
-      "questionText": "¿Qué bloque NO muestra 2.5?",
-      "questionTextEn": "Which block does NOT print 2.5?",
+      "questionText": "¿Cuál línea no muestra 10?\nVariables: int puntos = 5;",
+      "questionTextEn": "Which line does not show 10?\nVariables: int puntos = 5;",
       "codeSnippetsOptions": [
-        "Console.WriteLine(5 / 2.0);",
-        "Console.WriteLine(5.0 / 2);",
-        "Console.WriteLine(5 / 2);",
-        "Console.WriteLine((double)5 / 2);"
+        "puntos += 5; Debug.Log(puntos);",
+        "puntos *= 2; Debug.Log(puntos);",
+        "puntos =+ 5; Debug.Log(puntos);",
+        "Debug.Log(puntos++ + 5);",
+        "Debug.Log(++puntos + 4);"
       ],
-      "buggyIndex": 2
+      "buggyIndex": 2,
+      "explanation": "=+ no es +=: puntos =+ 5 asigna +5 (cinco positivo), así que puntos queda en 5. Las demás llegan a 10.",
+      "explanationEn": "=+ is not +=: puntos =+ 5 assigns +5 (positive five), so puntos stays 5. The others reach 10."
     },
     {
-      "id": "var-dificil-6",
+      "id": "var-dificil-06",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(7 / 2 * 2.0);",
-      "questionTextEn": "What does it print?  Console.WriteLine(7 / 2 * 2.0);",
+      "questionText": "¿Qué muestra Debug.Log?  int vidas = 2;  int llaves = 3;  Debug.Log(vidas + llaves + \" = \" + vidas + llaves);",
+      "questionTextEn": "What does Debug.Log show?  int vidas = 2;  int llaves = 3;  Debug.Log(vidas + llaves + \" = \" + vidas + llaves);",
+      "correctAnswer": "5 = 23",
+      "incorrectAnswerPool": [
+        "5 = 5",
+        "23 = 23",
+        "23 = 5",
+        "vidas + llaves = 5"
+      ],
+      "explanation": "De izquierda a derecha: 2 + 3 se suman (5) porque son int; desde \" = \" todo es texto, así que 2 y 3 se pegan: 23.",
+      "explanationEn": "Left to right: 2 + 3 are added (5) because they are ints; from \" = \" on it is all text, so 2 and 3 are joined: 23."
+    },
+    {
+      "id": "var-dificil-07",
+      "category": "VariablesTiposOperadores",
+      "difficulty": "Dificil",
+      "type": "CompletarCodigo",
+      "questionText": "Completa: el jugador gana si tiene 3 llaves o más y le queda salud (debe mostrar True).",
+      "questionTextEn": "Fill in: the player wins with 3 or more keys and some health left (must show True).",
+      "codeTemplate": "int llaves = 3;\nint salud = 10;\nbool gana = ____ && salud > 0;\nDebug.Log(gana);",
+      "expectedAnswer": "llaves >= 3",
+      "alternativeAnswers": [
+        "3 <= llaves",
+        "llaves > 2"
+      ],
+      "explanation": "\"3 o más\" incluye el 3, por eso se usa >=. Con llaves > 3 daría false teniendo justo 3 llaves.",
+      "explanationEn": "\"3 or more\" includes 3, so >= is used. With llaves > 3 it would be false with exactly 3 keys."
+    },
+    {
+      "id": "var-dificil-08",
+      "category": "VariablesTiposOperadores",
+      "difficulty": "Dificil",
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  float promedio = 7 / 2 * 2f;  Debug.Log(promedio);",
+      "questionTextEn": "What does Debug.Log show?  float promedio = 7 / 2 * 2f;  Debug.Log(promedio);",
       "correctAnswer": "6",
       "incorrectAnswerPool": [
         "7",
-        "6.5",
-        "7.0",
-        "3"
-      ]
+        "3",
+        "14",
+        "1.75"
+      ],
+      "explanation": "Va de izquierda a derecha: 7 / 2 son dos int y da 3; recién 3 * 2f es float y da 6. El decimal ya se perdió.",
+      "explanationEn": "It goes left to right: 7 / 2 are two ints and give 3; only 3 * 2f is a float, giving 6. The decimal was already lost."
     },
     {
-      "id": "var-dificil-7",
+      "id": "var-dificil-09",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int x = 10;  x += x++ * 2;  Console.WriteLine(x);",
-      "questionTextEn": "What does it print?  int x = 10;  x += x++ * 2;  Console.WriteLine(x);",
-      "correctAnswer": "30",
-      "incorrectAnswerPool": [
-        "31",
-        "32",
-        "20",
-        "21"
-      ]
-    },
-    {
-      "id": "var-dificil-8",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿De qué tipo es el resultado de 5 + 2.0?",
-      "questionTextEn": "What is the type of 5 + 2.0?",
-      "correctAnswer": "double",
-      "incorrectAnswerPool": [
-        "int",
-        "float",
-        "decimal",
-        "long"
-      ]
-    },
-    {
-      "id": "var-dificil-9",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(17 % 5 + 10 / 3);",
-      "questionTextEn": "What does it print?  Console.WriteLine(17 % 5 + 10 / 3);",
-      "correctAnswer": "5",
-      "incorrectAnswerPool": [
-        "6",
-        "5.33",
-        "2",
-        "3"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena el script: nivel se declara antes de Start, y Start muestra: Nivel 3",
+      "questionTextEn": "Put the script in order: nivel is declared before Start, and Start shows: Nivel 3",
+      "codeBlocks": [
+        "{",
+        "    nivel += 2;",
+        "    Debug.Log(\"Nivel \" + nivel);",
+        "int nivel = 1;",
+        "void Start()",
+        "}"
+      ],
+      "correctOrder": [
+        3,
+        4,
+        0,
+        1,
+        2,
+        5
+      ],
+      "explanation": "nivel va fuera de Start para que todo el script la use. En Start se suma 2 antes de mostrar; al revés saldría Nivel 1.",
+      "explanationEn": "nivel goes outside Start so the whole script can use it. In Start, 2 is added before showing; otherwise it prints Nivel 1."
     },
     {
       "id": "var-dificil-10",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cuánto vale unchecked(int.MaxValue + 1)?",
-      "questionTextEn": "What is the value of unchecked(int.MaxValue + 1)?",
-      "correctAnswer": "int.MinValue",
-      "incorrectAnswerPool": [
-        "int.MaxValue",
-        "0",
-        "-1"
-      ]
+      "type": "DetectarError",
+      "questionText": "¿Cuál línea no compila?\nVariables: int vidas = 3; float velocidad = 2.5f; string nombre = \"Kira\";",
+      "questionTextEn": "Which line does not compile?\nVariables: int vidas = 3; float velocidad = 2.5f; string nombre = \"Kira\";",
+      "codeSnippetsOptions": [
+        "nombre = nombre + vidas;",
+        "velocidad = vidas / 2;",
+        "vidas = vidas * velocidad;",
+        "nombre += velocidad;",
+        "velocidad += vidas;"
+      ],
+      "buggyIndex": 2,
+      "explanation": "vidas * velocidad mezcla int y float, y el resultado es float. Ese float no se puede guardar en vidas, que es int.",
+      "explanationEn": "vidas * velocidad mixes int and float, and the result is a float. That float cannot be stored in vidas, an int."
     },
     {
       "id": "var-dificil-11",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para que el resultado tenga decimales.",
-      "questionTextEn": "Fill in the blank so the result keeps the decimals.",
-      "codeTemplate": "int a = 7, b = 2;\ndouble r = (____)a / b;",
-      "expectedAnswer": "double"
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int puntos = 17;  Debug.Log(puntos / 5 + puntos % 5);",
+      "questionTextEn": "What does Debug.Log show?  int puntos = 17;  Debug.Log(puntos / 5 + puntos % 5);",
+      "correctAnswer": "5",
+      "incorrectAnswerPool": [
+        "5.4",
+        "3",
+        "2",
+        "7"
+      ],
+      "explanation": "/ y % van antes que +: 17 / 5 da 3 (división entera) y 17 % 5 da 2. Luego 3 + 2 = 5.",
+      "explanationEn": "/ and % go before +: 17 / 5 gives 3 (integer division) and 17 % 5 gives 2. Then 3 + 2 = 5."
     },
     {
       "id": "var-dificil-12",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "CompletarCodigo",
-      "questionText": "Completa el operador que da el resto de una división.",
-      "questionTextEn": "Fill in the operator that gives the remainder of a division.",
-      "codeTemplate": "int resto = 17 ____ 5;  // 2",
-      "expectedAnswer": "%"
+      "questionText": "Completa el valor inicial de monedas para que al final se muestre 20.",
+      "questionTextEn": "Fill in the starting value of monedas so 20 is shown at the end.",
+      "codeTemplate": "int monedas = ____;\nmonedas += 4;\nmonedas *= 2;\nDebug.Log(monedas);",
+      "expectedAnswer": "6",
+      "explanation": "Se resuelve al revés: antes de *= 2 había 10, y antes de += 4 había 6. Comprueba: (6 + 4) * 2 = 20.",
+      "explanationEn": "Work backwards: before *= 2 there were 10, and before += 4 there were 6. Check: (6 + 4) * 2 = 20."
     },
     {
       "id": "var-dificil-13",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para convertir grados Celsius a Fahrenheit.",
-      "questionTextEn": "Put the lines in order to convert Celsius to Fahrenheit.",
-      "codeBlocks": [
-        "double c = 25;",
-        "double f = c * 9 / 5 + 32;",
-        "Console.WriteLine(f);"
+      "type": "SeleccionMultiple",
+      "questionText": "¿Qué muestra Debug.Log?  int monedas = 10;  monedas -= 3 * 2;  monedas /= 2;  Debug.Log(monedas);",
+      "questionTextEn": "What does Debug.Log show?  int monedas = 10;  monedas -= 3 * 2;  monedas /= 2;  Debug.Log(monedas);",
+      "correctAnswer": "2",
+      "incorrectAnswerPool": [
+        "7",
+        "4",
+        "5",
+        "3"
       ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
+      "explanation": "Lo de la derecha se calcula primero: 3 * 2 = 6, y 10 - 6 = 4. Luego /= 2 deja 4 / 2 = 2.",
+      "explanationEn": "The right side is computed first: 3 * 2 = 6, and 10 - 6 = 4. Then /= 2 leaves 4 / 2 = 2."
     },
     {
       "id": "var-dificil-14",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "ArrastrarCodigo",
-      "questionText": "Ordena para calcular el área de un círculo de radio 2.",
-      "questionTextEn": "Put the lines in order to compute the area of a circle with radius 2.",
+      "questionText": "Ordena: compras una poción, su precio sube 3 y compras otra (muestra 3 monedas).",
+      "questionTextEn": "Put in order: you buy a potion, its price goes up by 3, and you buy another (shows 3 coins).",
       "codeBlocks": [
-        "double radio = 2;",
-        "double area = Math.PI * radio * radio;",
-        "Console.WriteLine(area);"
+        "precio += 3;",
+        "monedas -= precio;",
+        "monedas -= precio;",
+        "int monedas = 30;",
+        "int precio = 12;",
+        "Debug.Log(monedas);"
       ],
       "correctOrder": [
-        0,
+        3,
+        4,
         1,
-        2
-      ]
+        0,
+        2,
+        5
+      ],
+      "interchangeableGroups": [
+        [
+          3,
+          4
+        ]
+      ],
+      "explanation": "Cada compra usa el precio de ese momento: 30 - 12 = 18; el precio sube a 15 y 18 - 15 = 3.",
+      "explanationEn": "Each purchase uses the price at that moment: 30 - 12 = 18; the price rises to 15 and 18 - 15 = 3."
     },
     {
       "id": "var-dificil-15",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "DetectarError",
-      "questionText": "¿Qué línea pierde los decimales sin avisar? (error de lógica)",
-      "questionTextEn": "Which line silently loses the decimals? (logic error)",
+      "questionText": "¿Cuál línea no muestra 3?\nVariables: int monedas = 7; int jugadores = 2;",
+      "questionTextEn": "Which line does not show 3?\nVariables: int monedas = 7; int jugadores = 2;",
       "codeSnippetsOptions": [
-        "double d = 10 / 4.0;",
-        "double d = 10.0 / 4;",
-        "double d = 10 / 4;",
-        "double d = (double)10 / 4;"
+        "Debug.Log(monedas / jugadores);",
+        "Debug.Log(monedas - jugadores * 2);",
+        "Debug.Log(monedas % jugadores + 2);",
+        "Debug.Log((monedas - 1) / jugadores);",
+        "Debug.Log(monedas / jugadores + monedas % jugadores);"
       ],
-      "buggyIndex": 2
+      "buggyIndex": 4,
+      "explanation": "7 / 2 da 3 y 7 % 2 da 1, así que la suma es 4. Las demás dan 3: 7 / 2, 7 - 4, 1 + 2 y 6 / 2.",
+      "explanationEn": "7 / 2 gives 3 and 7 % 2 gives 1, so the sum is 4. The others give 3: 7 / 2, 7 - 4, 1 + 2 and 6 / 2."
     },
     {
       "id": "var-dificil-16",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int i = 5;  i = i++;  Console.WriteLine(i);",
-      "questionTextEn": "What does it print?  int i = 5;  i = i++;  Console.WriteLine(i);",
-      "explanation": "i++ devuelve 5, y esa asignación pisa el incremento: i vuelve a valer 5.",
-      "explanationEn": "i++ returns 5, and that assignment overwrites the increment: i is 5 again.",
-      "correctAnswer": "5",
+      "questionText": "¿Qué muestra Debug.Log?  int nivel = 7;  bool jefe = nivel % 2 == 1 && nivel > 5;  Debug.Log(jefe);",
+      "questionTextEn": "What does Debug.Log show?  int nivel = 7;  bool jefe = nivel % 2 == 1 && nivel > 5;  Debug.Log(jefe);",
+      "correctAnswer": "True",
       "incorrectAnswerPool": [
-        "6",
-        "4",
-        "10",
-        "11",
-        "0"
-      ]
+        "False",
+        "1",
+        "7",
+        "No compila"
+      ],
+      "correctAnswerEn": "True",
+      "incorrectAnswerPoolEn": [
+        "False",
+        "1",
+        "7",
+        "Does not compile"
+      ],
+      "explanation": "7 % 2 da 1, así que nivel % 2 == 1 es true (nivel impar), y 7 > 5 también es true. true && true da true.",
+      "explanationEn": "7 % 2 gives 1, so nivel % 2 == 1 is true (odd level), and 7 > 5 is also true. true && true gives true."
     },
     {
       "id": "var-dificil-17",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int i = 5;  i = i++ + i++;  Console.WriteLine(i);",
-      "questionTextEn": "What does it print?  int i = 5;  i = i++ + i++;  Console.WriteLine(i);",
-      "explanation": "Primero 5 (y i pasa a 6), después 6 (i pasa a 7): 5 + 6 = 11.",
-      "explanationEn": "First 5 (and i becomes 6), then 6 (i becomes 7): 5 + 6 = 11.",
-      "correctAnswer": "11",
-      "incorrectAnswerPool": [
-        "10",
-        "12",
-        "13",
-        "5",
-        "6"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa el operador compuesto para que se muestre 1.",
+      "questionTextEn": "Fill in the compound operator so 1 is shown.",
+      "codeTemplate": "int vidas = 11;\nvidas -= 2;\nvidas ____ 4;\nDebug.Log(vidas);",
+      "expectedAnswer": "%=",
+      "explanation": "Tras -= 2, vidas vale 9. %= 4 guarda el resto de 9 entre 4, que es 1. Con /= saldría 2 y con -= saldría 5.",
+      "explanationEn": "After -= 2, vidas is 9. %= 4 stores the remainder of 9 divided by 4, which is 1. /= would give 2 and -= would give 5."
     },
     {
       "id": "var-dificil-18",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int x = 5;  x -= x++;  Console.WriteLine(x);",
-      "questionTextEn": "What does it print?  int x = 5;  x -= x++;  Console.WriteLine(x);",
-      "explanation": "Se lee x (5), se evalúa x++ (da 5) y se asigna 5 - 5 = 0; el incremento se pierde.",
-      "explanationEn": "x (5) is read, x++ is evaluated (gives 5) and 5 - 5 = 0 is assigned; the increment is lost.",
-      "correctAnswer": "0",
+      "questionText": "¿Qué declaración no compila?",
+      "questionTextEn": "Which declaration does not compile?",
+      "correctAnswer": "int velocidad = 10 / 2f;",
       "incorrectAnswerPool": [
-        "5",
-        "1",
-        "-1",
-        "4",
-        "6"
-      ]
+        "float velocidad = 10 / 2;",
+        "int velocidad = 10 / 4;",
+        "float velocidad = 10 / 2f;",
+        "int velocidad = 10 % 4;"
+      ],
+      "explanation": "Si uno de los números es float (2f), el resultado es float aunque sea exacto (5). Ese float no entra solo en un int.",
+      "explanationEn": "If one of the numbers is a float (2f), the result is a float even if exact (5). That float does not fit into an int."
     },
     {
       "id": "var-dificil-19",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = 3;  Console.WriteLine(a++ * a);",
-      "questionTextEn": "What does it print?  int a = 3;  Console.WriteLine(a++ * a);",
-      "explanation": "La izquierda vale 3 y después a ya vale 4: 3 * 4.",
-      "explanationEn": "The left side is 3 and then a is already 4: 3 * 4.",
-      "correctAnswer": "12",
-      "incorrectAnswerPool": [
-        "9",
-        "15",
-        "16",
-        "3",
-        "6"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena las líneas para que se muestre: 2 min 5 s",
+      "questionTextEn": "Put the lines in order so it shows: 2 min 5 s",
+      "codeBlocks": [
+        "Debug.Log(minutos + \" min \" + segundos + \" s\");",
+        "int tiempo = 115;",
+        "int minutos = tiempo / 60;",
+        "int segundos = tiempo % 60;",
+        "tiempo += 10;"
+      ],
+      "correctOrder": [
+        1,
+        4,
+        2,
+        3,
+        0
+      ],
+      "interchangeableGroups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "explanation": "Los 10 segundos extra se suman antes de convertir: 125 / 60 = 2 minutos y 125 % 60 = 5 segundos.",
+      "explanationEn": "The extra 10 seconds are added before converting: 125 / 60 = 2 minutes and 125 % 60 = 5 seconds."
     },
     {
       "id": "var-dificil-20",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = 2;  int b = a++ + a++ * a++;  Console.WriteLine(b);",
-      "questionTextEn": "What does it print?  int a = 2;  int b = a++ + a++ * a++;  Console.WriteLine(b);",
-      "explanation": "Los operandos se leen de izquierda a derecha: 2 + 3 * 4 = 14.",
-      "explanationEn": "Operands are read left to right: 2 + 3 * 4 = 14.",
-      "correctAnswer": "14",
-      "incorrectAnswerPool": [
-        "12",
-        "8",
-        "10",
-        "16",
-        "9"
-      ]
+      "type": "DetectarError",
+      "questionText": "¿Cuál línea no muestra True?\nVariables: int salud = 0; bool escudo = true; int vidas = 2;",
+      "questionTextEn": "Which line does not show True?\nVariables: int salud = 0; bool escudo = true; int vidas = 2;",
+      "codeSnippetsOptions": [
+        "Debug.Log(salud == 0 && vidas > 1);",
+        "Debug.Log(!escudo || vidas == 2);",
+        "Debug.Log(escudo && !(salud > 0));",
+        "Debug.Log(salud > 0 || !escudo);",
+        "Debug.Log(vidas != salud && escudo);"
+      ],
+      "buggyIndex": 3,
+      "explanation": "salud > 0 es false y !escudo también es false; || necesita al menos un true, así que muestra False.",
+      "explanationEn": "salud > 0 is false and !escudo is also false; || needs at least one true, so it shows False."
     },
     {
       "id": "var-dificil-21",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = 5;  a += a++ + ++a;  Console.WriteLine(a);",
-      "questionTextEn": "What does it print?  int a = 5;  a += a++ + ++a;  Console.WriteLine(a);",
-      "explanation": "a (5) + (5 + 7) = 17.",
-      "explanationEn": "a (5) + (5 + 7) = 17.",
-      "correctAnswer": "17",
+      "questionText": "¿Qué muestra Debug.Log?  float tiempo = 9.9f;  int segundos = (int)tiempo;  Debug.Log(segundos);",
+      "questionTextEn": "What does Debug.Log show?  float tiempo = 9.9f;  int segundos = (int)tiempo;  Debug.Log(segundos);",
+      "correctAnswer": "9",
       "incorrectAnswerPool": [
-        "16",
-        "15",
-        "18",
-        "11",
-        "12"
-      ]
+        "10",
+        "9.9",
+        "0",
+        "No compila"
+      ],
+      "correctAnswerEn": "9",
+      "incorrectAnswerPoolEn": [
+        "10",
+        "9.9",
+        "0",
+        "Does not compile"
+      ],
+      "explanation": "(int) convierte el float a int cortando los decimales, sin redondear. Por eso 9.9f pasa a 9.",
+      "explanationEn": "(int) converts the float to an int by cutting off the decimals, without rounding. So 9.9f becomes 9."
     },
     {
       "id": "var-dificil-22",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int c = 0;  bool r = false && (c++ > 0);  Console.WriteLine(c);",
-      "questionTextEn": "What does it print?  int c = 0;  bool r = false && (c++ > 0);  Console.WriteLine(c);",
-      "explanation": "Con && la parte derecha no se evalúa si la izquierda ya es falsa (cortocircuito).",
-      "explanationEn": "With && the right side is not evaluated if the left side is already false (short-circuit).",
-      "correctAnswer": "0",
-      "incorrectAnswerPool": [
-        "1",
-        "2",
-        "True",
-        "False",
-        "Error"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa la expresión para obtener la cifra de las decenas del puntaje (debe mostrar 4).",
+      "questionTextEn": "Fill in the expression to get the tens digit of the score (must show 4).",
+      "codeTemplate": "int puntaje = 347;\nint decenas = ____;\nDebug.Log(decenas);",
+      "expectedAnswer": "puntaje / 10 % 10",
+      "alternativeAnswers": [
+        "(puntaje / 10) % 10",
+        "puntaje % 100 / 10",
+        "(puntaje % 100) / 10"
+      ],
+      "explanation": "puntaje / 10 quita las unidades (34) y % 10 se queda con la última cifra de ese número: 4.",
+      "explanationEn": "puntaje / 10 drops the units digit (34) and % 10 keeps the last digit of that number: 4."
     },
     {
       "id": "var-dificil-23",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int c = 0;  bool r = false & (c++ > 0);  Console.WriteLine(c);",
-      "questionTextEn": "What does it print?  int c = 0;  bool r = false & (c++ > 0);  Console.WriteLine(c);",
-      "explanation": "El operador & no hace cortocircuito: evalúa siempre los dos lados.",
-      "explanationEn": "The & operator does not short-circuit: it always evaluates both sides.",
-      "correctAnswer": "1",
+      "questionText": "¿Qué muestra Debug.Log?  string nivel = \"1\";  nivel += 1;  Debug.Log(nivel);",
+      "questionTextEn": "What does Debug.Log show?  string nivel = \"1\";  nivel += 1;  Debug.Log(nivel);",
+      "correctAnswer": "11",
       "incorrectAnswerPool": [
-        "0",
         "2",
-        "True",
-        "False",
-        "Error"
-      ]
+        "1",
+        "nivel1",
+        "No compila"
+      ],
+      "correctAnswerEn": "11",
+      "incorrectAnswerPoolEn": [
+        "2",
+        "1",
+        "nivel1",
+        "Does not compile"
+      ],
+      "explanation": "nivel es un string, así que += 1 no suma: une el 1 como texto al final. \"1\" + 1 da \"11\".",
+      "explanationEn": "nivel is a string, so += 1 does not add: it joins 1 as text at the end. \"1\" + 1 gives \"11\"."
     },
     {
       "id": "var-dificil-24",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int c = 0;  bool r = true || (++c > 0);  Console.WriteLine(c);",
-      "questionTextEn": "What does it print?  int c = 0;  bool r = true || (++c > 0);  Console.WriteLine(c);",
-      "explanation": "Con || la derecha no se evalúa si la izquierda ya es verdadera.",
-      "explanationEn": "With || the right side is not evaluated if the left side is already true.",
-      "correctAnswer": "0",
-      "incorrectAnswerPool": [
-        "1",
-        "2",
-        "True",
-        "False",
-        "Error"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para mostrar si el jugador sigue vivo tras recibir el golpe (muestra False).",
+      "questionTextEn": "Put the lines in order to show if the player is still alive after the hit (shows False).",
+      "codeBlocks": [
+        "Debug.Log(vivo);",
+        "bool derrotado = salud <= 0;",
+        "int danio = 25;",
+        "salud -= danio;",
+        "int salud = 20;",
+        "bool vivo = !derrotado;"
+      ],
+      "correctOrder": [
+        4,
+        2,
+        3,
+        1,
+        5,
+        0
+      ],
+      "interchangeableGroups": [
+        [
+          2,
+          4
+        ]
+      ],
+      "explanation": "El daño se resta antes de comparar: 20 - 25 = -5, así que derrotado es true y vivo, su contrario, es false.",
+      "explanationEn": "The damage is subtracted before comparing: 20 - 25 = -5, so derrotado is true and vivo, its opposite, is false."
     },
     {
       "id": "var-dificil-25",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(-7 / 2);",
-      "questionTextEn": "What does it print?  Console.WriteLine(-7 / 2);",
-      "explanation": "La división entera trunca hacia cero, no hacia abajo.",
-      "explanationEn": "Integer division truncates toward zero, not downward.",
-      "correctAnswer": "-3",
-      "incorrectAnswerPool": [
-        "-4",
-        "-3.5",
-        "3",
-        "-2",
-        "4"
-      ]
+      "type": "DetectarError",
+      "questionText": "¿Cuál línea no compila?\nVariables: int vidas = 0; bool jefe = false;",
+      "questionTextEn": "Which line does not compile?\nVariables: int vidas = 0; bool jefe = false;",
+      "codeSnippetsOptions": [
+        "bool fin = vidas == 0;",
+        "bool fin = vidas = 0;",
+        "bool fin = !jefe;",
+        "bool fin = jefe == false;",
+        "bool fin = vidas <= 0 || jefe;"
+      ],
+      "buggyIndex": 1,
+      "explanation": "vidas = 0 es una asignación y da un int, no un bool. Para comparar se usa ==, como en vidas == 0.",
+      "explanationEn": "vidas = 0 is an assignment and gives an int, not a bool. To compare you use ==, as in vidas == 0."
     },
     {
       "id": "var-dificil-26",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(-7 % 3);",
-      "questionTextEn": "What does it print?  Console.WriteLine(-7 % 3);",
-      "explanation": "El resto toma el signo del dividendo: -7 = -2 * 3 + (-1).",
-      "explanationEn": "The remainder takes the sign of the dividend: -7 = -2 * 3 + (-1).",
-      "correctAnswer": "-1",
+      "questionText": "¿Qué muestra Debug.Log?  int record = 50;  int puntaje = record;  record = 80;  Debug.Log(puntaje);",
+      "questionTextEn": "What does Debug.Log show?  int record = 50;  int puntaje = record;  record = 80;  Debug.Log(puntaje);",
+      "correctAnswer": "50",
       "incorrectAnswerPool": [
-        "2",
-        "1",
-        "-2",
+        "80",
+        "130",
         "0",
-        "-3"
-      ]
+        "record"
+      ],
+      "explanation": "puntaje = record copia el valor 50 en ese momento. Cambiar record después no afecta a puntaje.",
+      "explanationEn": "puntaje = record copies the value 50 at that moment. Changing record later does not affect puntaje."
     },
     {
       "id": "var-dificil-27",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(Math.Round(2.5) + \" \" + Math.Round(3.5));",
-      "questionTextEn": "What does it print?  Console.WriteLine(Math.Round(2.5) + \" \" + Math.Round(3.5));",
-      "explanation": "Math.Round redondea por defecto al par más cercano (redondeo bancario).",
-      "explanationEn": "Math.Round rounds to the nearest even number by default (banker's rounding).",
-      "correctAnswer": "2 4",
-      "incorrectAnswerPool": [
-        "3 4",
-        "2 3",
-        "3 3",
-        "2.5 3.5",
-        "2 4.0"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa el tipo de dato para que la línea del resultado compile.",
+      "questionTextEn": "Fill in the data type so the result line compiles.",
+      "codeTemplate": "int vidas = 3;\nfloat multiplicador = 1.5f;\n____ resultado = vidas * multiplicador;\nDebug.Log(resultado > 4);",
+      "expectedAnswer": "float",
+      "alternativeAnswers": [
+        "double"
+      ],
+      "explanation": "int por float da float (4.5), así que el resultado necesita un float. En un int no entraría sin perder decimales.",
+      "explanationEn": "int times float gives a float (4.5), so the result needs a float. It would not fit in an int without losing decimals."
     },
     {
       "id": "var-dificil-28",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine((int)(-2.7) + \" \" + Math.Floor(-2.5) + \" \" + Math.Ceiling(-2.5));",
-      "questionTextEn": "What does it print?  Console.WriteLine((int)(-2.7) + \" \" + Math.Floor(-2.5) + \" \" + Math.Ceiling(-2.5));",
-      "explanation": "El cast trunca hacia cero (-2), Floor baja (-3) y Ceiling sube (-2).",
-      "explanationEn": "The cast truncates toward zero (-2), Floor goes down (-3) and Ceiling goes up (-2).",
-      "correctAnswer": "-2 -3 -2",
+      "questionText": "¿Qué muestra Debug.Log?  int salud = 10;  salud = salud - 1 * 2 + 4 / 2;  Debug.Log(salud);",
+      "questionTextEn": "What does Debug.Log show?  int salud = 10;  salud = salud - 1 * 2 + 4 / 2;  Debug.Log(salud);",
+      "correctAnswer": "10",
       "incorrectAnswerPool": [
-        "-3 -3 -2",
-        "-2 -2 -3",
-        "-3 -2 -2",
-        "-2 -3 -3",
-        "-2 -2 -2"
-      ]
+        "11",
+        "8",
+        "12",
+        "6"
+      ],
+      "explanation": "Primero * y /: 1 * 2 = 2 y 4 / 2 = 2. Luego, de izquierda a derecha: 10 - 2 + 2 = 10.",
+      "explanationEn": "First * and /: 1 * 2 = 2 and 4 / 2 = 2. Then, left to right: 10 - 2 + 2 = 10."
     },
     {
       "id": "var-dificil-29",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int m = int.MaxValue;  m++;  Console.WriteLine(m);",
-      "questionTextEn": "What does it print?  int m = int.MaxValue;  m++;  Console.WriteLine(m);",
-      "explanation": "Por defecto la aritmética entera no comprueba desbordamientos y da la vuelta.",
-      "explanationEn": "By default integer arithmetic does not check for overflow and wraps around.",
-      "correctAnswer": "-2147483648",
-      "incorrectAnswerPool": [
-        "2147483648",
-        "0",
-        "2147483647",
-        "Error",
-        "-1"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena el método Start para que muestre 9.",
+      "questionTextEn": "Put the Start method in order so it shows 9.",
+      "codeBlocks": [
+        "    int extra = vidas * 2;",
+        "    int vidas = 3;",
+        "    Debug.Log(vidas);",
+        "void Start()",
+        "{",
+        "}",
+        "    vidas += extra;"
+      ],
+      "correctOrder": [
+        3,
+        4,
+        1,
+        0,
+        6,
+        2,
+        5
+      ],
+      "explanation": "extra usa vidas (3 * 2 = 6) y luego vidas += extra deja 9. Todo va dentro de las llaves de Start, en ese orden.",
+      "explanationEn": "extra uses vidas (3 * 2 = 6), then vidas += extra leaves 9. It all goes inside Start's braces, in that order."
     },
     {
       "id": "var-dificil-30",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = int.MaxValue;  long l = a * 2;  Console.WriteLine(l);",
-      "questionTextEn": "What does it print?  int a = int.MaxValue;  long l = a * 2;  Console.WriteLine(l);",
-      "explanation": "a * 2 se calcula como int (y se desborda) antes de pasar a long.",
-      "explanationEn": "a * 2 is computed as int (and overflows) before being converted to long.",
-      "correctAnswer": "-2",
-      "incorrectAnswerPool": [
-        "4294967294",
-        "2147483647",
-        "0",
-        "Error",
-        "-1"
-      ]
+      "type": "DetectarError",
+      "questionText": "¿Cuál línea no muestra: Nivel 3?\nVariables: int nivel = 2;",
+      "questionTextEn": "Which line does not show: Nivel 3?\nVariables: int nivel = 2;",
+      "codeSnippetsOptions": [
+        "Debug.Log(\"Nivel \" + (nivel + 1));",
+        "Debug.Log(\"Nivel \" + nivel + 1);",
+        "nivel++; Debug.Log(\"Nivel \" + nivel);",
+        "Debug.Log(\"Nivel \" + ++nivel);"
+      ],
+      "buggyIndex": 1,
+      "explanation": "Tras \"Nivel \" todo es texto: se pega el 2 y luego el 1, y sale Nivel 21. Con paréntesis o ++ se suma antes de unir.",
+      "explanationEn": "After \"Nivel \" it is all text: 2 is appended, then 1, giving Nivel 21. With parentheses or ++ the sum comes first."
     },
     {
       "id": "var-dificil-31",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = int.MaxValue;  long l = a * 2L;  Console.WriteLine(l);",
-      "questionTextEn": "What does it print?  int a = int.MaxValue;  long l = a * 2L;  Console.WriteLine(l);",
-      "explanation": "Con 2L la multiplicación se hace en long y no se desborda.",
-      "explanationEn": "With 2L the multiplication is done in long and does not overflow.",
-      "correctAnswer": "4294967294",
+      "questionText": "¿Qué muestra Debug.Log?  int monedas = 15;  bool rico = !(monedas < 10) && monedas != 15;  Debug.Log(rico);",
+      "questionTextEn": "What does Debug.Log show?  int monedas = 15;  bool rico = !(monedas < 10) && monedas != 15;  Debug.Log(rico);",
+      "correctAnswer": "False",
       "incorrectAnswerPool": [
-        "-2",
-        "2147483647",
+        "True",
         "0",
-        "Error",
-        "4294967296"
-      ]
+        "1",
+        "No compila"
+      ],
+      "correctAnswerEn": "False",
+      "incorrectAnswerPoolEn": [
+        "True",
+        "0",
+        "1",
+        "Does not compile"
+      ],
+      "explanation": "monedas < 10 es false y ! lo vuelve true; pero monedas != 15 es false. true && false da false.",
+      "explanationEn": "monedas < 10 is false and ! makes it true; but monedas != 15 is false. true && false gives false."
     },
     {
       "id": "var-dificil-32",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int n = 40000;  short s = (short)n;  Console.WriteLine(s);",
-      "questionTextEn": "What does it print?  int n = 40000;  short s = (short)n;  Console.WriteLine(s);",
-      "explanation": "40000 no cabe en un short (máximo 32767) y el cast corta los bits: 40000 - 65536.",
-      "explanationEn": "40000 does not fit in a short (maximum 32767) and the cast cuts the bits: 40000 - 65536.",
-      "correctAnswer": "-25536",
-      "incorrectAnswerPool": [
-        "40000",
-        "32767",
-        "-32768",
-        "7232",
-        "Error"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa para que pueda moverse solo si NO está en pausa y tiene salud (muestra True).",
+      "questionTextEn": "Fill in so it can move only if it is NOT paused and has health (shows True).",
+      "codeTemplate": "bool enPausa = false;\nint salud = 50;\nbool puedeMoverse = ____ && salud > 0;\nDebug.Log(puedeMoverse);",
+      "expectedAnswer": "!enPausa",
+      "alternativeAnswers": [
+        "enPausa == false",
+        "enPausa != true"
+      ],
+      "explanation": "!enPausa invierte el bool: como enPausa es false, !enPausa es true; salud > 0 también, y true && true da true.",
+      "explanationEn": "!enPausa flips the bool: since enPausa is false, !enPausa is true; salud > 0 is too, and true && true gives true."
     },
     {
       "id": "var-dificil-33",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int n = 300;  byte b = (byte)n;  Console.WriteLine(b);",
-      "questionTextEn": "What does it print?  int n = 300;  byte b = (byte)n;  Console.WriteLine(b);",
-      "explanation": "300 - 256 = 44: el cast se queda con el byte bajo.",
-      "explanationEn": "300 - 256 = 44: the cast keeps the low byte.",
-      "correctAnswer": "44",
+      "questionText": "¿Qué muestra Debug.Log?  int enemigos = 4;  enemigos--;  enemigos *= enemigos;  Debug.Log(enemigos);",
+      "questionTextEn": "What does Debug.Log show?  int enemigos = 4;  enemigos--;  enemigos *= enemigos;  Debug.Log(enemigos);",
+      "correctAnswer": "9",
       "incorrectAnswerPool": [
-        "255",
-        "300",
-        "0",
-        "45",
-        "56"
-      ]
+        "16",
+        "12",
+        "6",
+        "8"
+      ],
+      "explanation": "enemigos-- deja 3. Luego enemigos *= enemigos multiplica la variable por sí misma: 3 * 3 = 9.",
+      "explanationEn": "enemigos-- leaves 3. Then enemigos *= enemigos multiplies the variable by itself: 3 * 3 = 9."
     },
     {
       "id": "var-dificil-34",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine('a' + 'b');",
-      "questionTextEn": "What does it print?  Console.WriteLine('a' + 'b');",
-      "explanation": "Sumar dos char da un int: 97 + 98.",
-      "explanationEn": "Adding two chars gives an int: 97 + 98.",
-      "correctAnswer": "195",
-      "incorrectAnswerPool": [
-        "ab",
-        "97 98",
-        "a b",
-        "Error",
-        "98"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para que la puerta se abra: necesita al menos una llave y un número par (True).",
+      "questionTextEn": "Put the lines in order so the door opens: it needs at least one key and an even number (True).",
+      "codeBlocks": [
+        "int llaves = 0;",
+        "bool tieneLlave = llaves > 0;",
+        "bool abrir = tieneLlave && llaves % 2 == 0;",
+        "Debug.Log(abrir);",
+        "llaves += 2;"
+      ],
+      "correctOrder": [
+        0,
+        4,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Las llaves se suman antes de calcular tieneLlave; si no, con 0 llaves sería false. Con 2: true && 2 % 2 == 0 da true.",
+      "explanationEn": "Keys are added before computing tieneLlave; otherwise, with 0 keys it would be false. With 2: true && 2 % 2 == 0 is true."
     },
     {
       "id": "var-dificil-35",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(\"\" + 'a' + 'b');",
-      "questionTextEn": "What does it print?  Console.WriteLine(\"\" + 'a' + 'b');",
-      "explanation": "Con un texto a la izquierda, cada char se concatena como carácter.",
-      "explanationEn": "With a text on the left, each char is concatenated as a character.",
-      "correctAnswer": "ab",
-      "incorrectAnswerPool": [
-        "195",
-        "97 98",
-        "a b",
-        "Error",
-        "98"
-      ]
+      "type": "DetectarError",
+      "questionText": "¿Cuál línea no compila?\nVariables: int puntaje = 100; string texto = \"Puntaje\";",
+      "questionTextEn": "Which line does not compile?\nVariables: int puntaje = 100; string texto = \"Puntaje\";",
+      "codeSnippetsOptions": [
+        "texto = texto + puntaje;",
+        "texto = puntaje + texto;",
+        "puntaje = puntaje + texto;",
+        "texto += \": \" + puntaje;"
+      ],
+      "buggyIndex": 2,
+      "explanation": "Sumar un int con un string da un string. puntaje = puntaje + texto intenta guardar ese texto en un int.",
+      "explanationEn": "Adding an int and a string gives a string. puntaje = puntaje + texto tries to store that text in an int."
     },
     {
       "id": "var-dificil-36",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(1 + 2 + \"x\" + 1 + 2);",
-      "questionTextEn": "What does it print?  Console.WriteLine(1 + 2 + \"x\" + 1 + 2);",
-      "explanation": "Se evalúa de izquierda a derecha: 1 + 2 = 3, luego \"3x\", luego \"3x1\" y \"3x12\".",
-      "explanationEn": "It is evaluated left to right: 1 + 2 = 3, then \"3x\", then \"3x1\" and \"3x12\".",
-      "correctAnswer": "3x12",
+      "questionText": "¿Qué muestra Debug.Log?  float velocidad = 5;  velocidad /= 2;  Debug.Log(velocidad * 2);",
+      "questionTextEn": "What does Debug.Log show?  float velocidad = 5;  velocidad /= 2;  Debug.Log(velocidad * 2);",
+      "correctAnswer": "5",
       "incorrectAnswerPool": [
-        "12x12",
-        "3x3",
-        "12x3",
-        "1+2x1+2",
-        "3x3x"
-      ]
+        "4",
+        "2",
+        "10",
+        "No compila"
+      ],
+      "correctAnswerEn": "5",
+      "incorrectAnswerPoolEn": [
+        "4",
+        "2",
+        "10",
+        "Does not compile"
+      ],
+      "explanation": "velocidad es float, así que /= 2 da 2.5 sin perder decimales, y 2.5 * 2 = 5. Guardar el int 5 en un float es válido.",
+      "explanationEn": "velocidad is a float, so /= 2 gives 2.5 without losing decimals, and 2.5 * 2 = 5. Storing the int 5 in a float is valid."
     },
     {
       "id": "var-dificil-37",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(double.NaN == double.NaN);",
-      "questionTextEn": "What does it print?  Console.WriteLine(double.NaN == double.NaN);",
-      "explanation": "NaN no es igual a nada, ni a sí mismo.",
-      "explanationEn": "NaN is not equal to anything, not even itself.",
-      "correctAnswer": "False",
-      "incorrectAnswerPool": [
-        "True",
-        "NaN",
-        "Error",
-        "0",
-        "null"
-      ]
+      "type": "CompletarCodigo",
+      "questionText": "Completa con un incremento para que se muestre: 4 5",
+      "questionTextEn": "Fill in with an increment so it shows: 4 5",
+      "codeTemplate": "int balas = 4;\nint antes = ____;\nDebug.Log(antes + \" \" + balas);",
+      "expectedAnswer": "balas++",
+      "explanation": "Con ++ detrás (postfijo), primero se usa el valor (antes = 4) y luego balas sube a 5. Con ++balas saldría 5 5.",
+      "explanationEn": "With ++ after (postfix), the value is used first (antes = 4) and then balas goes up to 5. ++balas would give 5 5."
     },
     {
       "id": "var-dificil-38",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
       "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(1 / 0.0);",
-      "questionTextEn": "What does it print?  Console.WriteLine(1 / 0.0);",
-      "explanation": "Con doubles, dividir entre cero da infinito y no lanza excepción.",
-      "explanationEn": "With doubles, dividing by zero gives infinity and throws no exception.",
-      "correctAnswer": "Infinity",
+      "questionText": "¿Qué muestra Debug.Log?  int ataque = 4;  ataque = ataque * 2 + ataque;  Debug.Log(ataque);",
+      "questionTextEn": "What does Debug.Log show?  int ataque = 4;  ataque = ataque * 2 + ataque;  Debug.Log(ataque);",
+      "correctAnswer": "12",
       "incorrectAnswerPool": [
-        "Error",
-        "0",
-        "NaN",
-        "DivideByZeroException",
-        "-Infinity"
-      ]
+        "24",
+        "8",
+        "16",
+        "6"
+      ],
+      "explanation": "A la derecha se usa el valor viejo de ataque (4) en ambos lugares: 4 * 2 + 4 = 12. Recién después se guarda.",
+      "explanationEn": "The right side uses the old value of ataque (4) in both places: 4 * 2 + 4 = 12. Only then is it stored."
     },
     {
       "id": "var-dificil-39",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(5 / 2 * 2.0 + \" \" + 5 / 2.0 * 2);",
-      "questionTextEn": "What does it print?  Console.WriteLine(5 / 2 * 2.0 + \" \" + 5 / 2.0 * 2);",
-      "explanation": "En la primera, 5 / 2 es entera (2) antes de multiplicar; en la segunda ya es decimal.",
-      "explanationEn": "In the first one, 5 / 2 is integer (2) before multiplying; in the second it is already decimal.",
-      "correctAnswer": "4 5",
-      "incorrectAnswerPool": [
-        "5 5",
-        "4 4",
-        "5 4",
-        "5 4.0",
-        "4.0 5.0"
-      ]
+      "type": "ArrastrarCodigo",
+      "questionText": "Ordena para que el récord guarde el puntaje antes de reiniciarlo (muestra 80 0).",
+      "questionTextEn": "Put the lines in order so the record saves the score before it is reset (shows 80 0).",
+      "codeBlocks": [
+        "record = puntaje;",
+        "int puntaje = 80;",
+        "int record = 50;",
+        "Debug.Log(record + \" \" + puntaje);",
+        "puntaje = 0;"
+      ],
+      "correctOrder": [
+        2,
+        1,
+        0,
+        4,
+        3
+      ],
+      "interchangeableGroups": [
+        [
+          1,
+          2
+        ]
+      ],
+      "explanation": "record = puntaje copia el 80 antes de reiniciar puntaje a 0. Si se reinicia primero, el récord copiaría un 0.",
+      "explanationEn": "record = puntaje copies the 80 before puntaje is reset to 0. If it is reset first, the record would copy a 0."
     },
     {
       "id": "var-dificil-40",
       "category": "VariablesTiposOperadores",
       "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(10 - 4 - 3 + \" \" + 100 / 10 / 5 + \" \" + 2 * 3 % 4);",
-      "questionTextEn": "What does it print?  Console.WriteLine(10 - 4 - 3 + \" \" + 100 / 10 / 5 + \" \" + 2 * 3 % 4);",
-      "explanation": "Estos operadores se asocian de izquierda a derecha.",
-      "explanationEn": "These operators are left-associative.",
-      "correctAnswer": "3 2 2",
-      "incorrectAnswerPool": [
-        "9 50 6",
-        "3 2 6",
-        "9 2 2",
-        "3 50 2",
-        "3 20 2"
-      ]
-    },
-    {
-      "id": "var-dificil-41",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int? a = null;  Console.WriteLine(a + 5 == null);",
-      "questionTextEn": "What does it print?  int? a = null;  Console.WriteLine(a + 5 == null);",
-      "explanation": "Operar con un nullable que es null da null.",
-      "explanationEn": "Operating with a nullable that is null gives null.",
-      "correctAnswer": "True",
-      "incorrectAnswerPool": [
-        "False",
-        "5",
-        "Error",
-        "null",
-        "0"
-      ]
-    },
-    {
-      "id": "var-dificil-42",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  bool x = true, y = false, z = true;  Console.WriteLine(x || y && !z);",
-      "questionTextEn": "What does it print?  bool x = true, y = false, z = true;  Console.WriteLine(x || y && !z);",
-      "explanation": "&& tiene más prioridad que ||: x || (y && !z) = true || false.",
-      "explanationEn": "&& has higher precedence than ||: x || (y && !z) = true || false.",
-      "correctAnswer": "True",
-      "incorrectAnswerPool": [
-        "False",
-        "true",
-        "y",
-        "Error",
-        "z"
-      ]
-    },
-    {
-      "id": "var-dificil-43",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  bool x = true, y = false, z = true;  Console.WriteLine(!x || y && z);",
-      "questionTextEn": "What does it print?  bool x = true, y = false, z = true;  Console.WriteLine(!x || y && z);",
-      "explanation": "(!x) || (y && z) = false || false.",
-      "explanationEn": "(!x) || (y && z) = false || false.",
-      "correctAnswer": "False",
-      "incorrectAnswerPool": [
-        "True",
-        "true",
-        "y",
-        "Error",
-        "z"
-      ]
-    },
-    {
-      "id": "var-dificil-44",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine((6 & 3) + \" \" + (6 | 3) + \" \" + (6 ^ 3));",
-      "questionTextEn": "What does it print?  Console.WriteLine((6 & 3) + \" \" + (6 | 3) + \" \" + (6 ^ 3));",
-      "explanation": "En binario: 110 & 011 = 010, 110 | 011 = 111, 110 ^ 011 = 101.",
-      "explanationEn": "In binary: 110 & 011 = 010, 110 | 011 = 111, 110 ^ 011 = 101.",
-      "correctAnswer": "2 7 5",
-      "incorrectAnswerPool": [
-        "2 7 4",
-        "3 6 5",
-        "2 6 5",
-        "1 7 5",
-        "9 7 5"
-      ]
-    },
-    {
-      "id": "var-dificil-45",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(~6 + \" \" + (1 << 4) + \" \" + (-16 >> 2));",
-      "questionTextEn": "What does it print?  Console.WriteLine(~6 + \" \" + (1 << 4) + \" \" + (-16 >> 2));",
-      "explanation": "~6 invierte todos los bits (-7); >> conserva el signo.",
-      "explanationEn": "~6 flips every bit (-7); >> preserves the sign.",
-      "correctAnswer": "-7 16 -4",
-      "incorrectAnswerPool": [
-        "-6 16 -4",
-        "-7 8 -4",
-        "-7 16 4",
-        "7 16 -4",
-        "-7 16 -8"
-      ]
-    },
-    {
-      "id": "var-dificil-46",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(1 << 35);",
-      "questionTextEn": "What does it print?  Console.WriteLine(1 << 35);",
-      "explanation": "En un int el desplazamiento se reduce a 5 bits: 35 % 32 = 3, y 1 << 3 = 8.",
-      "explanationEn": "For an int the shift count is reduced to 5 bits: 35 % 32 = 3, and 1 << 3 = 8.",
-      "correctAnswer": "8",
-      "incorrectAnswerPool": [
-        "34359738368",
-        "0",
-        "35",
-        "Error",
-        "1"
-      ]
-    },
-    {
-      "id": "var-dificil-47",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  float f = 0.1f;  Console.WriteLine(f == 0.1);",
-      "questionTextEn": "What does it print?  float f = 0.1f;  Console.WriteLine(f == 0.1);",
-      "explanation": "El float 0.1f y el double 0.1 son aproximaciones distintas; al comparar, el float se amplía a double.",
-      "explanationEn": "The float 0.1f and the double 0.1 are different approximations; when compared, the float is widened to double.",
-      "correctAnswer": "False",
-      "incorrectAnswerPool": [
-        "True",
-        "0.1",
-        "Error",
-        "0",
-        "null"
-      ]
-    },
-    {
-      "id": "var-dificil-48",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string s = \"abc\";  s.ToUpper();  Console.WriteLine(s);",
-      "questionTextEn": "What does it print?  string s = \"abc\";  s.ToUpper();  Console.WriteLine(s);",
-      "explanation": "Los string son inmutables: ToUpper devuelve un texto nuevo y s no cambia.",
-      "explanationEn": "Strings are immutable: ToUpper returns a new text and s does not change.",
-      "correctAnswer": "abc",
-      "incorrectAnswerPool": [
-        "ABC",
-        "Abc",
-        "aBC",
-        "Error",
-        "null"
-      ]
-    },
-    {
-      "id": "var-dificil-49",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string a = \"x\";  string b = a;  a += \"y\";  Console.WriteLine(b);",
-      "questionTextEn": "What does it print?  string a = \"x\";  string b = a;  a += \"y\";  Console.WriteLine(b);",
-      "explanation": "a += \"y\" crea un texto nuevo; b sigue apuntando al \"x\" original.",
-      "explanationEn": "a += \"y\" creates a new text; b still points to the original \"x\".",
-      "correctAnswer": "x",
-      "incorrectAnswerPool": [
-        "xy",
-        "y",
-        "yx",
-        "Error",
-        "null"
-      ]
-    },
-    {
-      "id": "var-dificil-50",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  string s = null;  s += \"a\";  Console.WriteLine(s);",
-      "questionTextEn": "What does it print?  string s = null;  s += \"a\";  Console.WriteLine(s);",
-      "explanation": "Al concatenar, null se trata como texto vacío.",
-      "explanationEn": "When concatenating, null is treated as an empty text.",
-      "correctAnswer": "a",
-      "incorrectAnswerPool": [
-        "nulla",
-        "null",
-        "",
-        "Error",
-        "a null"
-      ]
-    },
-    {
-      "id": "var-dificil-51",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  object a = 5;  object b = 5;  Console.WriteLine((a == b) + \" \" + a.Equals(b));",
-      "questionTextEn": "What does it print?  object a = 5;  object b = 5;  Console.WriteLine((a == b) + \" \" + a.Equals(b));",
-      "explanation": "Con object, == compara referencias (dos cajas distintas); Equals compara el valor.",
-      "explanationEn": "With object, == compares references (two different boxes); Equals compares the value.",
-      "correctAnswer": "False True",
-      "incorrectAnswerPool": [
-        "True True",
-        "True False",
-        "False False",
-        "True",
-        "False"
-      ]
-    },
-    {
-      "id": "var-dificil-52",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int x = 5;  object o = x;  x = 9;  Console.WriteLine(o);",
-      "questionTextEn": "What does it print?  int x = 5;  object o = x;  x = 9;  Console.WriteLine(o);",
-      "explanation": "Al convertir a object se copia el valor (boxing); cambiar x después no afecta a o.",
-      "explanationEn": "Converting to object copies the value (boxing); changing x afterwards does not affect o.",
-      "correctAnswer": "5",
-      "incorrectAnswerPool": [
-        "9",
-        "14",
-        "x",
-        "Error",
-        "0"
-      ]
-    },
-    {
-      "id": "var-dificil-53",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(true ? 1 : 2.5);",
-      "questionTextEn": "What does it print?  Console.WriteLine(true ? 1 : 2.5);",
-      "explanation": "Los dos resultados se unifican en double, y el 1.0 se muestra como 1.",
-      "explanationEn": "Both results are unified to double, and 1.0 is displayed as 1.",
-      "correctAnswer": "1",
-      "incorrectAnswerPool": [
-        "1.0",
-        "2.5",
-        "True",
-        "Error",
-        "0"
-      ]
-    },
-    {
-      "id": "var-dificil-54",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  byte b = 255;  b++;  Console.WriteLine(b);",
-      "questionTextEn": "What does it print?  byte b = 255;  b++;  Console.WriteLine(b);",
-      "explanation": "Sin checked, el byte vuelve a 0 al desbordarse.",
-      "explanationEn": "Without checked, the byte goes back to 0 on overflow.",
-      "correctAnswer": "0",
-      "incorrectAnswerPool": [
-        "256",
-        "255",
-        "1",
-        "Error",
-        "-1"
-      ]
-    },
-    {
-      "id": "var-dificil-55",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int m = int.MinValue;  Console.WriteLine(m == -m);",
-      "questionTextEn": "What does it print?  int m = int.MinValue;  Console.WriteLine(m == -m);",
-      "explanation": "No existe +2147483648 en un int, así que -m se desborda y vuelve a ser int.MinValue.",
-      "explanationEn": "There is no +2147483648 in an int, so -m overflows and is int.MinValue again.",
-      "correctAnswer": "True",
-      "incorrectAnswerPool": [
-        "False",
-        "2147483648",
-        "Error",
-        "0",
-        "-1"
-      ]
-    },
-    {
-      "id": "var-dificil-56",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué ocurre?  int m = int.MinValue;  Console.WriteLine(Math.Abs(m));",
-      "questionTextEn": "What happens?  int m = int.MinValue;  Console.WriteLine(Math.Abs(m));",
-      "explanation": "El valor absoluto de int.MinValue no cabe en un int.",
-      "explanationEn": "The absolute value of int.MinValue does not fit in an int.",
-      "correctAnswer": "Lanza OverflowException",
-      "incorrectAnswerPool": [
-        "Muestra 2147483648",
-        "Muestra -2147483648",
-        "No compila",
-        "Muestra 0"
-      ],
-      "correctAnswerEn": "Throws OverflowException",
-      "incorrectAnswerPoolEn": [
-        "Prints 2147483648",
-        "Prints -2147483648",
-        "Does not compile",
-        "Prints 0"
-      ]
-    },
-    {
-      "id": "var-dificil-57",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  int a = 5, b = 10;  a = b - (b = a);  Console.WriteLine(a + \" \" + b);",
-      "questionTextEn": "What does it print?  int a = 5, b = 10;  a = b - (b = a);  Console.WriteLine(a + \" \" + b);",
-      "explanation": "Se lee b (10), se asigna b = 5 y se resta: 10 - 5 = 5.",
-      "explanationEn": "b (10) is read, b = 5 is assigned and the subtraction is done: 10 - 5 = 5.",
-      "correctAnswer": "5 5",
-      "incorrectAnswerPool": [
-        "5 10",
-        "10 5",
-        "0 5",
-        "-5 5",
-        "10 10"
-      ]
-    },
-    {
-      "id": "var-dificil-58",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine(0.1 + 0.2);",
-      "questionTextEn": "What does it print?  Console.WriteLine(0.1 + 0.2);",
-      "explanation": "La suma binaria de 0.1 y 0.2 tiene un pequeño error de representación.",
-      "explanationEn": "The binary sum of 0.1 and 0.2 has a small representation error.",
-      "correctAnswer": "0.30000000000000004",
-      "incorrectAnswerPool": [
-        "0.3",
-        "0.30000000000000001",
-        "0.2",
-        "0.30",
-        "0.3000000000000000"
-      ]
-    },
-    {
-      "id": "var-dificil-59",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  Console.WriteLine((int)(19.99 * 100));",
-      "questionTextEn": "What does it print?  Console.WriteLine((int)(19.99 * 100));",
-      "explanation": "19.99 * 100 da 1998.9999999999998 y el cast a int trunca.",
-      "explanationEn": "19.99 * 100 gives 1998.9999999999998 and the cast to int truncates.",
-      "correctAnswer": "1998",
-      "incorrectAnswerPool": [
-        "1999",
-        "2000",
-        "1900",
-        "19.99",
-        "1990"
-      ]
-    },
-    {
-      "id": "var-dificil-60",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué muestra?  decimal m = 2.50m;  Console.WriteLine(m);",
-      "questionTextEn": "What does it print?  decimal m = 2.50m;  Console.WriteLine(m);",
-      "explanation": "El decimal conserva los ceros de la escala con la que se escribió.",
-      "explanationEn": "A decimal keeps the trailing zeros of the scale it was written with.",
-      "correctAnswer": "2.50",
-      "incorrectAnswerPool": [
-        "2.5",
-        "2.500",
-        "2",
-        "250",
-        "Error"
-      ]
-    },
-    {
-      "id": "var-dificil-61",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cuál es el rango de un byte?",
-      "questionTextEn": "What is the range of a byte?",
-      "correctAnswer": "De 0 a 255",
-      "incorrectAnswerPool": [
-        "De -128 a 127",
-        "De 0 a 256",
-        "De -255 a 255",
-        "De 0 a 65535",
-        "De -256 a 255"
-      ],
-      "correctAnswerEn": "From 0 to 255",
-      "incorrectAnswerPoolEn": [
-        "From -128 to 127",
-        "From 0 to 256",
-        "From -255 to 255",
-        "From 0 to 65535",
-        "From -256 to 255"
-      ]
-    },
-    {
-      "id": "var-dificil-62",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué tipo es el literal 3.5 si no lleva sufijo?",
-      "questionTextEn": "What type is the literal 3.5 when it has no suffix?",
-      "correctAnswer": "double",
-      "incorrectAnswerPool": [
-        "float",
-        "decimal",
-        "int",
-        "single"
-      ],
-      "correctAnswerEn": "double",
-      "incorrectAnswerPoolEn": [
-        "float",
-        "decimal",
-        "int",
-        "single"
-      ]
-    },
-    {
-      "id": "var-dificil-63",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué tipo es el más recomendable para guardar cantidades de dinero que exigen exactitud?",
-      "questionTextEn": "Which type is the most recommended to store amounts of money that require exactness?",
-      "correctAnswer": "decimal",
-      "incorrectAnswerPool": [
-        "double",
-        "float",
-        "long",
-        "int",
-        "char"
-      ],
-      "correctAnswerEn": "decimal",
-      "incorrectAnswerPoolEn": [
-        "double",
-        "float",
-        "long",
-        "int",
-        "char"
-      ]
-    },
-    {
-      "id": "var-dificil-64",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué diferencia hay entre checked y unchecked?",
-      "questionTextEn": "What is the difference between checked and unchecked?",
-      "correctAnswer": "Con checked un desbordamiento lanza OverflowException; con unchecked el valor da la vuelta",
-      "incorrectAnswerPool": [
-        "Con checked se comprueba el tipo en compilación y con unchecked no",
-        "Con unchecked un desbordamiento lanza una excepción; con checked no",
-        "checked solo funciona con decimal",
-        "No hay ninguna diferencia"
-      ],
-      "correctAnswerEn": "With checked an overflow throws OverflowException; with unchecked the value wraps around",
-      "incorrectAnswerPoolEn": [
-        "With checked the type is verified at compile time and with unchecked it is not",
-        "With unchecked an overflow throws an exception; with checked it does not",
-        "checked only works with decimal",
-        "There is no difference"
-      ]
-    },
-    {
-      "id": "var-dificil-65",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué ocurre al compilar este código?  int n;  Console.WriteLine(n);",
-      "questionTextEn": "What happens when compiling this code?  int n;  Console.WriteLine(n);",
-      "explanation": "Las variables locales no tienen valor por defecto: hay que asignarlas antes de leerlas.",
-      "explanationEn": "Local variables have no default value: they must be assigned before being read.",
-      "correctAnswer": "El compilador da error: variable no asignada",
-      "incorrectAnswerPool": [
-        "Muestra 0",
-        "Muestra null",
-        "Muestra -1",
-        "Lanza excepción al ejecutar",
-        "Muestra int.MinValue"
-      ],
-      "correctAnswerEn": "The compiler reports an error: unassigned variable",
-      "incorrectAnswerPoolEn": [
-        "It prints 0",
-        "It prints null",
-        "It prints -1",
-        "It throws an exception at run time",
-        "It prints int.MinValue"
-      ]
-    },
-    {
-      "id": "var-dificil-66",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Cuál de estas expresiones es true?",
-      "questionTextEn": "Which of these expressions is true?",
-      "correctAnswer": "'A' == 65",
-      "incorrectAnswerPool": [
-        "\"A\" == 65",
-        "'A' == \"A\"",
-        "'A' == 1",
-        "\"65\" == 65",
-        "'A' == 0x42"
-      ]
-    },
-    {
-      "id": "var-dificil-67",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "SeleccionMultiple",
-      "questionText": "¿Qué resultado da (10 == 10.0)?",
-      "questionTextEn": "What is the result of (10 == 10.0)?",
-      "correctAnswer": "true",
-      "incorrectAnswerPool": [
-        "false",
-        "No compila",
-        "Lanza excepción",
-        "10",
-        "1"
-      ]
-    },
-    {
-      "id": "var-dificil-68",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa con el tipo para que la suma no se desborde.",
-      "questionTextEn": "Fill in the type so that the sum does not overflow.",
-      "codeTemplate": "long r = (____)int.MaxValue + 1;\nConsole.WriteLine(r);",
-      "expectedAnswer": "long"
-    },
-    {
-      "id": "var-dificil-69",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para permitir que la suma desborde sin error.",
-      "questionTextEn": "Fill in the blank to let the sum overflow without an error.",
-      "codeTemplate": "int r = ____(int.MaxValue + 1);\nConsole.WriteLine(r);",
-      "expectedAnswer": "unchecked"
-    },
-    {
-      "id": "var-dificil-70",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para usar -1 cuando a es null.",
-      "questionTextEn": "Fill in the blank to use -1 when a is null.",
-      "codeTemplate": "int? a = null;\nConsole.WriteLine(a ____ -1);",
-      "expectedAnswer": "??"
-    },
-    {
-      "id": "var-dificil-71",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para asignar 4 solo si x es null.",
-      "questionTextEn": "Fill in the blank to assign 4 only if x is null.",
-      "codeTemplate": "int? x = null;\nx ____ 4;\nConsole.WriteLine(x);",
-      "expectedAnswer": "??="
-    },
-    {
-      "id": "var-dificil-72",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa con el operador a nivel de bits que da 8.",
-      "questionTextEn": "Fill in the bitwise operator that gives 8.",
-      "codeTemplate": "Console.WriteLine(12 ____ 10);",
-      "expectedAnswer": "&"
-    },
-    {
-      "id": "var-dificil-73",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa con el operador de desplazamiento que da 8.",
-      "questionTextEn": "Fill in the shift operator that gives 8.",
-      "codeTemplate": "Console.WriteLine(1 ____ 3);",
-      "expectedAnswer": "<<"
-    },
-    {
-      "id": "var-dificil-74",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa con el operador que invierte todos los bits.",
-      "questionTextEn": "Fill in the operator that flips all the bits.",
-      "codeTemplate": "Console.WriteLine(____5);",
-      "expectedAnswer": "~"
-    },
-    {
-      "id": "var-dificil-75",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para comprobar si un double es NaN.",
-      "questionTextEn": "Fill in the blank to check whether a double is NaN.",
-      "codeTemplate": "double d = 0.0 / 0.0;\nConsole.WriteLine(double.____(d));",
-      "expectedAnswer": "IsNaN"
-    },
-    {
-      "id": "var-dificil-76",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa con el tipo de 16 bits con signo (nombre corto).",
-      "questionTextEn": "Fill in the signed 16-bit type (short name).",
-      "codeTemplate": "Console.WriteLine(____.MaxValue);",
-      "expectedAnswer": "short"
-    },
-    {
-      "id": "var-dificil-77",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para sacar el entero guardado en el object.",
-      "questionTextEn": "Fill in the blank to unbox the integer stored in the object.",
-      "codeTemplate": "object o = 5;\nint n = (____)o;\nConsole.WriteLine(n + 1);",
-      "expectedAnswer": "int"
-    },
-    {
-      "id": "var-dificil-78",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para que s valga 15 con un operador compuesto.",
-      "questionTextEn": "Fill in the blank so that s is 15 using a compound operator.",
-      "explanation": "Con un short, s = s + 5 no compila, pero s += 5 sí.",
-      "explanationEn": "With a short, s = s + 5 does not compile, but s += 5 does.",
-      "codeTemplate": "short s = 10;\ns ____ 5;\nConsole.WriteLine(s);",
-      "expectedAnswer": "+="
-    },
-    {
-      "id": "var-dificil-79",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "CompletarCodigo",
-      "questionText": "Completa para desplazar el 1 cuarenta posiciones usando un long.",
-      "questionTextEn": "Fill in the blank to shift the 1 forty positions using a long.",
-      "codeTemplate": "long big = 1L ____ 40;\nConsole.WriteLine(big);",
-      "expectedAnswer": "<<"
-    },
-    {
-      "id": "var-dificil-80",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para detectar un desbordamiento con checked.",
-      "questionTextEn": "Put the lines in order to detect an overflow with checked.",
-      "codeBlocks": [
-        "int x = int.MaxValue;",
-        "try { x = checked(x + 1); }",
-        "catch (OverflowException) { Console.WriteLine(\"overflow\"); }"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "var-dificil-81",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para calcular el total con IVA redondeado a dos decimales.",
-      "questionTextEn": "Put the lines in order to compute the total with VAT rounded to two decimals.",
-      "codeBlocks": [
-        "decimal precio = 19.99m;",
-        "decimal iva = Math.Round(precio * 0.21m, 2);",
-        "decimal total = precio + iva;",
-        "Console.WriteLine(total);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    {
-      "id": "var-dificil-82",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para sumar las cifras de un número de tres dígitos.",
-      "questionTextEn": "Put the lines in order to add the digits of a three-digit number.",
-      "codeBlocks": [
-        "int n = 482;",
-        "int suma = n / 100 + n / 10 % 10 + n % 10;",
-        "Console.WriteLine(suma);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "var-dificil-83",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para descomponer 3725 segundos en horas, minutos y segundos.",
-      "questionTextEn": "Put the lines in order to break 3725 seconds into hours, minutes and seconds.",
-      "codeBlocks": [
-        "int total = 3725;",
-        "int h = total / 3600;",
-        "total -= h * 3600;",
-        "int m = total / 60;",
-        "total -= m * 60;",
-        "Console.WriteLine(h + \":\" + m + \":\" + total);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
-      "id": "var-dificil-84",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para mostrar lo que ocurre al desbordar un int.",
-      "questionTextEn": "Put the lines in order to show what happens when an int overflows.",
-      "codeBlocks": [
-        "int a = int.MaxValue;",
-        "a++;",
-        "Console.WriteLine(a);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "var-dificil-85",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para leer un decimal de un texto y redondearlo a entero.",
-      "questionTextEn": "Put the lines in order to read a decimal from a text and round it to an integer.",
-      "codeBlocks": [
-        "string entrada = \"3.75\";",
-        "double valor = double.Parse(entrada, System.Globalization.CultureInfo.InvariantCulture);",
-        "int entero = (int)Math.Round(valor);",
-        "Console.WriteLine(entero);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    {
-      "id": "var-dificil-86",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para usar un valor por defecto con nullable.",
-      "questionTextEn": "Put the lines in order to use a default value with a nullable.",
-      "codeBlocks": [
-        "int? puntos = null;",
-        "int total = (puntos ?? 0) + 5;",
-        "Console.WriteLine(total);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "var-dificil-87",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para calcular la variación porcentual entre dos valores.",
-      "questionTextEn": "Put the lines in order to compute the percentage change between two values.",
-      "codeBlocks": [
-        "double antes = 80;",
-        "double ahora = 100;",
-        "double cambio = (ahora - antes) / antes * 100;",
-        "Console.WriteLine($\"{cambio}%\");"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    {
-      "id": "var-dificil-88",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para convertir un carácter dígito en su valor numérico.",
-      "questionTextEn": "Put the lines in order to convert a digit character into its numeric value.",
-      "codeBlocks": [
-        "char digito = '7';",
-        "int valor = digito - '0';",
-        "Console.WriteLine(valor * 2);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "id": "var-dificil-89",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para calcular un interés compuesto a dos años.",
-      "questionTextEn": "Put the lines in order to compute compound interest over two years.",
-      "codeBlocks": [
-        "const double TASA = 0.10;",
-        "double capital = 1000;",
-        "double final = capital * Math.Pow(1 + TASA, 2);",
-        "Console.WriteLine(Math.Round(final, 2));"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    {
-      "id": "var-dificil-90",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para leer y limpiar un bit de un número.",
-      "questionTextEn": "Put the lines in order to read and clear a bit of a number.",
-      "codeBlocks": [
-        "int flags = 0b1010;",
-        "bool bit1 = (flags & 0b0010) != 0;",
-        "flags &= ~0b0010;",
-        "Console.WriteLine(bit1 + \" \" + flags);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    {
-      "id": "var-dificil-91",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "ArrastrarCodigo",
-      "questionText": "Ordena para usar TryParse con un valor por defecto.",
-      "questionTextEn": "Put the lines in order to use TryParse with a default value.",
-      "codeBlocks": [
-        "string texto = \"x7\";",
-        "int n;",
-        "bool ok = int.TryParse(texto, out n);",
-        "int valor = ok ? n : -1;",
-        "Console.WriteLine(valor);"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
-      "id": "var-dificil-92",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
       "type": "DetectarError",
-      "questionText": "¿Qué línea no compila?  short a = 5;",
-      "questionTextEn": "Which line does not compile?  short a = 5;",
-      "explanation": "a + 1 es un int y no se convierte a short sin cast.",
-      "explanationEn": "a + 1 is an int and is not converted to short without a cast.",
+      "questionText": "¿Cuál línea no muestra 6?\nVariables: int distancia = 13; float tiempo = 2f;",
+      "questionTextEn": "Which line does not show 6?\nVariables: int distancia = 13; float tiempo = 2f;",
       "codeSnippetsOptions": [
-        "short b = a + 1;",
-        "short c = (short)(a + 1);",
-        "a += 1;",
-        "a++;"
+        "Debug.Log(distancia / 2);",
+        "Debug.Log(distancia / 2 * 1f);",
+        "Debug.Log(distancia / tiempo);",
+        "Debug.Log((distancia - 1) / tiempo);"
       ],
-      "buggyIndex": 0
-    },
-    {
-      "id": "var-dificil-93",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea no compila?",
-      "questionTextEn": "Which line does not compile?",
-      "explanation": "El compilador detecta el desbordamiento de una constante y lo rechaza.",
-      "explanationEn": "The compiler detects the overflow of a constant and rejects it.",
-      "codeSnippetsOptions": [
-        "int a = int.MaxValue + 1;",
-        "int b = unchecked(int.MaxValue + 1);",
-        "long c = int.MaxValue + 1L;",
-        "int d = unchecked((int)3000000000L);"
-      ],
-      "buggyIndex": 0
-    },
-    {
-      "id": "var-dificil-94",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea devuelve False, es decir, no sirve para comparar a + b con 0.3?  double a = 0.1, b = 0.2;",
-      "questionTextEn": "Which line returns False, so it is not useful to compare a + b with 0.3?  double a = 0.1, b = 0.2;",
-      "explanation": "La igualdad exacta entre doubles falla por el error de representación.",
-      "explanationEn": "Exact equality between doubles fails because of the representation error.",
-      "codeSnippetsOptions": [
-        "bool r = a + b == 0.3;",
-        "bool r = Math.Abs(a + b - 0.3) < 1e-9;",
-        "bool r = a + b > 0.29999;",
-        "bool r = (decimal)a + (decimal)b == 0.3m;"
-      ],
-      "buggyIndex": 0
-    },
-    {
-      "id": "var-dificil-95",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Se quiere intercambiar a y b. ¿Qué línea lo hace mal?  int a = 3, b = 8;",
-      "questionTextEn": "The goal is to swap a and b. Which line does it wrong?  int a = 3, b = 8;",
-      "explanation": "Tras a = b, el valor original de a se pierde y b recibe lo mismo.",
-      "explanationEn": "After a = b, the original value of a is lost and b receives the same value.",
-      "codeSnippetsOptions": [
-        "int t = a; a = b; b = t;",
-        "a = b; b = a;",
-        "(a, b) = (b, a);",
-        "a += b; b = a - b; a -= b;"
-      ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "var-dificil-96",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Se quiere el cuadrado de x. ¿Qué línea da un resultado incorrecto?  int x = 7;",
-      "questionTextEn": "The goal is the square of x. Which line gives a wrong result?  int x = 7;",
-      "explanation": "En C# el operador ^ es un XOR de bits, no una potencia.",
-      "explanationEn": "In C# the ^ operator is a bitwise XOR, not a power.",
-      "codeSnippetsOptions": [
-        "int r = x * x;",
-        "int r = (int)Math.Pow(x, 2);",
-        "int r = x ^ 2;",
-        "int r = x * x * 1;"
-      ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "var-dificil-97",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Se quiere el último dígito de n. ¿Qué línea da un resultado incorrecto?  int n = 1234;",
-      "questionTextEn": "The goal is the last digit of n. Which line gives a wrong result?  int n = 1234;",
-      "explanation": "n / 10 quita el último dígito; el resto de dividir entre 10 lo obtiene.",
-      "explanationEn": "n / 10 removes the last digit; the remainder of dividing by 10 gives it.",
-      "codeSnippetsOptions": [
-        "int d = n % 10;",
-        "int d = n - n / 10 * 10;",
-        "int d = n / 10;",
-        "int d = Math.Abs(n) % 10;"
-      ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "var-dificil-98",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea lanza una excepción al ejecutarse?  object o = \"5\";",
-      "questionTextEn": "Which line throws an exception when run?  object o = \"5\";",
-      "explanation": "No se puede hacer unboxing de un string a int: InvalidCastException.",
-      "explanationEn": "A string cannot be unboxed to int: InvalidCastException.",
-      "codeSnippetsOptions": [
-        "int n = (int)o;",
-        "int n = int.Parse((string)o);",
-        "int n = Convert.ToInt32(o);",
-        "int n = int.Parse(o.ToString());"
-      ],
-      "buggyIndex": 0
-    },
-    {
-      "id": "var-dificil-99",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea lanza OverflowException al ejecutarse?  int big = int.MaxValue;",
-      "questionTextEn": "Which line throws OverflowException when run?  int big = int.MaxValue;",
-      "explanation": "Solo checked activa la comprobación de desbordamiento.",
-      "explanationEn": "Only checked turns on the overflow check.",
-      "codeSnippetsOptions": [
-        "int r = big + 1;",
-        "int r = checked(big + 1);",
-        "long r = (long)big + 1;",
-        "int r = unchecked(big + 1);"
-      ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "var-dificil-100",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Se quiere el promedio exacto (4.25). ¿Qué línea da un resultado incorrecto?  int total = 17, n = 4;",
-      "questionTextEn": "The goal is the exact average (4.25). Which line gives a wrong result?  int total = 17, n = 4;",
-      "explanation": "El cast se aplica al resultado de la división entera (4), cuando ya es tarde.",
-      "explanationEn": "The cast is applied to the result of the integer division (4), when it is too late.",
-      "codeSnippetsOptions": [
-        "double m = (double)total / n;",
-        "double m = total / (double)n;",
-        "double m = (double)(total / n);",
-        "double m = total * 1.0 / n;"
-      ],
-      "buggyIndex": 2
-    },
-    {
-      "id": "var-dificil-101",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Se quiere subir x un 10 %. ¿Qué línea da un resultado incorrecto?  int x = 200;",
-      "questionTextEn": "The goal is to raise x by 10%. Which line gives a wrong result?  int x = 200;",
-      "explanation": "10 / 100 es 0 con enteros, así que no se suma nada.",
-      "explanationEn": "10 / 100 is 0 with integers, so nothing is added.",
-      "codeSnippetsOptions": [
-        "x += x / 10;",
-        "x = (int)(x * 1.1);",
-        "x += x * 10 / 100;",
-        "x += x * (10 / 100);"
-      ],
-      "buggyIndex": 3
-    },
-    {
-      "id": "var-dificil-102",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea no compila?  int? c = 5;",
-      "questionTextEn": "Which line does not compile?  int? c = 5;",
-      "explanation": "Un int normal no puede ser null; hace falta int?.",
-      "explanationEn": "A regular int cannot be null; int? is needed.",
-      "codeSnippetsOptions": [
-        "int? a = null;",
-        "int b = null;",
-        "int d = c ?? 0;",
-        "int? e = c + 1;"
-      ],
-      "buggyIndex": 1
-    },
-    {
-      "id": "var-dificil-103",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "¿Qué línea no compila?  char x = 'a';",
-      "questionTextEn": "Which line does not compile?  char x = 'a';",
-      "explanation": "x + 1 es un int; para volver a char hace falta el cast.",
-      "explanationEn": "x + 1 is an int; a cast is needed to get back to char.",
-      "codeSnippetsOptions": [
-        "char c = x + 1;",
-        "char c = (char)(x + 1);",
-        "char c = x;",
-        "int c = x + 1;"
-      ],
-      "buggyIndex": 0
-    },
-    {
-      "id": "var-dificil-104",
-      "category": "VariablesTiposOperadores",
-      "difficulty": "Dificil",
-      "type": "DetectarError",
-      "questionText": "Se quiere comparar con \"hola\" sin distinguir mayúsculas. ¿Qué línea lo hace mal?  string a = \"Hola\";",
-      "questionTextEn": "The goal is to compare with \"hola\" ignoring case. Which line does it wrong?  string a = \"Hola\";",
-      "explanation": "El operador == distingue mayúsculas de minúsculas.",
-      "explanationEn": "The == operator is case-sensitive.",
-      "codeSnippetsOptions": [
-        "bool r = a.ToLower() == \"hola\";",
-        "bool r = string.Equals(a, \"hola\", StringComparison.OrdinalIgnoreCase);",
-        "bool r = a == \"hola\";",
-        "bool r = a.ToUpper() == \"HOLA\";"
-      ],
-      "buggyIndex": 2
+      "buggyIndex": 2,
+      "explanation": "tiempo es float, así que 13 / 2f conserva los decimales y da 6.5. Con dos int, 13 / 2 da 6.",
+      "explanationEn": "tiempo is a float, so 13 / 2f keeps the decimals and gives 6.5. With two ints, 13 / 2 gives 6."
     }
   ]
 }

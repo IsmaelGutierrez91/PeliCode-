@@ -47,7 +47,7 @@ namespace PeliCode.CloudServices
                     playerName = PlayerNames.ToDisplayName(entry.PlayerName) is { Length: > 0 } name
                         ? name
                         : Loc.Get("common.player"),
-                    score = (int)entry.Score,
+                    score = entry.Score,
                     rank = entry.Rank + 1,
                     isMe = myId != null && entry.PlayerId == myId
                 });
@@ -69,7 +69,7 @@ namespace PeliCode.CloudServices
                     playerName = PlayerNames.ToDisplayName(entry.PlayerName) is { Length: > 0 } name
                         ? name
                         : Loc.Get("common.player"),
-                    score = (int)entry.Score,
+                    score = entry.Score,
                     rank = entry.Rank + 1,
                     isMe = true
                 };
@@ -84,7 +84,7 @@ namespace PeliCode.CloudServices
     public struct LeaderboardEntryDto
     {
         public string playerName;
-        public int score;
+        public double score; // puntos: puede tener medio punto (7.5)
         public int rank;
         public bool isMe;
     }
